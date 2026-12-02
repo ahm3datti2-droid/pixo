@@ -127,9 +127,14 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {categories.map((cat) => {
-            const count = products.filter((p) => p.category_id === cat.id || p.category_name === cat.name).length;
-            return (
+          {categories
+            .filter((cat) => !cat.parent_id)
+            .map((cat) => {
+              const childIds = categories.filter((c) => c.parent_id === cat.id);
+              const ids = new Set([cat.id, ...childIds.map((c) => c.id)]);
+              const names = new Set([cat.name, ...childIds.map((c) => c.name)]);
+              const count = products.filter((p) => (p.category_id != null && ids.has(p.category_id)) || (p.category_name != null && names.has(p.category_name))).length;
+              return (
               <Link
                 key={cat.id}
                 href={`/products?category=${encodeURIComponent(cat.slug)}`}

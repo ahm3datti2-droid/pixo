@@ -13,6 +13,18 @@ insert into categories (name, slug, sort_order) values
   ('زوّد تفاعل صفحتك', 'زوّد-تفاعل-صفحتك', 6)
 on conflict (slug) do nothing;
 
+-- غلاف التصنيف الرئيسي «زوّد تفاعل صفحتك» + فروعه الأربعة
+update categories
+set image_url = '/images/categories/page-engagement.jpg'
+where slug = 'زوّد-تفاعل-صفحتك';
+
+insert into categories (name, slug, sort_order, parent_id, image_url) values
+  ('تزويد متابعين', 'تزويد-متابعين', 1, (select id from categories where slug = 'زوّد-تفاعل-صفحتك'), '/images/categories/engagement-followers.jpg'),
+  ('تزويد لايكات', 'تزويد-لايكات', 2, (select id from categories where slug = 'زوّد-تفاعل-صفحتك'), '/images/categories/engagement-likes.jpg'),
+  ('تزويد مشاهدات', 'تزويد-مشاهدات', 3, (select id from categories where slug = 'زوّد-تفاعل-صفحتك'), '/images/categories/engagement-views.jpg'),
+  ('دعم صفحات', 'دعم-صفحات', 4, (select id from categories where slug = 'زوّد-تفاعل-صفحتك'), '/images/categories/engagement-support.jpg')
+on conflict (slug) do nothing;
+
 -- ---------- المنتجات ----------
 insert into products (name, slug, category_id, delivery_type, short_description, description, features, price, old_price, delivery_time, is_featured, sort_order) values
 (

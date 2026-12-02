@@ -210,9 +210,29 @@ export default function ProductForm({ initial, categories }: { initial?: Product
             <label htmlFor="pf-cat" className={labelCls}>التصنيف</label>
             <select id="pf-cat" value={v.category_id} onChange={(e) => set("category_id", e.target.value)} className={inputCls}>
               <option value="">بدون تصنيف</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>{c.name}</option>
-              ))}
+              {categories
+                .filter((c) => !c.parent_id)
+                .sort((a, b) => a.sort_order - b.sort_order)
+                .map((m) => (
+                  <optgroup key={m.id} label={m.name}>
+                    <option value={m.id}>{m.name}</option>
+                    {categories
+                      .filter((c) => c.parent_id === m.id)
+                      .sort((a, b) => a.sort_order - b.sort_order)
+                      .map((ch) => (
+                        <option key={ch.id} value={ch.id}>
+                          — {ch.name}
+                        </option>
+                      ))}
+                  </optgroup>
+                ))}
+              {categories
+                .filter((c) => c.parent_id && !categories.some((p) => p.id === c.parent_id))
+                .map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
             </select>
           </div>
           <div>

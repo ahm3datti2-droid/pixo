@@ -11,6 +11,8 @@ create table if not exists categories (
   slug text not null unique,
   sort_order int not null default 0,
   icon text,
+  parent_id uuid references categories(id) on delete cascade,
+  image_url text,
   created_at timestamptz not null default now()
 );
 

@@ -8,6 +8,10 @@ export interface Category {
   slug: string;
   sort_order: number;
   icon?: string | null;
+  /** null = تصنيف رئيسي، غير null = فرع داخل التصنيف الأب */
+  parent_id?: string | null;
+  /** صورة غلاف التصنيف (تظهر في بطاقات الفروع) */
+  image_url?: string | null;
 }
 
 export interface Package {

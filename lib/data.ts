@@ -12,7 +12,11 @@ export const FALLBACK_CATEGORIES: Category[] = [
   { id: "cat-design", name: "تصميم وموشن جرافيك", slug: "تصميم-وموشن-جرافيك", sort_order: 3 },
   { id: "cat-templates", name: "قوالب للتحميل", slug: "قوالب-للتحميل", sort_order: 4 },
   { id: "cat-subscriptions", name: "اشتراكات شهرية", slug: "اشتراكات-شهرية", sort_order: 5 },
-  { id: "cat-engagement", name: "زوّد تفاعل صفحتك", slug: "زوّد-تفاعل-صفحتك", sort_order: 6 },
+  { id: "cat-engagement", name: "زوّد تفاعل صفحتك", slug: "زوّد-تفاعل-صفحتك", sort_order: 6, parent_id: null, image_url: "/images/categories/page-engagement.jpg" },
+  { id: "cat-engagement-followers", name: "تزويد متابعين", slug: "تزويد-متابعين", sort_order: 1, parent_id: "cat-engagement", image_url: "/images/categories/engagement-followers.jpg" },
+  { id: "cat-engagement-likes", name: "تزويد لايكات", slug: "تزويد-لايكات", sort_order: 2, parent_id: "cat-engagement", image_url: "/images/categories/engagement-likes.jpg" },
+  { id: "cat-engagement-views", name: "تزويد مشاهدات", slug: "تزويد-مشاهدات", sort_order: 3, parent_id: "cat-engagement", image_url: "/images/categories/engagement-views.jpg" },
+  { id: "cat-engagement-support", name: "دعم صفحات", slug: "دعم-صفحات", sort_order: 4, parent_id: "cat-engagement", image_url: "/images/categories/engagement-support.jpg" },
 ];
 
 function baseProduct(p: Partial<Product> & Pick<Product, "id" | "name" | "slug" | "category_id" | "delivery_type" | "price">): Product {
