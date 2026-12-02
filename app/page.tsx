@@ -3,6 +3,7 @@ import { fetchCategories, fetchPortfolio, fetchProducts, fetchTestimonials } fro
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
 import { getSettings } from "@/lib/settings";
 import ProductCard from "@/components/ProductCard";
+import IntroSplash from "@/components/IntroSplash";
 import { formatPrice, whatsappLink } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -70,6 +71,7 @@ export default async function HomePage() {
 
   return (
     <div>
+      <IntroSplash />
       {/* Black Friday offer */}
       <Link
         href="/products/عرض-البلاك-فرايدي"
