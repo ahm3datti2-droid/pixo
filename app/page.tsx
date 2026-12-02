@@ -69,6 +69,15 @@ export default async function HomePage() {
 
   return (
     <div>
+      {/* Black Friday offer */}
+      <Link
+        href="/products/عرض-البلاك-فرايدي"
+        className="block bg-night px-4 py-3 text-center text-sm font-bold text-white transition hover:brightness-125 sm:text-base"
+      >
+        مدّينا عرض <span className="text-amber-400">البلاك فرايدي</span> لحد 7 ديسمبر — كل حاجة بـ{" "}
+        <span className="text-amber-400">7,500 جنيه</span> بس · شوف العرض ←
+      </Link>
+
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-bl from-primary via-[#5a3df0] to-[#2b1a7a] text-white">
         <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
