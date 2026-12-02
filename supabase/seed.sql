@@ -263,32 +263,32 @@ on conflict do nothing;
 
 -- ---------- صور المنتجات ----------
 insert into product_images (product_id, url, sort_order)
-select id, '/images/products/store-whatsapp.svg', 1 from products where slug = 'متجر-إلكتروني-بطلب-على-واتساب'
+select id, '/images/products/store-whatsapp.jpg', 1 from products where slug = 'متجر-إلكتروني-بطلب-على-واتساب'
 union all
-select id, '/images/products/menu-qr.svg', 1 from products where slug = 'منيو-ديجيتال-qr-للمطاعم-والكافيهات'
+select id, '/images/products/menu-qr.jpg', 1 from products where slug = 'منيو-ديجيتال-qr-للمطاعم-والكافيهات'
 union all
-select id, '/images/products/booking-system.svg', 1 from products where slug = 'نظام-حجز-للعيادات-والصالونات'
+select id, '/images/products/booking-system.jpg', 1 from products where slug = 'نظام-حجز-للعيادات-والصالونات'
 union all
-select id, '/images/products/logo-identity.svg', 1 from products where slug = 'لوجو-وهوية-بصرية'
+select id, '/images/products/logo-identity.jpg', 1 from products where slug = 'لوجو-وهوية-بصرية'
 union all
-select id, '/images/products/motion-video.svg', 1 from products where slug = 'فيديو-موشن-جرافيك-لافتتاح-محل'
+select id, '/images/products/motion-video.jpg', 1 from products where slug = 'فيديو-موشن-جرافيك-لافتتاح-محل'
 union all
-select id, '/images/products/marketing-basic.svg', 1 from products where slug = 'باقة-تسويق-basic'
+select id, '/images/products/marketing-basic.jpg', 1 from products where slug = 'باقة-تسويق-basic'
 union all
-select id, '/images/products/marketing-pro.svg', 1 from products where slug = 'باقة-تسويق-professional'
+select id, '/images/products/marketing-pro.jpg', 1 from products where slug = 'باقة-تسويق-professional'
 union all
-select id, '/images/products/marketing-premium.svg', 1 from products where slug = 'باقة-تسويق-premium'
+select id, '/images/products/marketing-premium.jpg', 1 from products where slug = 'باقة-تسويق-premium'
 union all
-select id, '/images/products/templates-restaurants.svg', 1 from products where slug = '30-قالب-بوست-جاهز-للمطاعم'
+select id, '/images/products/templates-restaurants.jpg', 1 from products where slug = '30-قالب-بوست-جاهز-للمطاعم'
 union all
-select id, '/images/products/chatgpt-plus.svg', 1 from products where slug = 'اشتراك-chatgpt-plus-شهري'
+select id, '/images/products/chatgpt-plus.jpg', 1 from products where slug = 'اشتراك-chatgpt-plus-شهري'
 union all
-select id, '/images/products/claude-plus.svg', 1 from products where slug = 'اشتراك-claude-plus-شهري'
+select id, '/images/products/claude-plus.jpg', 1 from products where slug = 'اشتراك-claude-plus-شهري'
 union all
-select id, '/images/products/bundle-starter.svg', 1 from products where slug = 'باقة-البداية-الكاملة-متجر-تسويق'
+select id, '/images/products/bundle-starter.jpg', 1 from products where slug = 'باقة-البداية-الكاملة-متجر-تسويق'
 union all
-select id, '/images/products/ai-product-photos.svg', 1 from products where slug = 'صور-منتجات-احترافية-بالذكاء-الاصطناعي'
+select id, '/images/products/ai-product-photos.jpg', 1 from products where slug = 'صور-منتجات-احترافية-بالذكاء-الاصطناعي'
 union all
-select id, '/images/products/express-bundle-48h.svg', 1 from products where slug = 'بيزنسك-أونلاين-في-48-ساعة'
+select id, '/images/products/express-bundle-48h.jpg', 1 from products where slug = 'بيزنسك-أونلاين-في-48-ساعة'
 union all
-select id, '/images/products/black-friday.svg', 1 from products where slug = 'عرض-البلاك-فرايدي';
+select id, '/images/products/black-friday.jpg', 1 from products where slug = 'عرض-البلاك-فرايدي';
