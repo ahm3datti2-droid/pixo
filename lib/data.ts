@@ -12,6 +12,7 @@ export const FALLBACK_CATEGORIES: Category[] = [
   { id: "cat-design", name: "تصميم وموشن جرافيك", slug: "تصميم-وموشن-جرافيك", sort_order: 3 },
   { id: "cat-templates", name: "قوالب للتحميل", slug: "قوالب-للتحميل", sort_order: 4 },
   { id: "cat-subscriptions", name: "اشتراكات شهرية", slug: "اشتراكات-شهرية", sort_order: 5 },
+  { id: "cat-engagement", name: "زوّد تفاعل صفحتك", slug: "زوّد-تفاعل-صفحتك", sort_order: 6 },
 ];
 
 function baseProduct(p: Partial<Product> & Pick<Product, "id" | "name" | "slug" | "category_id" | "delivery_type" | "price">): Product {
