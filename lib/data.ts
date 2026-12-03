@@ -570,6 +570,7 @@ export const FALLBACK_PORTFOLIO: PortfolioItem[] = [
   { id: "work-ebnely", title: "ابنيلي", image_url: "/images/works/ebnely.svg", link: "https://ebnely.vercel.app", category: "دليل أسعار التشطيب في مصر", sort_order: 7, created_at: "2026-11-26T00:00:00.000Z" },
   { id: "work-nexora-bi", title: "NEXORA BI", image_url: "/images/works/nexora-bi.svg", link: "https://nexora-business-intelligence.vercel.app", category: "منصة ذكاء أعمال", sort_order: 8, created_at: "2026-11-26T00:00:00.000Z" },
   { id: "work-ims", title: "نظام الإدارة المتكامل", image_url: "/images/works/ims.svg", link: "https://integrated-management-system-flame.vercel.app", category: "نظام إدارة مؤسسة تعليمية", sort_order: 9, created_at: "2026-11-26T00:00:00.000Z" },
+  { id: "work-al-hakamdar", title: "AL-HAKAMDAR STORE", image_url: "/images/works/al-hakamdar.svg", link: "https://www.alhakamdar.store", category: "متجر موبايلات — جديد ومستعمل وإكسسوارات وصيانة", sort_order: 10, created_at: "2026-12-04T00:00:00.000Z" },
 ];
 
 /* ------------------------------------------------------------------ */
