@@ -262,7 +262,8 @@ insert into portfolio (title, image_url, link, category, sort_order) values
   ('ابنيلي', '/images/works/ebnely.svg', 'https://ebnely.vercel.app', 'دليل أسعار التشطيب في مصر', 7),
   ('NEXORA BI', '/images/works/nexora-bi.svg', 'https://nexora-business-intelligence.vercel.app', 'منصة ذكاء أعمال', 8),
   ('نظام الإدارة المتكامل', '/images/works/ims.svg', 'https://integrated-management-system-flame.vercel.app', 'نظام إدارة مؤسسة تعليمية', 9),
-  ('AL-HAKAMDAR STORE', '/images/works/al-hakamdar.svg', 'https://www.alhakamdar.store', 'متجر موبايلات — جديد ومستعمل وإكسسوارات وصيانة', 10)
+  ('AL-HAKAMDAR STORE', '/images/works/al-hakamdar.svg', 'https://www.alhakamdar.store', 'متجر موبايلات — جديد ومستعمل وإكسسوارات وصيانة', 10),
+  ('مكاوي للمفروشات', '/images/works/mekkawy.svg', 'https://www.mekkawy-ismalia.store', 'متجر مفروشات — بطاطين وملايات ومفارش عرايس', 11)
 on conflict do nothing;
 
 -- ---------- كوبون ترحيبي ----------
