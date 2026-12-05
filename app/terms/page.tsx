@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import PolicyPage from "@/components/PolicyPage";
+import { pageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "الشروط والأحكام", description: "الشروط والأحكام الخاصة باستخدام متجر Pixo وشراء منتجاته الرقمية." };
+export const metadata: Metadata = { ...pageSeo("/terms"), title: "الشروط والأحكام", description: "الشروط والأحكام الخاصة باستخدام متجر Pixo وشراء منتجاته الرقمية." };
 
 export default function TermsPage() {
   return (

@@ -23,6 +23,12 @@ export default function AdminGuard({ children }: { children: ReactNode }) {
         router.replace("/admin/login");
         return;
       }
+      // لو الحساب عليه تحقق بخطوتين والجلسة لسه aal1 — لازم الكود قبل الدخول
+      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aal?.nextLevel === "aal2") {
+        router.replace("/admin/login");
+        return;
+      }
       const res = await adminFetch("/api/admin/me");
       if (!res.ok) {
         await adminLogout();

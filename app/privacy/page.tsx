@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import PolicyPage from "@/components/PolicyPage";
+import { pageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "سياسة الخصوصية", description: "سياسة الخصوصية الخاصة بمتجر Pixo — إزاي بنجمع بياناتك ونستخدمها ونحميها." };
+export const metadata: Metadata = { ...pageSeo("/privacy"), title: "سياسة الخصوصية", description: "سياسة الخصوصية الخاصة بمتجر Pixo — إزاي بنجمع بياناتك ونستخدمها ونحميها." };
 
 export default function PrivacyPage() {
   return (

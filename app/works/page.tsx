@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { fetchPortfolio } from "@/lib/data";
+import { pageSeo } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  ...pageSeo("/works"),
   title: "أعمالنا",
   description: "نماذج من أعمال Pixo: متاجر إلكترونية، منيو ديجيتال، أنظمة حجز، وهويات بصرية.",
 };

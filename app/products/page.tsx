@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { fetchCategories, fetchProducts } from "@/lib/data";
 import ShopClient from "@/components/ShopClient";
+import { pageSeo } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  ...pageSeo("/products"),
   title: "كل المنتجات",
   description: "تصفح كل منتجات Pixo: أنظمة ومواقع جاهزة، باقات تسويق، تصميم وموشن جرافيك، قوالب للتحميل، اشتراكات شهرية، وزوّد تفاعل صفحتك.",
 };

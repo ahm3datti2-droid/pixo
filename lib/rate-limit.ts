@@ -11,7 +11,7 @@ import { NextResponse } from "next/server";
 type Bucket = { count: number; resetAt: number };
 const buckets = new Map<string, Bucket>();
 
-function clientIp(req: Request): string {
+export function clientIp(req: Request): string {
   // Vercel بيحط الـ IP الحقيقي للعميل في x-real-ip، وبيضيفه في آخر
   // x-forwarded-for. أخذ أول قيمة في x-forwarded-for غلط — لأن العميل
   // نفسه يقدر يزوّرها في الطلب ويتهرب من الحدّ (أو يحدّ غيره).

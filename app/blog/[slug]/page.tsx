@@ -18,14 +18,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticle(decodeURIComponent(slug));
   if (!article) return { title: "المقال غير موجود" };
+  const path = `/blog/${encodeURIComponent(article.slug)}`;
   return {
     title: `${article.title} | مدونة Pixo`,
     description: article.description,
+    alternates: { canonical: path },
     openGraph: {
       title: `${article.title} | Pixo`,
       description: article.description,
       type: "article",
       publishedTime: article.date,
+      url: path,
     },
   };
 }

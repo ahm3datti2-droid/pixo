@@ -6,10 +6,12 @@ export const metadata: Metadata = {
   title: "المدونة | Pixo",
   description:
     "مقالات عملية عن المتاجر الإلكترونية، التسويق، والاشتراكات — نصايح تفيد بيزنسك من غير تعقيد.",
+  alternates: { canonical: "/blog" },
   openGraph: {
     title: "المدونة | Pixo",
     description: "مقالات عملية عن المتاجر الإلكترونية، التسويق، والاشتراكات — نصايح تفيد بيزنسك من غير تعقيد.",
     type: "website",
+    url: "/blog",
   },
 };
 

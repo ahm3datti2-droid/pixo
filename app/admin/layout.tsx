@@ -16,6 +16,7 @@ const NAV = [
   { href: "/admin/testimonials", label: "⭐ آراء العملاء" },
   { href: "/admin/messages", label: "✉️ الرسائل" },
   { href: "/admin/settings", label: "⚙️ الإعدادات" },
+  { href: "/admin/security", label: "🔐 الأمان" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSettings } from "@/lib/settings";
 import { whatsappLink } from "@/lib/utils";
+import { pageSeo } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  ...pageSeo("/about"),
   title: "من نحن",
   description: "Pixo — متجر مصري للحلول الديجيتال الجاهزة والخدمات الثابتة السعر لبيزنس أقوى.",
 };

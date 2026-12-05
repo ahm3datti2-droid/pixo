@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import { getSettings } from "@/lib/settings";
 import { whatsappLink } from "@/lib/utils";
+import { pageSeo } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  ...pageSeo("/contact"),
   title: "تواصل معنا",
   description: "كلمنا على واتساب أو ابعت لنا رسالة من خلال النموذج — فريق Pixo بيرد عليك في أقرب وقت.",
 };

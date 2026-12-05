@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Product, SiteSettings } from "@/lib/types";
 import { formatPrice, isValidEgyptianPhone, whatsappLink } from "@/lib/utils";
-import { trackPixel } from "@/lib/pixel";
+import { trackPixel, trackPixelCustom } from "@/lib/pixel";
 import { getBrowserClient } from "@/lib/supabase";
 import { IMAGE_KINDS, validateUpload } from "@/lib/file-validation";
 
@@ -207,13 +207,25 @@ export default function CheckoutForm({
         return;
       }
       setSuccess({ order_number: data.order_number, total: data.total, product_name: data.product_name });
+      // نفس event_id بيتبعت من السيرفر عبر Conversions API — ميتا بتلغي التكرار.
+      const eventId = `order_${data.order_number}`;
       trackPixel("Purchase", {
         value: data.total,
         currency: "EGP",
         content_ids: [product.slug],
         content_name: data.product_name,
         content_type: "product",
-      });
+      }, eventId);
+      // حدث إرسال الطلب — ده اللي حملات الموقع بتحسّن عليه، لأن الدفع
+      // يدوي والطلب «مُرسَل» مش «مدفوع» لحد ما يتأكد الإيصال.
+      trackPixelCustom("OrderSubmitted", {
+        value: data.total,
+        currency: "EGP",
+        content_ids: [product.slug],
+        content_name: data.product_name,
+        content_type: "product",
+        order_number: data.order_number,
+      }, eventId);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       setError("تعذر الاتصال بالسيرفر — اتأكد من النت وحاول تاني");

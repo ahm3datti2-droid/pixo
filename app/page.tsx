@@ -1,12 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { fetchCategories, fetchPortfolio, fetchProducts, fetchTestimonials } from "@/lib/data";
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
 import { getSettings } from "@/lib/settings";
 import ProductCard from "@/components/ProductCard";
 import IntroSplash from "@/components/IntroSplash";
+import BlackFridayCountdown from "@/components/BlackFridayCountdown";
 import { formatPrice, whatsappLink } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: "/" },
+};
 
 const CATEGORY_ICONS: Record<string, string> = {
   "أنظمة ومواقع جاهزة": "🌐",
@@ -77,8 +84,13 @@ export default async function HomePage() {
         href="/products/عرض-البلاك-فرايدي"
         className="block bg-night px-4 py-3 text-center text-sm font-bold text-white transition hover:brightness-125 sm:text-base"
       >
-        مدّينا عرض <span className="text-amber-400">البلاك فرايدي</span> لحد 7 ديسمبر — كل حاجة بـ{" "}
-        <span className="text-amber-400">7,500 جنيه</span> بس · شوف العرض ←
+        <span className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
+          <span>
+            مدّينا عرض <span className="text-amber-400">البلاك فرايدي</span> لحد 7 ديسمبر — كل حاجة بـ{" "}
+            <span className="text-amber-400">7,500 جنيه</span> بس · شوف العرض ←
+          </span>
+          <BlackFridayCountdown />
+        </span>
       </Link>
 
       {/* Hero */}
@@ -186,6 +198,28 @@ export default async function HomePage() {
                 <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{s.text}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Trust strip — أرقام حقيقية من بيانات الموقع نفسه، بتتحدث تلقائياً */}
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <div className="grid grid-cols-2 gap-3 rounded-3xl bg-night p-6 text-center text-white shadow-sm sm:grid-cols-4">
+          <div>
+            <p className="text-3xl font-extrabold text-amber-400">{portfolio.length}</p>
+            <p className="mt-1 text-sm font-bold text-white/80">عمل منشور</p>
+          </div>
+          <div>
+            <p className="text-3xl font-extrabold text-amber-400">{products.length}</p>
+            <p className="mt-1 text-sm font-bold text-white/80">منتج وخدمة</p>
+          </div>
+          <div>
+            <p className="text-3xl font-extrabold text-amber-400">{categories.length}</p>
+            <p className="mt-1 text-sm font-bold text-white/80">تصنيف</p>
+          </div>
+          <div>
+            <p className="text-3xl font-extrabold text-amber-400">✓</p>
+            <p className="mt-1 text-sm font-bold text-white/80">دفع آمن — إنستاباي وفودافون كاش</p>
           </div>
         </div>
       </section>

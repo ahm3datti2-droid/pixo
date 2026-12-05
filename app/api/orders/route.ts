@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/supabase-admin";
 import { checkCoupon, orderSchema } from "@/lib/validation";
 import { nextOrderNumber } from "@/lib/orders";
-import { rateLimitResponse } from "@/lib/rate-limit";
+import { clientIp, rateLimitResponse } from "@/lib/rate-limit";
+import { sendCapiEvent } from "@/lib/capi";
 import { validateUpload, IMAGE_KINDS } from "@/lib/file-validation";
 
 export const dynamic = "force-dynamic";
@@ -267,6 +268,38 @@ export async function POST(req: Request) {
       if (c) await admin.from("coupons").update({ uses_count: Number(c.uses_count ?? 0) + 1 }).eq("id", c.id);
     }
   }
+
+  // Conversions API — إرسال أحداث OrderSubmitted + Purchase من السيرفر
+  // بنفس event_id بتاع المتصفح، فميتا بتلغي التكرار تلقائياً. لو التوكن
+  // مش مضبوط أو ميتا مردّتش في 2.5 ثانية، الطلب بيكمل عادي من غير تأخير.
+  const eventTime = Math.floor(Date.now() / 1000);
+  const eventId = `order_${order.order_number}`;
+  const cookieHeader = req.headers.get("cookie") ?? "";
+  const fbp = /(?:^|;\s*)_fbp=([^;]+)/.exec(cookieHeader)?.[1] ?? null;
+  const fbc = /(?:^|;\s*)_fbc=([^;]+)/.exec(cookieHeader)?.[1] ?? null;
+  const capiBase = {
+    eventId,
+    eventTime,
+    phone: input.phone,
+    email: input.email || null,
+    clientIp: clientIp(req),
+    userAgent: req.headers.get("user-agent"),
+    eventSourceUrl: req.headers.get("referer"),
+    fbp,
+    fbc,
+    value: total,
+    currency: "EGP",
+    contentIds: [product.slug],
+    contentName: product.name,
+    orderNumber: order.order_number,
+  };
+  await Promise.race([
+    (async () => {
+      await sendCapiEvent({ ...capiBase, eventName: "OrderSubmitted" });
+      await sendCapiEvent({ ...capiBase, eventName: "Purchase" });
+    })(),
+    new Promise((resolve) => setTimeout(resolve, 2500)),
+  ]).catch(() => undefined);
 
   return NextResponse.json({
     order_number: order.order_number,

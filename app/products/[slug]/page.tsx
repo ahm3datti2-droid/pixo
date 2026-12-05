@@ -16,13 +16,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = await fetchProductBySlug(decodeURIComponent(slug));
   if (!product) return { title: "المنتج غير موجود" };
+  const path = `/products/${encodeURIComponent(product.slug)}`;
   return {
     title: product.name,
     description: product.short_description,
+    alternates: { canonical: path },
     openGraph: {
       title: `${product.name} | Pixo`,
       description: product.short_description,
       type: "website",
+      url: path,
     },
   };
 }

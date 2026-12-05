@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import PolicyPage from "@/components/PolicyPage";
+import { pageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "سياسة الاسترجاع", description: "سياسة الاسترجاع الخاصة بمتجر Pixo للمنتجات الرقمية والخدمات." };
+export const metadata: Metadata = { ...pageSeo("/refund"), title: "سياسة الاسترجاع", description: "سياسة الاسترجاع الخاصة بمتجر Pixo للمنتجات الرقمية والخدمات." };
 
 export default function RefundPage() {
   return (
