@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import SplashScreen from "@/components/SplashScreen";
 import MetaPixel from "@/components/MetaPixel";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { getSettings } from "@/lib/settings";
 
 const cairo = Cairo({
@@ -15,8 +16,15 @@ const cairo = Cairo({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#6C4DFF",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://pixoeg.store"),
+  manifest: "/manifest.json",
+  appleWebApp: { capable: true, title: "Pixo", statusBarStyle: "black-translucent" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
   title: {
     default: "Pixo | حلول ديجيتال جاهزة لبيزنس أقوى",
     template: "%s | Pixo",
@@ -47,6 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <MetaPixel />
+        <ServiceWorkerRegister />
         <SplashScreen />
         <Header whatsappNumber={settings.whatsapp_number} announcementText={settings.announcement_text} />
         <main className="flex-1">{children}</main>
