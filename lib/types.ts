@@ -161,6 +161,15 @@ export interface SiteMessage {
   created_at: string;
 }
 
+/** طلب لم يكتمل: عميل كتب موبايله في صفحة الدفع ومشى من غير ما يبعت الطلب */
+export interface AbandonedCheckout {
+  id: string;
+  phone: string;
+  product_slug: string;
+  created_at: string;
+  contacted: boolean;
+}
+
 export interface SiteSettings {
   id?: string;
   store_name: string;
