@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { adminFetch } from "@/lib/admin-client";
 import type { Order, OrderStatus } from "@/lib/types";
-import { formatPrice, ORDER_STATUS_LABELS } from "@/lib/utils";
+import { formatPrice, ORDER_STATUS_LABELS, whatsappLink } from "@/lib/utils";
 
 const STATUS_FILTERS: Array<{ value: string; label: string }> = [
   { value: "all", label: "كل الطلبات" },
@@ -83,18 +83,35 @@ export default function AdminOrdersPage() {
       ) : (
         <div className="mt-5 space-y-3">
           {filtered.map((o) => (
-            <Link key={o.id} href={`/admin/orders/${o.id}`} className="block rounded-3xl border border-slate-100 bg-white p-4 shadow-sm transition hover:border-primary/40 sm:p-5 dark:border-white/10 dark:bg-white/5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-extrabold text-primary dark:text-accent" dir="ltr">{o.order_number}</span>
-                <span className="rounded-full bg-primary-light px-3 py-1 text-xs font-bold text-primary dark:bg-primary/20 dark:text-violet-300">
-                  {ORDER_STATUS_LABELS[o.status]}
-                </span>
-              </div>
-              <p className="mt-2 font-bold text-ink dark:text-white">{o.customer_name} <span className="font-normal text-slate-400" dir="ltr">{o.phone}</span></p>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                {o.product_name}{o.package_name ? ` — ${o.package_name}` : ""} • {formatPrice(o.total)} • {new Date(o.created_at).toLocaleDateString("ar-EG")}
-              </p>
-            </Link>
+            <div key={o.id} className="rounded-3xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5 dark:border-white/10 dark:bg-white/5">
+              <Link href={`/admin/orders/${o.id}`} className="block">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-extrabold text-primary dark:text-accent" dir="ltr">{o.order_number}</span>
+                  <span className="rounded-full bg-primary-light px-3 py-1 text-xs font-bold text-primary dark:bg-primary/20 dark:text-violet-300">
+                    {ORDER_STATUS_LABELS[o.status]}
+                  </span>
+                </div>
+                <p className="mt-2 font-bold text-ink dark:text-white">{o.customer_name} <span className="font-normal text-slate-400" dir="ltr">{o.phone}</span></p>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                  {o.product_name}{o.package_name ? ` — ${o.package_name}` : ""} • {formatPrice(o.total)} • {new Date(o.created_at).toLocaleDateString("ar-EG")}
+                </p>
+              </Link>
+              {o.status === "pending" && (
+                <div className="mt-3">
+                  <a
+                    href={whatsappLink(
+                      o.phone,
+                      `أهلاً ${o.customer_name}، أنا من Pixo — طلبك رقم ${o.order_number} (${o.product_name}) لسه قيد المراجعة. لو خلصت التحويل ابعتلنا سكرين شوت الإيصال عشان نأكد طلبك ونبدأ التنفيذ.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block rounded-full bg-[#25D366] px-4 py-2 text-sm font-bold text-white"
+                  >
+                    تذكير واتساب
+                  </a>
+                </div>
+              )}
+            </div>
           ))}
         </div>
       )}
