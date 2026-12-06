@@ -1,0 +1,29 @@
+import type { Metadata } from "next";
+import { fetchProducts } from "@/lib/data";
+import BundleBuilder from "@/components/BundleBuilder";
+import { pageSeo } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  ...pageSeo("/bundle"),
+  title: "كوّن باقتك",
+  description: "اختار الخدمات اللي عايزها من Pixo وشوف الإجمالي فوراً، واطلب الباقة على واتساب.",
+};
+
+export default async function BundlePage() {
+  const products = await fetchProducts();
+  const blackFriday = products.find((p) => p.slug === "عرض-البلاك-فرايدي") ?? null;
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <h1 className="text-3xl font-extrabold text-ink dark:text-white">كوّن باقتك</h1>
+      <p className="mt-2 text-slate-500 dark:text-slate-400">
+        جمّع الخدمات اللي بيزنسك محتاجها في باقة واحدة، واطلبها على واتساب برسالة جاهزة.
+      </p>
+      <div className="mt-8">
+        <BundleBuilder products={products} blackFriday={blackFriday} />
+      </div>
+    </div>
+  );
+}
