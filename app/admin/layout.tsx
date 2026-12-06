@@ -11,6 +11,7 @@ const NAV = [
   { href: "/admin/products", label: "🛍️ المنتجات" },
   { href: "/admin/categories", label: "🗂️ التصنيفات" },
   { href: "/admin/orders", label: "📦 الطلبات" },
+  { href: "/admin/abandoned", label: "🛒 طلبات لم تكتمل" },
   { href: "/admin/coupons", label: "🎟️ الكوبونات" },
   { href: "/admin/portfolio", label: "🖼️ الأعمال" },
   { href: "/admin/testimonials", label: "⭐ آراء العملاء" },
