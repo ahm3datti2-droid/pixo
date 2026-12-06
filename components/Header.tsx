@@ -9,6 +9,7 @@ import { whatsappLink } from "@/lib/utils";
 const NAV = [
   { href: "/", label: "الرئيسية" },
   { href: "/products", label: "المنتجات" },
+  { href: "/bundle", label: "كوّن باقتك" },
   { href: "/works", label: "أعمالنا" },
   { href: "/blog", label: "المدونة" },
   { href: "/about", label: "من نحن" },

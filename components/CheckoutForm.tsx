@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Product, SiteSettings } from "@/lib/types";
 import { formatPrice, isValidEgyptianPhone, whatsappLink } from "@/lib/utils";
 import { trackPixel, trackPixelCustom } from "@/lib/pixel";
@@ -50,6 +50,44 @@ export default function CheckoutForm({
   const basePrice = pkg ? pkg.price : product.price;
   const discount = coupon ? coupon.discount : 0;
   const total = useMemo(() => Math.max(0, basePrice - discount), [basePrice, discount]);
+
+  /**
+   * طلب لم يكتمل: لو العميل كتب رقم موبايل صحيح وسيب صفحة الدفع من غير
+   * ما يبعت الطلب، بنبعت مرة واحدة بس (beacon) رقمه واسم المنتج عشان
+   * الأدمن يقدر يتابعه على واتساب. مفيش أي إرسال بعد الطلب الناجح.
+   */
+  const phoneRef = useRef(phone);
+  phoneRef.current = phone;
+  const successRef = useRef(false);
+  successRef.current = success !== null;
+  const abandonedSentRef = useRef(false);
+
+  useEffect(() => {
+    function recordAbandoned() {
+      if (abandonedSentRef.current || successRef.current) return;
+      const currentPhone = phoneRef.current;
+      if (!isValidEgyptianPhone(currentPhone)) return;
+      abandonedSentRef.current = true;
+      try {
+        const blob = new Blob(
+          [JSON.stringify({ phone: currentPhone.replace(/\D/g, ""), product_slug: product.slug })],
+          { type: "application/json" }
+        );
+        navigator.sendBeacon("/api/abandoned", blob);
+      } catch {
+        // فشل التسجيل مش بيأثر على العميل إطلاقاً
+      }
+    }
+    function onVisibility() {
+      if (document.visibilityState === "hidden") recordAbandoned();
+    }
+    window.addEventListener("beforeunload", recordAbandoned);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("beforeunload", recordAbandoned);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [product.slug]);
 
   function copyText(text: string, key: string) {
     navigator.clipboard?.writeText(text).catch(() => undefined);
