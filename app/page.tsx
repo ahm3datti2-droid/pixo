@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { fetchCategories, fetchPortfolio, fetchProducts, fetchTestimonials } from "@/lib/data";
+import { caseStudyForLink } from "@/lib/case-studies";
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
 import { getSettings } from "@/lib/settings";
 import ProductCard from "@/components/ProductCard";
@@ -197,6 +198,15 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+          <div className="mt-8 text-center">
+            <Link
+              href="/bundle"
+              className="inline-block rounded-full bg-primary px-8 py-3.5 font-bold text-white shadow-lg shadow-primary/30 transition hover:bg-primary-dark"
+            >
+              كوّن باقتك بنفسك ←
+            </Link>
+            <p className="mt-2 text-sm text-slate-400">اختار الخدمات اللي عايزها وشوف الإجمالي فوراً</p>
+          </div>
         </div>
       </section>
 
@@ -222,6 +232,22 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Live demo */}
+      <section className="mx-auto max-w-7xl px-4 pb-4 sm:px-6">
+        <div className="flex flex-col items-center justify-between gap-4 rounded-3xl border border-primary/20 bg-primary-light/60 p-6 text-center sm:flex-row sm:text-right dark:border-primary/30 dark:bg-primary/10">
+          <div>
+            <h2 className="text-xl font-extrabold text-ink dark:text-white">جرّب بنفسك قبل ما تطلب</h2>
+            <p className="mt-1 text-slate-500 dark:text-slate-400">متجر تجريبي ومنيو QR تجريبي — شوف شكل شغلك هيبقى عامل إزاي.</p>
+          </div>
+          <Link
+            href="/demo"
+            className="shrink-0 rounded-full bg-primary px-7 py-3.5 font-bold text-white shadow-lg shadow-primary/30 transition hover:bg-primary-dark"
+          >
+            افتح الديمو ←
+          </Link>
+        </div>
+      </section>
+
       {/* Portfolio */}
       {portfolio.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
@@ -235,22 +261,37 @@ export default async function HomePage() {
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {portfolio.slice(0, 6).map((w) => (
-              <div key={w.id} className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm dark:border-white/10 dark:bg-white/5">
-                {w.image_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={w.image_url} alt={w.title} className="aspect-[16/10] w-full object-cover" loading="lazy" />
-                ) : (
-                  <div className="flex aspect-[16/10] w-full items-center justify-center bg-gradient-to-br from-primary to-accent text-5xl font-extrabold text-white">
-                    {w.title.trim().charAt(0)}
+            {portfolio.slice(0, 6).map((w) => {
+              const study = caseStudyForLink(w.link);
+              const card = (
+                <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/5">
+                  {w.image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={w.image_url} alt={w.title} className="aspect-[16/10] w-full object-cover" loading="lazy" />
+                  ) : (
+                    <div className="flex aspect-[16/10] w-full items-center justify-center bg-gradient-to-br from-primary to-accent text-5xl font-extrabold text-white">
+                      {w.title.trim().charAt(0)}
+                    </div>
+                  )}
+                  <div className="p-5">
+                    <h3 className="font-bold text-ink dark:text-white">{w.title}</h3>
+                    {w.category && <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{w.category}</p>}
+                    {study && (
+                      <span className="mt-3 inline-block text-sm font-bold text-primary dark:text-accent">
+                        شوف التفاصيل ←
+                      </span>
+                    )}
                   </div>
-                )}
-                <div className="p-5">
-                  <h3 className="font-bold text-ink dark:text-white">{w.title}</h3>
-                  {w.category && <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{w.category}</p>}
                 </div>
-              </div>
-            ))}
+              );
+              return study ? (
+                <Link key={w.id} href={`/works/${study.slug}`} className="block">
+                  {card}
+                </Link>
+              ) : (
+                <div key={w.id}>{card}</div>
+              );
+            })}
           </div>
         </section>
       )}

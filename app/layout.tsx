@@ -4,10 +4,12 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import SiteChat from "@/components/SiteChat";
 import SplashScreen from "@/components/SplashScreen";
 import MetaPixel from "@/components/MetaPixel";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { getSettings } from "@/lib/settings";
+import { fetchProducts } from "@/lib/data";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -47,6 +49,7 @@ const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('pixo-theme');i
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const settings = await getSettings();
+  const products = await fetchProducts();
 
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} h-full antialiased`} suppressHydrationWarning>
@@ -61,6 +64,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer settings={settings} />
         <FloatingWhatsApp whatsappNumber={settings.whatsapp_number} />
+        <SiteChat
+          products={products}
+          whatsappNumber={settings.whatsapp_number}
+          instapay={settings.instapay_address}
+          vodafoneCash={settings.vodafone_cash_number}
+        />
       </body>
     </html>
   );

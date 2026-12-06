@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { fetchProducts } from "@/lib/data";
 import { ARTICLES } from "@/lib/articles";
+import { CASE_STUDIES } from "@/lib/case-studies";
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://pixo.vercel.app";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticPages = ["", "/products", "/works", "/blog", "/about", "/contact", "/track", "/terms", "/privacy", "/refund"];
+  const staticPages = ["", "/products", "/bundle", "/demo", "/demo/menu", "/works", "/blog", "/about", "/contact", "/track", "/terms", "/privacy", "/refund"];
   const entries: MetadataRoute.Sitemap = staticPages.map((p) => ({
     url: `${BASE}${p}`,
     lastModified: new Date(),
@@ -16,6 +17,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push({
       url: `${BASE}/blog/${encodeURIComponent(article.slug)}`,
       lastModified: new Date(article.date),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  }
+  for (const study of CASE_STUDIES) {
+    entries.push({
+      url: `${BASE}/works/${study.slug}`,
+      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
     });
