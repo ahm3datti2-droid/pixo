@@ -5,7 +5,6 @@ import { caseStudyForLink } from "@/lib/case-studies";
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
 import { getSettings } from "@/lib/settings";
 import ProductCard from "@/components/ProductCard";
-import BlackFridayCountdown from "@/components/BlackFridayCountdown";
 import { formatPrice, whatsappLink } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -78,17 +77,14 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* Black Friday offer */}
+      {/* Launch bundle offer */}
       <Link
-        href="/products/عرض-البلاك-فرايدي"
+        href="/products/باقة-الانطلاقة"
         className="block bg-night px-4 py-3 text-center text-sm font-bold text-white transition hover:brightness-125 sm:text-base"
       >
-        <span className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
-          <span>
-            مدّينا عرض <span className="text-amber-400">البلاك فرايدي</span> لحد 7 ديسمبر — كل حاجة بـ{" "}
-            <span className="text-amber-400">7,500 جنيه</span> بس · شوف العرض ←
-          </span>
-          <BlackFridayCountdown />
+        <span>
+          عرض مؤقت — <span className="text-amber-400">باقة الانطلاقة</span>: متجرك الإلكتروني + 20 تصميم + 4 ريلز بـ{" "}
+          <span className="text-amber-400">4,000 جنيه</span> بدل 6,000 · شوف العرض ←
         </span>
       </Link>
 
