@@ -118,6 +118,19 @@ export const CASE_STUDIES: CaseStudy[] = [
       "الطلبات عن طريق واتساب 01281644468",
     ],
   },
+  {
+    slug: "heba-ramadan",
+    title: "هبة رمضان",
+    category: "أتيليه فساتين زفاف وميكب",
+    url: "https://www.hebaramadan.com",
+    built: [
+      "أتيليه فساتين زفاف وميكب",
+      "فساتين زفاف وسواريه وخطوبة وأطفال",
+      "باقات ميكب للعروسة والسواريه والخطوبة",
+      "حجز موعد أونلاين",
+      "لوحة تحكم لإدارة الفساتين والباقات والحجوزات",
+    ],
+  },
 ];
 
 export function getCaseStudy(slug: string): CaseStudy | null {

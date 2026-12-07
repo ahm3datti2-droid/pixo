@@ -572,6 +572,7 @@ export const FALLBACK_PORTFOLIO: PortfolioItem[] = [
   { id: "work-ims", title: "نظام الإدارة المتكامل", image_url: "/images/works/ims.svg", link: "https://integrated-management-system-flame.vercel.app", category: "نظام إدارة مؤسسة تعليمية", sort_order: 9, created_at: "2026-11-26T00:00:00.000Z" },
   { id: "work-al-hakamdar", title: "AL-HAKAMDAR STORE", image_url: "/images/works/al-hakamdar.svg", link: "https://www.alhakamdar.store", category: "متجر موبايلات — جديد ومستعمل وإكسسوارات وصيانة", sort_order: 10, created_at: "2026-12-04T00:00:00.000Z" },
   { id: "work-mekkawy", title: "مكاوي للمفروشات", image_url: "/images/works/mekkawy.svg", link: "https://www.mekkawy-ismalia.store", category: "متجر مفروشات — بطاطين وملايات ومفارش عرايس", sort_order: 11, created_at: "2026-12-04T00:00:00.000Z" },
+  { id: "work-heba-ramadan", title: "هبة رمضان", image_url: "/images/works/heba-ramadan.svg", link: "https://www.hebaramadan.com", category: "أتيليه فساتين زفاف وميكب — حجز موعد أونلاين", sort_order: 12, created_at: "2026-12-08T00:00:00.000Z" },
 ];
 
 /* ------------------------------------------------------------------ */
