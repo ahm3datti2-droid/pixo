@@ -263,7 +263,8 @@ insert into portfolio (title, image_url, link, category, sort_order) values
   ('NEXORA BI', '/images/works/nexora-bi.svg', 'https://nexora-business-intelligence.vercel.app', 'منصة ذكاء أعمال', 8),
   ('نظام الإدارة المتكامل', '/images/works/ims.svg', 'https://integrated-management-system-flame.vercel.app', 'نظام إدارة مؤسسة تعليمية', 9),
   ('AL-HAKAMDAR STORE', '/images/works/al-hakamdar.svg', 'https://www.alhakamdar.store', 'متجر موبايلات — جديد ومستعمل وإكسسوارات وصيانة', 10),
-  ('مكاوي للمفروشات', '/images/works/mekkawy.svg', 'https://www.mekkawy-ismalia.store', 'متجر مفروشات — بطاطين وملايات ومفارش عرايس', 11)
+  ('مكاوي للمفروشات', '/images/works/mekkawy.svg', 'https://www.mekkawy-ismalia.store', 'متجر مفروشات — بطاطين وملايات ومفارش عرايس', 11),
+  ('هبة رمضان', '/images/works/heba-ramadan.svg', 'https://www.hebaramadan.com', 'أتيليه فساتين زفاف وميكب — حجز موعد أونلاين', 12)
 on conflict do nothing;
 
 -- ---------- كوبون ترحيبي ----------
