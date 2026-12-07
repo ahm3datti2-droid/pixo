@@ -80,11 +80,11 @@ export default async function HomePage() {
       {/* Launch bundle offer */}
       <Link
         href="/products/باقة-الانطلاقة"
-        className="block bg-night px-4 py-3 text-center text-sm font-bold text-white transition hover:brightness-125 sm:text-base"
+        className="led-panel block px-4 py-3 text-center text-sm font-bold text-white transition hover:brightness-125 sm:text-base"
       >
-        <span>
-          عرض مؤقت — <span className="text-amber-400">باقة الانطلاقة</span>: متجرك الإلكتروني + 20 تصميم + 4 ريلز بـ{" "}
-          <span className="text-amber-400">4,000 جنيه</span> بدل 6,000 · شوف العرض ←
+        <span className="led-white relative z-10">
+          عرض مؤقت — <span className="led-amber text-amber-400">باقة الانطلاقة</span>: متجرك الإلكتروني + 20 تصميم + 4 ريلز بـ{" "}
+          <span className="led-amber text-amber-400">4,000 جنيه</span> بدل 6,000 · شوف العرض ←
         </span>
       </Link>
 
