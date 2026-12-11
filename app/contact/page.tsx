@@ -42,6 +42,11 @@ export default async function ContactPage() {
             <h2 className="font-extrabold text-ink dark:text-white">معلومات التواصل</h2>
             <ul className="mt-3 space-y-2 text-sm text-slate-500 dark:text-slate-400">
               <li>واتساب / موبايل: <span className="font-bold text-ink dark:text-white" dir="ltr">{settings.whatsapp_number}</span></li>
+              <li>المقر: الإسماعيلية، مصر — بنخدم كل المحافظات أونلاين</li>
+              <li>مواعيد الرد: يومياً على واتساب</li>
+              <li>الموقع الإلكتروني: <span className="font-bold text-ink dark:text-white" dir="ltr">www.pixoeg.store</span></li>
+              <li>فيسبوك: <a href="https://www.facebook.com/pixo.egypt" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline dark:text-accent" dir="ltr">facebook.com/pixo.egypt</a></li>
+              <li>إنستجرام: <a href="https://www.instagram.com/pixo_egy" target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline dark:text-accent" dir="ltr">@pixo_egy</a></li>
               <li>الدفع: إنستاباي أو فودافون كاش</li>
               <li>العملة: الجنيه المصري (ج.م)</li>
               <li>كل منتجاتنا رقمية — بدون شحن</li>
