@@ -12,13 +12,13 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/products/${encodeURIComponent(product.slug)}`}
-      className={`group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl dark:bg-white/5 dark:hover:shadow-black/40 ${
+      className={`group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_10px_40px_-12px_rgba(108,77,255,0.18)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_-12px_rgba(108,77,255,0.28)] dark:bg-white/5 dark:shadow-[0_10px_40px_-12px_rgba(0,0,0,0.55)] dark:hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.65)] ${
         product.highlighted
           ? "border-2 border-primary shadow-lg shadow-primary/20 dark:border-primary"
-          : "border border-slate-100 dark:border-white/10"
+          : "border border-slate-100/80 dark:border-white/10"
       }`}
     >
-      <div className="relative">
+      <div className="relative bg-gradient-to-br from-primary-light to-mist dark:from-white/10 dark:to-white/5">
         <ProductVisual product={product} className="aspect-[16/10] w-full" />
         {discount > 0 && (
           <span className="absolute right-3 top-3 rounded-full bg-rose-500 px-3 py-1 text-xs font-bold text-white shadow">
@@ -63,7 +63,7 @@ export default function ProductCard({ product }: { product: Product }) {
               {product.delivery_type === "subscription" && <span className="text-xs font-medium text-slate-400"> / شهرياً</span>}
             </div>
           </div>
-          <span className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition group-hover:bg-primary-dark">
+          <span className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition-all duration-300 group-hover:bg-primary-dark">
             اطلب دلوقتي
           </span>
         </div>

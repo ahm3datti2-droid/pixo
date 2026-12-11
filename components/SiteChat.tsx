@@ -180,7 +180,7 @@ export default function SiteChat({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "إغلاق المساعد" : "فتح المساعد"}
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-xl shadow-primary/30 transition hover:scale-105"
+        className="fixed bottom-24 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-xl shadow-primary/30 transition-all duration-300 hover:scale-105 md:bottom-5"
       >
         {open ? (
           <span className="text-2xl font-bold" aria-hidden="true">✕</span>
@@ -192,7 +192,7 @@ export default function SiteChat({
       </button>
 
       {open && (
-        <div className="fixed bottom-24 right-4 z-50 flex w-[min(92vw,380px)] flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-2xl dark:border-white/10 dark:bg-night sm:right-5">
+        <div className="fixed bottom-44 right-4 z-50 flex w-[min(92vw,380px)] flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-2xl dark:border-white/10 dark:bg-night sm:right-5 md:bottom-24">
           <div className="flex items-center justify-between bg-primary px-5 py-4 text-white">
             <div>
               <p className="font-extrabold">مساعد Pixo</p>

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Category, Product } from "@/lib/types";
 import { DELIVERY_TYPE_LABELS } from "@/lib/utils";
 import ProductCard from "@/components/ProductCard";
+import Reveal from "@/components/Reveal";
 
 type Sort = "newest" | "price-asc" | "price-desc";
 
@@ -69,7 +70,7 @@ export default function ShopClient({
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="ابحث عن منتج… مثال: متجر، لوجو، منيو"
+          placeholder="ابحث عن منتج مثال: متجر، لوجو، منيو"
           className={inputCls}
           aria-label="ابحث عن منتج"
         />
@@ -173,8 +174,10 @@ export default function ShopClient({
       </p>
 
       <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((p) => (
-          <ProductCard key={p.id} product={p} />
+        {filtered.map((p, i) => (
+          <Reveal key={p.id} delay={(i % 3) * 80} className="h-full">
+            <ProductCard product={p} />
+          </Reveal>
         ))}
       </div>
     </div>
