@@ -250,14 +250,14 @@ export default async function HomePage() {
           <div className="mb-6 flex items-end justify-between">
             <div>
               <h2 className="text-2xl font-extrabold text-ink dark:text-white sm:text-3xl">من أعمالنا</h2>
-              <p className="mt-1 text-slate-500 dark:text-slate-400">نماذج من الشغل اللي سلّمناه</p>
+              <p className="mt-1 text-slate-500 dark:text-slate-400">{portfolio.length} مشروع منشور وشغال دلوقتي — ده أحدث شغلنا</p>
             </div>
             <Link href="/works" className="hidden font-bold text-primary hover:underline dark:text-accent sm:block">
               عرض كل الأعمال ←
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {portfolio.slice(0, 6).map((w) => {
+            {[...portfolio].sort((a, b) => b.sort_order - a.sort_order).slice(0, 6).map((w) => {
               const study = caseStudyForLink(w.link);
               const card = (
                 <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/5">
