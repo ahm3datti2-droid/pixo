@@ -42,6 +42,7 @@ export default async function ContactPage() {
             <h2 className="font-extrabold text-ink dark:text-white">معلومات التواصل</h2>
             <ul className="mt-3 space-y-2 text-sm text-slate-500 dark:text-slate-400">
               <li>واتساب / موبايل: <span className="font-bold text-ink dark:text-white" dir="ltr">{settings.whatsapp_number}</span></li>
+              <li>البريد الإلكتروني: <a href="mailto:info@pixoeg.store" className="font-bold text-primary hover:underline dark:text-accent" dir="ltr">info@pixoeg.store</a></li>
               <li>المقر: الإسماعيلية، مصر — بنخدم كل المحافظات أونلاين</li>
               <li>مواعيد الرد: يومياً على واتساب</li>
               <li>الموقع الإلكتروني: <span className="font-bold text-ink dark:text-white" dir="ltr">www.pixoeg.store</span></li>
