@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import MobileBottomNav from "@/components/MobileBottomNav";
 import SiteChat from "@/components/SiteChat";
 import SplashScreen from "@/components/SplashScreen";
 import MetaPixel from "@/components/MetaPixel";
@@ -61,8 +62,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <ServiceWorkerRegister />
         <SplashScreen />
         <Header whatsappNumber={settings.whatsapp_number} announcementText={settings.announcement_text} />
-        <main className="flex-1">{children}</main>
-        <Footer settings={settings} />
+        <div className="flex flex-1 flex-col pb-20 md:pb-0">
+          <main className="flex-1">{children}</main>
+          <Footer settings={settings} />
+        </div>
         <FloatingWhatsApp whatsappNumber={settings.whatsapp_number} />
         <SiteChat
           products={products}
@@ -70,6 +73,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           instapay={settings.instapay_address}
           vodafoneCash={settings.vodafone_cash_number}
         />
+        <MobileBottomNav />
       </body>
     </html>
   );
