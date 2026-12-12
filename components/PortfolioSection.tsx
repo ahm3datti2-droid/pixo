@@ -77,23 +77,23 @@ function WorkCard({
   const own = host !== null && OWN_HOSTS.has(host);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-colors duration-300 hover:border-primary/40 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-violet-300/40">
-      <div className="relative overflow-hidden">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-white shadow-sm shadow-ink/5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none dark:hover:border-violet-300/40">
+      <div className="relative overflow-hidden bg-mist dark:bg-white/5">
         {item.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={item.image_url}
             alt={item.title}
             loading="lazy"
-            className="aspect-[16/10] w-full object-cover"
+            className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
         ) : (
-          <div className="flex aspect-[16/10] w-full items-center justify-center bg-primary-light font-heading text-5xl font-extrabold text-primary dark:bg-primary/15 dark:text-violet-200">
+          <div className="flex aspect-[16/10] w-full items-center justify-center bg-primary-light font-heading text-5xl font-extrabold text-primary transition-transform duration-500 ease-out group-hover:scale-105 dark:bg-primary/15 dark:text-violet-200">
             {item.title.trim().charAt(0)}
           </div>
         )}
         {own && (
-          <span className="absolute start-3 top-3 rounded-full bg-ink/60 px-2.5 py-1 text-[11px] font-bold text-white">
+          <span className="absolute start-3 top-3 rounded-full bg-ink/55 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm backdrop-blur-sm">
             مشروع خاص بـ Pixo
           </span>
         )}
@@ -237,7 +237,7 @@ export default function PortfolioSection({
             </button>
           </div>
         ) : (
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((item, i) => (
               <div
                 key={`${active}-${item.id}`}

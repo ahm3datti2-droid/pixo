@@ -3,13 +3,15 @@ import Reveal from "@/components/Reveal";
 import { formatPrice } from "@/lib/utils";
 
 /**
- * شبكة خدمات بسيطة وموحّدة: 6 كروت خفيفة بنفس الشكل.
- * الأسعار والروابط جاية من الكتالوج الحقيقي (بتتمرر من الصفحة) —
+ * شبكة خدمات بسيطة وموحّدة: 6 كروت بنفس الشكل، كل كارت بصورة بانر المنتج فوق.
+ * الأسعار والروابط والصور جاية من الكتالوج الحقيقي (بتتمرر من الصفحة) —
  * لو منتج مش موجود، السعر بيختفي والرابط بيروح لصفحة المنتجات.
  */
 export interface ServiceLink {
   price: number;
   href: string;
+  /** صورة بانر المنتج من الكتالوج — لو مش موجودة بيظهر هيدر بالأيقونة بدلها */
+  image?: string | null;
 }
 
 export interface ServicesBentoProps {
@@ -102,61 +104,96 @@ export default function ServicesBento({ ai, store, web, marketing, branding, sys
             <Reveal key={card.ar} delay={(i % 3) * 60} className="h-full">
               <Link
                 href={card.service?.href ?? card.fallbackHref}
-                className="group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition-colors duration-300 hover:border-primary/40 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-violet-300/40 sm:p-7"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-colors duration-300 hover:border-primary/40 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-violet-300/40"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-light text-primary dark:bg-primary/15 dark:text-violet-200">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-5 w-5"
-                  >
-                    <path d={card.icon} />
-                  </svg>
-                </span>
-                <h3 className="mt-5 font-heading text-xl font-extrabold text-ink dark:text-white">
-                  {card.ar}
-                </h3>
-                <p
-                  dir="ltr"
-                  className="font-latin mt-1 text-start text-[11px] font-bold uppercase tracking-[0.16em] text-primary/70 dark:text-violet-300/80"
-                >
-                  {card.en}
-                </p>
-                <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">
-                  {card.desc}
-                </p>
-                <span className="mt-auto flex items-center justify-between gap-3 pt-6">
-                  {card.service ? (
-                    <span className="text-sm font-semibold text-secondary dark:text-slate-400">
-                      يبدأ من{" "}
-                      <span className="font-heading text-base font-extrabold text-ink dark:text-white">
-                        {formatPrice(card.service.price)}
+                {card.service?.image ? (
+                  <span className="block aspect-[4/3] w-full overflow-hidden bg-mist dark:bg-white/[0.04]">
+                    {/* بانرات المنتجات 4/3 بالظبط، فالقص هنا صفر والنص والسعر اللي عليها بيظهروا كاملين */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={card.service.image}
+                      alt={card.ar}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </span>
+                ) : (
+                  <span className="flex aspect-[4/3] w-full items-center justify-center bg-primary-light/60 dark:bg-primary/10">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-primary dark:bg-white/10 dark:text-violet-200">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-7 w-7"
+                      >
+                        <path d={card.icon} />
+                      </svg>
+                    </span>
+                  </span>
+                )}
+                <span className="flex flex-1 flex-col p-6 sm:p-7">
+                  <span className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary dark:bg-primary/15 dark:text-violet-200">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-5 w-5"
+                      >
+                        <path d={card.icon} />
+                      </svg>
+                    </span>
+                    <span>
+                      <h3 className="font-heading text-xl font-extrabold text-ink dark:text-white">
+                        {card.ar}
+                      </h3>
+                      <span
+                        dir="ltr"
+                        className="font-latin mt-0.5 block text-start text-[11px] font-bold uppercase tracking-[0.16em] text-primary/70 dark:text-violet-300/80"
+                      >
+                        {card.en}
                       </span>
                     </span>
-                  ) : (
-                    <span className="text-sm font-bold text-primary dark:text-violet-300">
-                      شوف التفاصيل
+                  </span>
+                  <span className="mt-3 block leading-relaxed text-secondary dark:text-slate-400">
+                    {card.desc}
+                  </span>
+                  <span className="mt-auto flex items-center justify-between gap-3 pt-6">
+                    {card.service ? (
+                      <span className="text-sm font-semibold text-secondary dark:text-slate-400">
+                        يبدأ من{" "}
+                        <span className="font-heading text-base font-extrabold text-ink dark:text-white">
+                          {formatPrice(card.service.price)}
+                        </span>
+                      </span>
+                    ) : (
+                      <span className="text-sm font-bold text-primary dark:text-violet-300">
+                        شوف التفاصيل
+                      </span>
+                    )}
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white dark:bg-primary/15 dark:text-violet-200 dark:group-hover:bg-primary dark:group-hover:text-white">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-4 w-4"
+                      >
+                        <path d="M19 12H5" />
+                        <path d="m12 19-7-7 7-7" />
+                      </svg>
                     </span>
-                  )}
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white dark:bg-primary/15 dark:text-violet-200 dark:group-hover:bg-primary dark:group-hover:text-white">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-4 w-4"
-                    >
-                      <path d="M19 12H5" />
-                      <path d="m12 19-7-7 7-7" />
-                    </svg>
                   </span>
                 </span>
               </Link>

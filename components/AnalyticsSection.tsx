@@ -96,22 +96,25 @@ export default function AnalyticsSection() {
         </Reveal>
 
         <div className="mt-14 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <ul className="grid gap-8 sm:grid-cols-2">
+          <Reveal className="order-2 lg:order-1">
+            <ul className="grid gap-4 sm:grid-cols-2">
               {FEATURES.map((feature) => (
-                <li key={feature.title}>
+                <li
+                  key={feature.title}
+                  className="rounded-3xl border border-line bg-mist/60 p-6 dark:border-white/10 dark:bg-white/[0.03]"
+                >
                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-light text-primary dark:bg-primary/15 dark:text-violet-300">
                     {feature.icon}
                   </span>
                   <h3 className="mt-4 font-heading text-lg font-bold leading-snug text-ink dark:text-white">
                     {feature.title}
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-secondary dark:text-slate-400">{feature.text}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-secondary dark:text-slate-400">{feature.text}</p>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/consultation"
                 className="inline-flex items-center rounded-full bg-primary px-8 py-4 font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-[#5135E8]"
@@ -127,29 +130,50 @@ export default function AnalyticsSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={100}>
-            <div className="rounded-[28px] border border-line bg-mist p-6 dark:border-white/10 dark:bg-white/[0.04] sm:p-8">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-heading text-lg font-bold text-ink dark:text-white">نظرة على الأداء</h3>
-                <span className="rounded-full bg-primary-light px-3 py-1 text-xs font-bold text-primary dark:bg-primary/15 dark:text-violet-200">
-                  مثال توضيحي
-                </span>
+          <Reveal delay={100} className="order-1 lg:order-2">
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-16 end-[-6%] h-64 w-64 rounded-full bg-primary-light/80 blur-3xl dark:bg-primary/10"
+              />
+              <div className="relative rounded-[28px] border border-line bg-white p-2 shadow-xl shadow-primary/10 dark:border-white/10 dark:bg-white/5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/pixo-dashboard-wide.png"
+                  alt="لوحة تحكم Pixo لمتابعة الأداء والتقارير"
+                  width={1920}
+                  height={1080}
+                  loading="lazy"
+                  className="aspect-video w-full rounded-[20px] bg-mist object-cover"
+                />
               </div>
 
-              <div className="mt-8 space-y-7">
-                {EXAMPLE_ROWS.map((row) => (
-                  <div key={row.label}>
-                    <p className="text-sm font-bold text-secondary dark:text-slate-300">{row.label}</p>
-                    <div className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-primary-light dark:bg-white/10">
-                      <div className="h-full rounded-full bg-primary/70" style={{ width: row.width }} />
+              <div className="relative z-10 mx-4 -mt-12 rounded-[24px] border border-line bg-white p-6 shadow-xl shadow-primary/10 dark:border-white/10 dark:bg-night sm:mx-8 sm:p-7">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-heading text-lg font-bold text-ink dark:text-white">نظرة على الأداء</h3>
+                  <span className="rounded-full bg-primary-light px-3 py-1 text-xs font-bold text-primary dark:bg-primary/15 dark:text-violet-200">
+                    مثال توضيحي
+                  </span>
+                </div>
+
+                <div className="mt-7 space-y-6">
+                  {EXAMPLE_ROWS.map((row) => (
+                    <div key={row.label}>
+                      <p className="text-sm font-bold text-secondary dark:text-slate-300">{row.label}</p>
+                      <div className="mt-2.5 h-3 overflow-hidden rounded-full bg-primary-light dark:bg-white/10">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-l from-primary to-violet-400"
+                          style={{ width: row.width }}
+                        />
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
 
-              <p className="mt-8 border-t border-line pt-5 text-sm leading-relaxed text-secondary dark:border-white/10 dark:text-slate-400">
-                الشكل ده توضيحي بس، وأرقام شغلك الحقيقية بتوصلك في تقاريرك.
-              </p>
+                <p className="mt-7 border-t border-line pt-5 text-sm leading-relaxed text-secondary dark:border-white/10 dark:text-slate-400">
+                  الشكل ده توضيحي بس، وأرقام شغلك الحقيقية بتوصلك في تقاريرك.
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>
