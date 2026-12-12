@@ -61,18 +61,18 @@ function SectionHeader({
       <p className="text-sm font-bold text-primary dark:text-violet-300">{eyebrow}</p>
       <h2 className="mt-2 text-3xl font-extrabold text-ink dark:text-white sm:text-4xl">{title}</h2>
       {subtitle ? (
-        <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-slate-500 dark:text-slate-400">{subtitle}</p>
+        <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-secondary dark:text-slate-400">{subtitle}</p>
       ) : null}
     </div>
   );
 }
 
 const BTN_DETAILS =
-  "inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-bold text-white shadow-md shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-dark";
+  "inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-bold text-white shadow-md shadow-primary/25 transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:bg-primary-dark";
 const BTN_LIVE =
-  "inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 px-4 py-2 text-sm font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary dark:border-white/20 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-300";
+  "inline-flex items-center justify-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-bold text-ink transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:border-primary hover:text-primary dark:border-white/20 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-300";
 const BTN_WHATSAPP =
-  "inline-flex items-center justify-center rounded-full bg-[#25D366] px-4 py-2 text-sm font-bold text-white shadow-md shadow-green-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-95";
+  "inline-flex items-center justify-center rounded-full bg-[#25D366] px-4 py-2 text-sm font-bold text-white shadow-md shadow-green-500/25 transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:brightness-95";
 
 function WorkCard({
   item,
@@ -88,7 +88,7 @@ function WorkCard({
   const stoppedStudy = CASE_STUDIES.find((c) => c.url === null && c.title === item.title) ?? null;
   const study = caseStudyForLink(item.link) ?? stoppedStudy;
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-[0_2px_20px_-6px_rgba(26,26,46,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_-12px_rgba(108,77,255,0.25)] dark:border-white/10 dark:bg-white/5">
+    <article className="flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_2px_20px_-6px_rgba(26,26,46,0.08)] transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_12px_40px_-12px_rgba(108,77,255,0.25)] dark:border-white/10 dark:bg-white/5">
       <div className="relative bg-mist dark:bg-white/5">
         {item.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -106,7 +106,7 @@ function WorkCard({
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-lg font-bold text-ink dark:text-white">{item.title}</h3>
-        {item.category && <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{item.category}</p>}
+        {item.category && <p className="mt-1 text-sm text-secondary dark:text-slate-400">{item.category}</p>}
         <div className="mt-auto flex flex-wrap gap-2 pt-4">
           {study && (
             <Link href={`/works/${study.slug}`} className={BTN_DETAILS}>
@@ -193,7 +193,7 @@ export default function WorksExplorer({
               <h1 className="mt-2 text-4xl font-extrabold text-ink dark:text-white sm:text-5xl">
                 شغلنا بيتكلم عننا
               </h1>
-              <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-secondary dark:text-slate-400">
                 {total} مشروع منشور تقدر تشوفه بنفسك دلوقتي: {clientProjects.length} مشروع سلّمناه
                 لعملائنا، و{ownProjects.length} مشروع خاص بينا بنشغّله كل يوم.
               </p>
@@ -220,7 +220,7 @@ export default function WorksExplorer({
                 className={`rounded-full border px-4 py-2 text-sm font-bold transition-all duration-300 ${
                   activeFilter === null
                     ? "border-primary bg-primary text-white shadow-lg shadow-primary/25"
-                    : "border-slate-300 bg-white text-ink hover:border-primary hover:text-primary dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-300"
+                    : "border-line bg-white text-ink hover:border-primary hover:text-primary dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-300"
                 }`}
               >
                 الكل
@@ -239,7 +239,7 @@ export default function WorksExplorer({
                     className={`rounded-full border px-4 py-2 text-sm font-bold transition-all duration-300 ${
                       active
                         ? "border-primary bg-primary text-white shadow-lg shadow-primary/25"
-                        : "border-slate-300 bg-white text-ink hover:border-primary hover:text-primary dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-300"
+                        : "border-line bg-white text-ink hover:border-primary hover:text-primary dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-300"
                     }`}
                   >
                     {label}
@@ -253,9 +253,9 @@ export default function WorksExplorer({
           )}
 
           {visibleClients.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-slate-300 p-10 text-center dark:border-white/15">
+            <div className="rounded-[28px] border border-dashed border-line p-10 text-center dark:border-white/15">
               <p className="font-bold text-ink dark:text-white">مفيش مشاريع في التصنيف ده لسه</p>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-secondary dark:text-slate-400">
                 لسه بنضيف شغل جديد أول بأول. شوف كل مشاريع العملاء، أو كلمنا واتساب وقولنا عايز تعمل إيه.
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2">

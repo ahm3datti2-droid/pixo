@@ -157,7 +157,7 @@ export default function ProductDetails({
       <div className="grid gap-8 lg:grid-cols-2">
         {/* Gallery */}
         <div>
-          <div className="overflow-hidden rounded-3xl border border-slate-100 shadow-sm dark:border-white/10">
+          <div className="overflow-hidden rounded-[28px] border border-line shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10">
             {images.length > 0 ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={images[activeImage]?.url} alt={product.name} className="aspect-[16/10] w-full object-cover" />
@@ -172,7 +172,7 @@ export default function ProductDetails({
                   key={im.id}
                   type="button"
                   onClick={() => setActiveImage(i)}
-                  className={`h-20 w-28 shrink-0 overflow-hidden rounded-2xl border-2 ${i === activeImage ? "border-primary" : "border-transparent opacity-70"}`}
+                  className={`h-20 w-28 shrink-0 overflow-hidden rounded-[20px] border-2 ${i === activeImage ? "border-primary" : "border-transparent opacity-70"}`}
                   aria-label={`صورة ${i + 1}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -205,11 +205,11 @@ export default function ProductDetails({
             )}
           </div>
 
-          <h1 className="mt-4 text-3xl font-extrabold leading-snug text-ink dark:text-white">{product.name}</h1>
-          <p className="mt-3 text-lg leading-relaxed text-slate-500 dark:text-slate-400">{product.short_description}</p>
+          <h1 className="mt-4 font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white">{product.name}</h1>
+          <p className="mt-3 text-lg leading-relaxed text-secondary dark:text-slate-400">{product.short_description}</p>
 
           <div className="mt-5 flex items-end gap-3">
-            <span className="text-4xl font-extrabold text-primary dark:text-accent">{formatPrice(price)}</span>
+            <span className="font-heading text-4xl font-extrabold text-primary dark:text-accent">{formatPrice(price)}</span>
             {product.old_price && product.old_price > product.price && !pkg && (
               <span className="pb-1 text-lg text-slate-400 line-through">{formatPrice(product.old_price)}</span>
             )}
@@ -227,15 +227,15 @@ export default function ProductDetails({
                       key={p.id}
                       type="button"
                       onClick={() => setSelectedPackage(p.id)}
-                      className={`w-full rounded-2xl border-2 p-4 text-right transition ${
-                        chosen ? "border-primary bg-primary-light/60 dark:bg-primary/15" : "border-slate-200 bg-white hover:border-primary/50 dark:border-white/15 dark:bg-white/5"
+                      className={`w-full rounded-[20px] border-2 p-4 text-right transition ${
+                        chosen ? "border-primary bg-primary-light/60 dark:bg-primary/15" : "border-line bg-white hover:border-primary/50 dark:border-white/15 dark:bg-white/5"
                       }`}
                     >
                       <span className="flex items-center justify-between">
                         <span className="font-bold text-ink dark:text-white">{p.name}</span>
                         <span className="font-extrabold text-primary dark:text-accent">{formatPrice(p.price)}</span>
                       </span>
-                      <span className="mt-2 block text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                      <span className="mt-2 block text-sm leading-relaxed text-secondary dark:text-slate-400">
                         {p.features.join(" • ")}
                       </span>
                     </button>
@@ -244,15 +244,15 @@ export default function ProductDetails({
                 <button
                   type="button"
                   onClick={() => setSelectedPackage(null)}
-                  className={`w-full rounded-2xl border-2 p-4 text-right transition ${
-                    !pkg ? "border-primary bg-primary-light/60 dark:bg-primary/15" : "border-slate-200 bg-white hover:border-primary/50 dark:border-white/15 dark:bg-white/5"
+                  className={`w-full rounded-[20px] border-2 p-4 text-right transition ${
+                    !pkg ? "border-primary bg-primary-light/60 dark:bg-primary/15" : "border-line bg-white hover:border-primary/50 dark:border-white/15 dark:bg-white/5"
                   }`}
                 >
                   <span className="flex items-center justify-between">
                     <span className="font-bold text-ink dark:text-white">السعر الأساسي</span>
                     <span className="font-extrabold text-primary dark:text-accent">{formatPrice(product.price)}</span>
                   </span>
-                  <span className="mt-2 block text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                  <span className="mt-2 block text-sm leading-relaxed text-secondary dark:text-slate-400">
                     {product.features.slice(0, 3).join(" • ")}
                   </span>
                 </button>
@@ -273,7 +273,7 @@ export default function ProductDetails({
           <div className="mt-6 space-y-3">
             <Link
               href={checkoutHref}
-              className="block rounded-full bg-primary py-4 text-center text-lg font-extrabold text-white shadow-lg shadow-primary/30 transition hover:bg-primary-dark"
+              className="block rounded-full bg-primary py-4 text-center text-lg font-extrabold text-white shadow-lg shadow-primary/25 transition hover:bg-primary-dark"
             >
               اطلب دلوقتي — {formatPrice(price)}
             </Link>
@@ -292,40 +292,40 @@ export default function ProductDetails({
 
       {/* المشكلة اللي بيحلها — من وصف المنتج نفسه، وبيختفي لو مفيش نص مناسب */}
       {problem && (
-        <div className="mt-12 rounded-3xl border border-primary/20 bg-primary-light/50 p-6 shadow-sm dark:border-primary/30 dark:bg-primary/10">
-          <h2 className="text-xl font-extrabold text-ink dark:text-white">المشكلة اللي بيحلها</h2>
-          <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">{problem}</p>
+        <div className="mt-12 rounded-[28px] border border-primary/20 bg-primary-light/50 p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-primary/30 dark:bg-primary/10">
+          <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">المشكلة اللي بيحلها</h2>
+          <p className="mt-3 leading-relaxed text-secondary dark:text-slate-300">{problem}</p>
         </div>
       )}
 
       {/* Features + description — لو المنتج فيه «الباقة فيها إيه؟» بيحل محل كارت المميزات */}
       <div className="mt-12 grid gap-8 lg:grid-cols-2">
         {product.details?.included ? (
-          <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
-            <h2 className="text-xl font-extrabold text-ink dark:text-white">{product.details.included.title}</h2>
+          <div className="rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+            <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">{product.details.included.title}</h2>
             <ul className="mt-4 space-y-4">
               {product.details.included.items.map((item) => (
-                <li key={item.title} className="flex items-start gap-2.5 text-slate-600 dark:text-slate-300">
+                <li key={item.title} className="flex items-start gap-2.5 text-secondary dark:text-slate-300">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-600 dark:bg-emerald-500/20">✓</span>
                   <span className="leading-relaxed">
                     <span className="font-bold text-ink dark:text-white">{item.title}</span>
-                    <span className="block text-sm text-slate-500 dark:text-slate-400">{item.desc}</span>
+                    <span className="block text-sm text-secondary dark:text-slate-400">{item.desc}</span>
                   </span>
                 </li>
               ))}
             </ul>
             {product.details.note && (
-              <p className="mt-5 border-t border-slate-100 pt-4 text-sm leading-relaxed text-slate-400 dark:border-white/10">
+              <p className="mt-5 border-t border-line pt-4 text-sm leading-relaxed text-slate-400 dark:border-white/10">
                 {product.details.note}
               </p>
             )}
           </div>
         ) : (
-          <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
-            <h2 className="text-xl font-extrabold text-ink dark:text-white">هتاخد إيه بالظبط؟</h2>
+          <div className="rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+            <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">هتاخد إيه بالظبط؟</h2>
             <ul className="mt-4 space-y-3">
               {product.features.map((f) => (
-                <li key={f} className="flex items-start gap-2.5 text-slate-600 dark:text-slate-300">
+                <li key={f} className="flex items-start gap-2.5 text-secondary dark:text-slate-300">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-600 dark:bg-emerald-500/20">✓</span>
                   <span className="leading-relaxed">{f}</span>
                 </li>
@@ -333,14 +333,14 @@ export default function ProductDetails({
             </ul>
           </div>
         )}
-        <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
-          <h2 className="text-xl font-extrabold text-ink dark:text-white">تفاصيل المنتج</h2>
+        <div className="rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+          <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">تفاصيل المنتج</h2>
           {product.description.split("\n").map((para, i) => (
-            <p key={i} className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">
+            <p key={i} className="mt-3 leading-relaxed text-secondary dark:text-slate-300">
               {para}
             </p>
           ))}
-          <div className="mt-5 space-y-2 border-t border-slate-100 pt-4 text-sm dark:border-white/10">
+          <div className="mt-5 space-y-2 border-t border-line pt-4 text-sm dark:border-white/10">
             {infoRows.map((row) => (
               <p key={row.label} className="flex justify-between gap-6">
                 <span className="shrink-0 text-slate-400">{row.label}</span>
@@ -353,11 +353,11 @@ export default function ProductDetails({
 
       {/* مميزات إضافية — بتظهر بس لو فيه included ومميزات مش مكررة فيه */}
       {extraFeatures.length > 0 && (
-        <div className="mt-8 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
-          <h2 className="text-xl font-extrabold text-ink dark:text-white">المميزات</h2>
+        <div className="mt-8 rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+          <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">المميزات</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {extraFeatures.map((f) => (
-              <li key={f} className="flex items-start gap-2.5 text-slate-600 dark:text-slate-300">
+              <li key={f} className="flex items-start gap-2.5 text-secondary dark:text-slate-300">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-600 dark:bg-emerald-500/20">✓</span>
                 <span className="leading-relaxed">{f}</span>
               </li>
@@ -369,14 +369,14 @@ export default function ProductDetails({
       {/* Steps + tips — من details بتاع المنتج، بتظهر بس لو موجودة */}
       {product.details?.steps && (
         <div className="mt-12">
-          <h2 className="text-2xl font-extrabold text-ink dark:text-white">{product.details.steps.title}</h2>
+          <h2 className="font-heading text-2xl font-extrabold text-ink dark:text-white">{product.details.steps.title}</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {product.details.steps.items.map((step, i) => (
               <div
                 key={step}
-                className="relative rounded-3xl border border-slate-100 bg-mist p-6 text-center shadow-sm dark:border-white/10 dark:bg-white/5"
+                className="relative rounded-[28px] border border-line bg-mist p-6 text-center shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5"
               >
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary text-2xl font-extrabold text-white shadow-lg shadow-primary/30">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary text-2xl font-extrabold text-white shadow-lg shadow-primary/25">
                   {i + 1}
                 </div>
                 <p className="mt-4 font-bold leading-relaxed text-ink dark:text-white">{step}</p>
@@ -387,11 +387,11 @@ export default function ProductDetails({
       )}
 
       {product.details?.tips && (
-        <div className="mt-8 rounded-3xl border border-amber-200 bg-amber-50 p-6 shadow-sm dark:border-amber-500/30 dark:bg-amber-500/10">
-          <h2 className="text-xl font-extrabold text-ink dark:text-white">{product.details.tips.title}</h2>
+        <div className="mt-8 rounded-[28px] border border-amber-200 bg-amber-50 p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-amber-500/30 dark:bg-amber-500/10">
+          <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">{product.details.tips.title}</h2>
           <ul className="mt-4 space-y-3">
             {product.details.tips.items.map((tip) => (
-              <li key={tip} className="flex items-start gap-2.5 text-slate-600 dark:text-slate-300">
+              <li key={tip} className="flex items-start gap-2.5 text-secondary dark:text-slate-300">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-sm font-bold text-amber-600 dark:text-amber-400">💡</span>
                 <span className="leading-relaxed">{tip}</span>
               </li>
@@ -401,15 +401,15 @@ export default function ProductDetails({
       )}
 
       {/* أمثلة حقيقية من سابقة الأعمال — روابط /works بس، من غير أمثلة مخترعة */}
-      <div className="mt-12 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
-        <h2 className="text-xl font-extrabold text-ink dark:text-white">أمثلة من شغلنا الحقيقي</h2>
+      <div className="mt-12 rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+        <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">أمثلة من شغلنا الحقيقي</h2>
         {works.length > 0 ? (
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {works.map((work) => (
               <Link
                 key={work.slug}
                 href={`/works/${work.slug}`}
-                className="group rounded-2xl border border-slate-100 bg-mist p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-white/10 dark:bg-white/5"
+                className="group rounded-[20px] border border-line bg-mist p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-white/10 dark:bg-white/5"
               >
                 <span className="text-xs font-bold text-primary dark:text-violet-300">{work.category}</span>
                 <span className="mt-1.5 block font-extrabold text-ink group-hover:text-primary dark:text-white dark:group-hover:text-accent">
@@ -420,7 +420,7 @@ export default function ProductDetails({
             ))}
           </div>
         ) : (
-          <p className="mt-3 leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">
             شوف نماذج حقيقية من المواقع والأنظمة اللي بنيناها قبل ما تطلب.
           </p>
         )}
@@ -437,20 +437,20 @@ export default function ProductDetails({
         <h2 className="text-center text-xl font-extrabold text-ink dark:text-white">أسئلة عن المنتج ده</h2>
         <div className="mt-5 space-y-3">
           {product.details?.faq?.map((item) => (
-            <details key={item.q} className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+            <details key={item.q} className="rounded-[20px] border border-line bg-white p-5 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
               <summary className="cursor-pointer list-none font-bold text-ink dark:text-white">{item.q}</summary>
-              <p className="mt-3 leading-relaxed text-slate-500 dark:text-slate-400">{item.a}</p>
+              <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">{item.a}</p>
             </details>
           ))}
-          <details className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <details className="rounded-[20px] border border-line bg-white p-5 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
             <summary className="cursor-pointer list-none font-bold text-ink dark:text-white">إزاي أطلب المنتج ده؟</summary>
-            <p className="mt-3 leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">
               اضغط على زر «اطلب دلوقتي»، املى بياناتك، وادفع بإنستاباي أو فودافون كاش، وارفع سكرين شوت التحويل. هنأكد طلبك ونبدأ التنفيذ أو نبعت لك رابط التحميل. ولو عندك سؤال قبل ما تطلب، زر «استفسر واتساب» بيفتح رسالة جاهزة فيها اسم المنتج.
             </p>
           </details>
-          <details className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <details className="rounded-[20px] border border-line bg-white p-5 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
             <summary className="cursor-pointer list-none font-bold text-ink dark:text-white">هستلم إمتى؟</summary>
-            <p className="mt-3 leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">
               {product.delivery_type === "instant_download"
                 ? "التحميل فوري — أول ما نأكد الدفع بيوصلك رابط التحميل، وتقدر تنزله من صفحة تتبع طلبك."
                 : product.delivery_time
@@ -458,9 +458,9 @@ export default function ProductDetails({
                   : "هنبلغك بمعاد التسليم على واتساب بعد تأكيد الدفع، وهنبلغك بكل خطوة لحد ما تستلم."}
             </p>
           </details>
-          <details className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <details className="rounded-[20px] border border-line bg-white p-5 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
             <summary className="cursor-pointer list-none font-bold text-ink dark:text-white">أقدر أتابع طلبي؟</summary>
-            <p className="mt-3 leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">
               أيوه، من صفحة «تتبع طلبك» برقم الطلب ورقم موبايلك هتشوف حالة الطلب لحظة بلحظة.
             </p>
           </details>
@@ -470,7 +470,7 @@ export default function ProductDetails({
       {/* Related */}
       {related.length > 0 && (
         <div className="mt-14">
-          <h2 className="text-2xl font-extrabold text-ink dark:text-white">منتجات مكملة ومشابهة</h2>
+          <h2 className="font-heading text-2xl font-extrabold text-ink dark:text-white">منتجات مكملة ومشابهة</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />
@@ -481,7 +481,7 @@ export default function ProductDetails({
 
       {/* شريط طلب ثابت للموبايل — فوق شريط التنقل السفلي (ارتفاعه حوالي 65px
           + safe-area) من غير ما يغطيه، وارتفاع الشريط نفسه 56px بس */}
-      <div className="fixed inset-x-0 bottom-[calc(4.0625rem+env(safe-area-inset-bottom))] z-40 border-t border-slate-100 bg-white/95 backdrop-blur dark:border-white/10 dark:bg-night/95 md:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(4.0625rem+env(safe-area-inset-bottom))] z-40 border-t border-line bg-white/95 backdrop-blur dark:border-white/10 dark:bg-night/95 md:hidden">
         <div className="flex h-14 items-center gap-2 px-3">
           <div className="shrink-0 leading-tight">
             <span className="block text-[11px] font-bold text-slate-400">السعر</span>
@@ -489,7 +489,7 @@ export default function ProductDetails({
           </div>
           <Link
             href={checkoutHref}
-            className="flex h-11 flex-1 items-center justify-center rounded-full bg-primary text-base font-extrabold text-white shadow-lg shadow-primary/30"
+            className="flex h-11 flex-1 items-center justify-center rounded-full bg-primary text-base font-extrabold text-white shadow-lg shadow-primary/25"
           >
             اطلب الآن
           </Link>

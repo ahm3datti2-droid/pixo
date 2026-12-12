@@ -79,18 +79,18 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="التنقل السريع"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/70 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-night/95"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_-12px_rgba(20,20,25,0.15)] backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-night/85"
     >
       <div className="mx-auto flex max-w-md items-stretch">
         {ITEMS.map((item) => {
           const active = !item.external && isActive(pathname, item.href);
           const classes = `flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-bold transition-all duration-300 ${
-            active ? "text-primary dark:text-violet-300" : "text-slate-500 dark:text-slate-400"
+            active ? "text-primary dark:text-violet-200" : "text-secondary dark:text-slate-400"
           }`;
           const inner = (
             <>
               <span
-                className={`rounded-full px-4 py-0.5 transition-all duration-300 ${
+                className={`rounded-full px-4 py-1 transition-all duration-300 ${
                   active ? "bg-primary-light dark:bg-primary/25" : ""
                 }`}
               >

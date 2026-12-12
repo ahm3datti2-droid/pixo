@@ -61,11 +61,11 @@ export default function ShopClient({
   }, [products, query, category, delivery, sort, selectedCat, visibleCats]);
 
   const inputCls =
-    "w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-white/15 dark:bg-white/5 dark:text-white";
+    "w-full rounded-[20px] border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-white/15 dark:bg-white/5 dark:text-white";
 
   return (
     <div>
-      <div className="rounded-3xl border border-slate-100 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/5 sm:p-5">
+      <div className="rounded-[28px] border border-line bg-white p-4 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5 sm:p-5">
         <input
           type="search"
           value={query}
@@ -107,7 +107,7 @@ export default function ShopClient({
           <button
             type="button"
             onClick={() => setCategory("all")}
-            className={`rounded-full px-4 py-2 text-sm font-bold transition ${category === "all" ? "bg-primary text-white" : "bg-mist text-slate-600 hover:bg-primary-light dark:bg-white/10 dark:text-slate-300"}`}
+            className={`rounded-full px-4 py-2 text-sm font-bold transition ${category === "all" ? "bg-primary text-white" : "bg-mist text-secondary hover:bg-primary-light dark:bg-white/10 dark:text-slate-300"}`}
           >
             الكل
           </button>
@@ -116,7 +116,7 @@ export default function ShopClient({
               key={c.id}
               type="button"
               onClick={() => setCategory(c.slug)}
-              className={`rounded-full px-4 py-2 text-sm font-bold transition ${category === c.slug || parentCat?.slug === c.slug ? "bg-primary text-white" : "bg-mist text-slate-600 hover:bg-primary-light dark:bg-white/10 dark:text-slate-300"}`}
+              className={`rounded-full px-4 py-2 text-sm font-bold transition ${category === c.slug || parentCat?.slug === c.slug ? "bg-primary text-white" : "bg-mist text-secondary hover:bg-primary-light dark:bg-white/10 dark:text-slate-300"}`}
             >
               {c.name}
             </button>
@@ -135,7 +135,7 @@ export default function ShopClient({
       )}
 
       {selectedCat && !selectedCat.parent_id && selectedCat.image_url && (
-        <div className="mt-6 overflow-hidden rounded-3xl border border-slate-100 shadow-sm dark:border-white/10">
+        <div className="mt-6 overflow-hidden rounded-[28px] border border-line shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={selectedCat.image_url} alt={selectedCat.name} className="h-44 w-full object-cover sm:h-56" />
         </div>
@@ -148,7 +148,7 @@ export default function ShopClient({
               key={ch.id}
               type="button"
               onClick={() => setCategory(ch.slug)}
-              className="group overflow-hidden rounded-3xl border border-slate-100 bg-white text-right shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg dark:border-white/10 dark:bg-white/5"
+              className="group overflow-hidden rounded-[28px] border border-line bg-white text-right shadow-sm transition motion-safe:hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg dark:border-white/10 dark:bg-white/5"
             >
               {ch.image_url ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
@@ -157,7 +157,7 @@ export default function ShopClient({
                 <div className="flex h-32 w-full items-center justify-center bg-primary-light text-4xl dark:bg-primary/25">✦</div>
               )}
               <div className="p-4">
-                <h3 className="font-bold text-ink dark:text-white">{ch.name}</h3>
+                <h3 className="font-heading font-bold text-ink dark:text-white">{ch.name}</h3>
                 <p className="mt-1 text-xs text-slate-400">{countIn(ch)} منتج</p>
               </div>
             </button>
@@ -165,7 +165,7 @@ export default function ShopClient({
         </div>
       )}
 
-      <p className="mt-6 text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-6 text-sm text-secondary dark:text-slate-400">
         {filtered.length === 0
           ? query.trim() || delivery !== "all"
             ? "مفيش منتجات مطابقة لبحثك — جرّب كلمة تانية أو غيّر الفلاتر."

@@ -180,7 +180,7 @@ export default function SiteChat({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "إغلاق المساعد" : "فتح المساعد"}
-        className="fixed bottom-24 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-xl shadow-primary/30 transition-all duration-300 hover:scale-105 md:bottom-5"
+        className="fixed bottom-24 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-xl shadow-primary/25 transition-all duration-300 hover:bg-primary-dark motion-safe:hover:scale-105 md:bottom-5"
       >
         {open ? (
           <span className="text-2xl font-bold" aria-hidden="true">✕</span>
@@ -192,7 +192,7 @@ export default function SiteChat({
       </button>
 
       {open && (
-        <div className="fixed bottom-44 right-4 z-50 flex w-[min(92vw,380px)] flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-2xl dark:border-white/10 dark:bg-night sm:right-5 md:bottom-24">
+        <div className="fixed bottom-44 right-4 z-50 flex w-[min(92vw,380px)] flex-col overflow-hidden rounded-[28px] border border-line bg-white shadow-2xl dark:border-white/10 dark:bg-night sm:right-5 md:bottom-24">
           <div className="flex items-center justify-between bg-primary px-5 py-4 text-white">
             <div>
               <p className="font-extrabold">مساعد Pixo</p>
@@ -205,7 +205,7 @@ export default function SiteChat({
 
           <div ref={listRef} className="flex max-h-[55vh] min-h-64 flex-col gap-2 overflow-y-auto bg-mist p-4 dark:bg-white/5">
             {messages.map((m, i) => (
-              <div key={i} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${m.from === "user" ? "self-start bg-primary text-white" : "self-end bg-white text-ink shadow-sm dark:bg-white/10 dark:text-white"}`}>
+              <div key={i} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${m.from === "user" ? "self-start bg-primary text-white" : "self-end bg-white text-ink shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:bg-white/10 dark:text-white"}`}>
                 <p className="whitespace-pre-line">{m.text}</p>
                 {m.link && (
                   <Link href={m.link.href} onClick={() => setOpen(false)} className="mt-2 inline-block rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-white">
@@ -216,7 +216,7 @@ export default function SiteChat({
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-2 border-t border-slate-100 bg-white px-4 py-3 dark:border-white/10 dark:bg-night">
+          <div className="flex flex-wrap gap-2 border-t border-line bg-white px-4 py-3 dark:border-white/10 dark:bg-night">
             {QUICK_CHIPS.map((chip) => (
               <button
                 key={chip}
@@ -230,7 +230,7 @@ export default function SiteChat({
           </div>
 
           <form
-            className="flex gap-2 border-t border-slate-100 bg-white p-3 dark:border-white/10 dark:bg-night"
+            className="flex gap-2 border-t border-line bg-white p-3 dark:border-white/10 dark:bg-night"
             onSubmit={(e) => {
               e.preventDefault();
               send(input);
@@ -241,7 +241,7 @@ export default function SiteChat({
               onChange={(e) => setInput(e.target.value)}
               placeholder="اكتب سؤالك هنا"
               aria-label="اكتب سؤالك"
-              className="min-w-0 flex-1 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-primary dark:border-white/15 dark:bg-white/5 dark:text-white"
+              className="min-w-0 flex-1 rounded-full border border-line bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-primary dark:border-white/15 dark:bg-white/5 dark:text-white"
             />
             <button type="submit" className="shrink-0 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:bg-primary-dark">
               إرسال
@@ -252,7 +252,7 @@ export default function SiteChat({
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="border-t border-slate-100 bg-white px-4 py-2.5 text-center text-xs font-bold text-[#25D366] dark:border-white/10 dark:bg-night"
+            className="border-t border-line bg-white px-4 py-2.5 text-center text-xs font-bold text-[#25D366] dark:border-white/10 dark:bg-night"
           >
             أو كلمنا واتساب على 01117543009
           </a>
