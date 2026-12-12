@@ -6,6 +6,7 @@ import { formatPrice, isValidEgyptianPhone, whatsappLink } from "@/lib/utils";
 import { trackPixel, trackPixelCustom } from "@/lib/pixel";
 import { getBrowserClient } from "@/lib/supabase";
 import { IMAGE_KINDS, validateUpload } from "@/lib/file-validation";
+import { readAttribution } from "@/lib/attribution";
 
 type SuccessData = { order_number: string; total: number; product_name: string };
 
@@ -236,6 +237,12 @@ export default function CheckoutForm({
         }
         fd.append("extra_fields", JSON.stringify(cleaned));
       }
+      // مصدر الزيارة المحفوظ (كود شريك / وسوم حملة) لو موجود ولسه صالح
+      const attribution = readAttribution();
+      if (attribution?.affiliate_code) fd.append("affiliate_code", attribution.affiliate_code);
+      if (attribution?.utm_source) fd.append("utm_source", attribution.utm_source);
+      if (attribution?.utm_medium) fd.append("utm_medium", attribution.utm_medium);
+      if (attribution?.utm_campaign) fd.append("utm_campaign", attribution.utm_campaign);
       if (receipt) fd.append("receipt", receipt);
 
       const res = await fetch("/api/orders", { method: "POST", body: fd });

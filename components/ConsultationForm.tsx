@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { readAttribution } from "@/lib/attribution";
 
 const BUSINESS_TYPES = [
   "مطعم أو كافيه",
@@ -88,6 +89,8 @@ export default function ConsultationForm({
           call_time: callTime || null,
           message: message.trim() || null,
           website: honeypot,
+          // مصدر الزيارة المحفوظ (كود شريك / وسوم حملة) لو موجود ولسه صالح
+          ...(readAttribution() ?? {}),
         }),
       });
       const data = await res.json().catch(() => ({}));

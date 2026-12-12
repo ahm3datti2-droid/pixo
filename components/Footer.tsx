@@ -26,6 +26,8 @@ const IMPORTANT_LINKS = [
   { href: "/about", label: "من نحن" },
   { href: "/contact", label: "تواصل معنا" },
   { href: "/consultation", label: "استشارة مجانية" },
+  { href: "/affiliate", label: "اكسب مع Pixo" },
+  { href: "/my-subscription", label: "اشتراكي" },
 ];
 
 const POLICY_LINKS = [
