@@ -3,8 +3,98 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/lib/types";
+import type { CaseStudy } from "@/lib/case-studies";
 import { DELIVERY_TYPE_LABELS, formatPrice, whatsappLink } from "@/lib/utils";
 import ProductVisual from "./ProductVisual";
+import ProductCard from "./ProductCard";
+import WhatsAppButton from "./WhatsAppButton";
+
+/**
+ * «المشكلة اللي بيحلها» — مفيش حقل مخصص في details، فالنص هنا متاخد
+ * من وصف المنتج نفسه (نفس الحقائق، من غير أي ادعاءات جديدة).
+ * المنتجات اللي مش في الخريطة: بنحاول نستخرج جملة من الوصف فيها
+ * إشارة واضحة لمشكلة، ولو مفيش القسم بيختفي خالص.
+ */
+const PROBLEM_BY_SLUG: Record<string, string> = {
+  "متجر-إلكتروني-بطلب-على-واتساب":
+    "لو منتجاتك مش معروضة في مكان واحد بصور وأسعار واضحة، العميل بيحتاج يسأل قبل ما يطلب. المتجر ده بيعرض منتجاتك، والعميل يختار اللي عايزه ويبعت الطلب مباشرة على واتساب من غير أي تعقيد أو بوابات دفع.",
+  "منيو-ديجيتال-qr-للمطاعم-والكافيهات":
+    "المنيو الورق بيبهدل وبيحتاج طباعة من جديد مع كل تغيير في الأسعار أو الأصناف، والعميل بيستنى حد يجيبله المنيو. المنيو الديجيتال بيفتح من كود QR على الترابيزة، وأي تعديل في الأسعار أو الأصناف بيظهر فوراً لكل العملاء.",
+  "نظام-حجز-للعيادات-والصالونات":
+    "المكالمات واللخبطة في المواعيد بتاخد وقتك ووقت العميل. نظام الحجز بيخلي العميل يختار المعاد المتاح ويحجز بنفسه، ويوصلك إشعار فوري على واتساب بكل حجز جديد، وتشوف حجوزات اليوم كاملة في مكان واحد.",
+  "لوجو-وهوية-بصرية":
+    "علامتك التجارية محتاجة شكل مميز من أول نظرة، مش قالب جاهز. بنبدأ بفهم نشاطك وجمهورك، وبعدين بنقدم لك 3 أفكار مختلفة تختار منها، وبتستلم اللوجو بكل الصيغ اللي تحتاجها للسوشيال ميديا والمطبوعات.",
+  "فيديو-موشن-جرافيك-لافتتاح-محل":
+    "إعلان افتتاح محلك أو إطلاق منتج جديد محتاج يوصل رسالته في ثواني ويخلي الناس تتفاعل وتشارك. الفيديو بيجمع بين الحركة والألوان والكتابة الواضحة عشان يوصل رسالتك بسرعة وبمقاسات جاهزة للفيسبوك والإنستجرام وواتساب.",
+  "صور-منتجات-احترافية-بالذكاء-الاصطناعي":
+    "صور المنتجات الاحترافية عادة محتاجة مصور وستوديو. هنا بتصور منتجك بموبايلك على أي خلفية، وبيتحول لصورة ستوديو احترافية جاهزة لصفحتك ومتجرك وإعلاناتك.",
+  "باقة-تسويق-basic":
+    "المشاريع اللي لسه بتبدأ محتاجة حضور ثابت على السوشيال ميديا. الباقة بتدير صفحتك على فيسبوك وإنستجرام بمحتوى منتظم وتصاميم احترافية، وكل شهر بيوصلك تقرير مبسط يوضح وصول المنشورات والتفاعل وعدد الرسائل.",
+  "باقة-تسويق-professional":
+    "النمو الأسرع محتاج وصول أكبر واستهداف دقيق لجمهورك، عشان كل جنيه إعلان يوصلك لعميل محتمل فعلاً. الباقة بتدير حملاتك الممولة وبتتابع أداءها أسبوعياً مع تعديل الاستهداف والميزانية حسب النتائج.",
+  "باقة-تسويق-premium":
+    "براندك محتاج فريق تسويق كامل من غير ما توظف حد. الباقة بتديك مدير حساب مخصص وخطة محتوى وإعلانات شهرية كاملة ومتابعة يومية لصفحاتك وحملاتك، عشان التسويق يبقى شغال وانت مركز في شغلك.",
+  "30-قالب-بوست-جاهز-للمطاعم":
+    "كل بوست جديد مش لازم يستنى مصمم. القوالب جاهزة للتعديل على Canva من الموبايل أو الكمبيوتر: غيّر النص والصورة والأسعار وانشر في دقايق، وبتشتريها مرة واحدة وتستخدمها على طول من غير اشتراك شهري.",
+  "اشتراك-chatgpt-plus-شهري":
+    "وقت الضغط الردود ممكن تبقى أبطأ والوصول أصعب. اشتراك Plus بيديك سرعة أعلى في الردود وأولوية في الوصول وقت الضغط، وبنفعله لك على حسابك بعد تأكيد الدفع.",
+  "اشتراك-claude-plus-شهري":
+    "الكتابة والتلخيص والبرمجة وتحليل الملفات بياخدوا وقت طويل لو عملتهم لوحدك. اشتراك Claude Plus بيديك مساعد ذكي يساعدك فيهم، وبنفعله لك على حسابك بعد تأكيد الدفع.",
+  "بيزنسك-أونلاين-في-48-ساعة":
+    "فاتح بيزنس جديد ومحتاج تبدأ أونلاين صح من غير ما تستنى أسابيع. الباقة بتجهز لك اللوجو والكارت الديجيتال وواتساب بيزنس وتسجيل النشاط على خرائط جوجل، كل ده في باقة واحدة وبسعر ثابت.",
+  "عرض-البلاك-فرايدي":
+    "تجهيز كل اللي بيزنسك محتاجه عشان يبقى أونلاين خدمة خدمة بيكلف أكتر من طلبهم مع بعض. العرض بيجمع الموقع والمنيو أو البديل المناسب لنشاطك واللوجو والموشن والتصميمات في عرض واحد وبسعر واحد.",
+  "باقة-البداية-الكاملة-متجر-تسويق":
+    "البداية أونلاين محتاجة متجر جاهز وتسويق يوصل الناس ليه من أول أسبوع. الباقة بتجمع المتجر الإلكتروني مع أول شهر من باقة التسويق Basic بسعر أقل من شراء كل حاجة لوحدها.",
+};
+
+/** تجربة مباشرة جاهزة لمنتجات معينة لو مفيش demo_url في البيانات */
+const DEMO_BY_SLUG: Record<string, string> = {
+  "متجر-إلكتروني-بطلب-على-واتساب": "/demo",
+  "منيو-ديجيتال-qr-للمطاعم-والكافيهات": "/demo/menu",
+};
+
+function sentencesOf(text: string): string[] {
+  return text
+    .split(/\n+/)
+    .flatMap((para) => para.split(/(?<=[.؟!])\s+/))
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** كل النصوص اللي في سجل المنتج نفسه، بترتيب الأقصر والأوضح الأول */
+function productCorpus(product: Product): string[] {
+  return [
+    ...product.features,
+    ...(product.details?.included?.items.map((i) => `${i.title}: ${i.desc}`) ?? []),
+    ...(product.details?.note ? [product.details.note] : []),
+    ...sentencesOf(product.description),
+    ...(product.details?.faq?.map((f) => f.a) ?? []),
+  ];
+}
+
+function problemText(product: Product): string | null {
+  const known = PROBLEM_BY_SLUG[product.slug];
+  if (known) return known;
+  const cue = /(من غير ما|مش محتاج|بيقلل|لخبطة|بدل ما|من غير تعقيد|بيبهدل|من غير طباعة)/;
+  const found = sentencesOf(product.description).find((s) => cue.test(s) && s.length <= 240);
+  return found ?? null;
+}
+
+/** نص التجديد/الاستضافة من بيانات المنتج لو مذكور، وإلا null */
+function renewalText(product: Product): string | null {
+  const pattern = /(تجديد|بتتجدد|تتجدد|استضافة|هوستنج|بدون اشتراك|من غير اشتراك)/;
+  return productCorpus(product).find((s) => pattern.test(s) && s.length <= 240) ?? null;
+}
+
+/** التعديلات والدعم بس لو مذكورين صراحة في بيانات المنتج */
+function revisionsSupportText(product: Product): string | null {
+  const corpus = productCorpus(product);
+  const revision = corpus.find((s) => /(تعديلان|تعديلين|تعديل واحد|تعديلات مجان)/.test(s) && s.length <= 160);
+  const support = corpus.find((s) => /(دعم واتساب|دعم فني|دعم أثناء)/.test(s) && s.length <= 160);
+  const parts = [revision, support].filter((s): s is string => Boolean(s));
+  return parts.length > 0 ? [...new Set(parts)].join(" • ") : null;
+}
 
 const WHATSAPP_ICON = (
   <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 shrink-0" aria-hidden="true">
@@ -15,10 +105,13 @@ const WHATSAPP_ICON = (
 export default function ProductDetails({
   product,
   related,
+  works,
   whatsappNumber,
 }: {
   product: Product;
   related: Product[];
+  /** أمثلة حقيقية من سابقة الأعمال ذات صلة بالمنتج (فاضية = رابط عام بس) */
+  works: CaseStudy[];
   whatsappNumber: string;
 }) {
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
@@ -31,8 +124,33 @@ export default function ProductDetails({
   const checkoutHref = pkg
     ? `/checkout/${encodeURIComponent(product.slug)}?package=${encodeURIComponent(pkg.id)}`
     : `/checkout/${encodeURIComponent(product.slug)}`;
-  const waMessage = `أهلاً Pixo، عايز أطلب: ${product.name}${pkg ? ` (باقة ${pkg.name})` : ""} — ${formatPrice(price)}`;
-  const waHref = whatsappLink(whatsappNumber, waMessage);
+  const waHref = whatsappLink(whatsappNumber, `عايز أستفسر عن ${product.name}`);
+  const demoHref = product.demo_url ?? DEMO_BY_SLUG[product.slug] ?? null;
+  const problem = problemText(product);
+  const renewal = renewalText(product);
+  // من غير مبالغ مخترعة: لو التجديد/الاستضافة مش مذكورين في البيانات،
+  // بنوضح بس إنهم بيبانوا قبل تأكيد الطلب — وده للاشتراكات وأنظمة الويب بس
+  const isWebService =
+    product.delivery_type === "subscription" ||
+    (product.category_name?.includes("أنظمة") ?? false) ||
+    /(متجر|منيو|نظام حجز|موقع)/.test(product.name);
+  const revisionsSupport = revisionsSupportText(product);
+  const infoRows: { label: string; value: string }[] = [
+    { label: "نوع المنتج", value: DELIVERY_TYPE_LABELS[product.delivery_type] },
+    ...(product.delivery_time ? [{ label: "مدة التسليم", value: product.delivery_time }] : []),
+    ...(renewal
+      ? [{ label: "التجديد والاستضافة", value: renewal }]
+      : isWebService
+        ? [{ label: "رسوم التجديد والاستضافة", value: "إن وجدت بتتوضح قبل تأكيد الطلب" }]
+        : []),
+    ...(revisionsSupport ? [{ label: "التعديلات والدعم", value: revisionsSupport }] : []),
+    { label: "الدفع", value: "إنستاباي أو فودافون كاش" },
+  ];
+  // المميزات بتظهر حتى لو فيه «الباقة فيها إيه؟» — بس من غير تكرار العناوين نفسها
+  const includedTitles = product.details?.included?.items.map((i) => i.title) ?? [];
+  const extraFeatures = product.details?.included
+    ? product.features.filter((f) => !includedTitles.some((t) => f.includes(t) || t.includes(f)))
+    : [];
 
   return (
     <div>
@@ -142,37 +260,43 @@ export default function ProductDetails({
             </div>
           )}
 
-          {product.demo_url && (
+          {demoHref && (
             <a
-              href={product.demo_url}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={demoHref}
+              {...(demoHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="mt-5 inline-flex items-center gap-2 rounded-full border border-primary px-5 py-2.5 font-bold text-primary transition hover:bg-primary-light dark:text-accent dark:hover:bg-white/10"
             >
-              ▶ معاينة حية (Demo)
+              ▶ تجربة مباشرة
             </a>
           )}
 
-          <div className="mt-6 hidden space-y-3 lg:block">
+          <div className="mt-6 space-y-3">
             <Link
               href={checkoutHref}
               className="block rounded-full bg-primary py-4 text-center text-lg font-extrabold text-white shadow-lg shadow-primary/30 transition hover:bg-primary-dark"
             >
               اطلب دلوقتي — {formatPrice(price)}
             </Link>
-            <a
+            <WhatsAppButton
               href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              source="product-page"
               className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3.5 text-center text-base font-extrabold text-white shadow-lg shadow-green-500/25 transition hover:brightness-95"
             >
               {WHATSAPP_ICON}
-              اطلب على واتساب
-            </a>
-            <p className="text-center text-xs text-slate-400">الزر بيبعت رسالة جاهزة فيها اسم المنتج وسعره — من غير ما تملى فورم</p>
+              استفسر واتساب
+            </WhatsAppButton>
+            <p className="text-center text-xs text-slate-400">زر الواتساب بيفتح رسالة جاهزة فيها اسم المنتج — اسأل عن أي حاجة قبل ما تطلب</p>
           </div>
         </div>
       </div>
+
+      {/* المشكلة اللي بيحلها — من وصف المنتج نفسه، وبيختفي لو مفيش نص مناسب */}
+      {problem && (
+        <div className="mt-12 rounded-3xl border border-primary/20 bg-primary-light/50 p-6 shadow-sm dark:border-primary/30 dark:bg-primary/10">
+          <h2 className="text-xl font-extrabold text-ink dark:text-white">المشكلة اللي بيحلها</h2>
+          <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">{problem}</p>
+        </div>
+      )}
 
       {/* Features + description — لو المنتج فيه «الباقة فيها إيه؟» بيحل محل كارت المميزات */}
       <div className="mt-12 grid gap-8 lg:grid-cols-2">
@@ -217,12 +341,30 @@ export default function ProductDetails({
             </p>
           ))}
           <div className="mt-5 space-y-2 border-t border-slate-100 pt-4 text-sm dark:border-white/10">
-            <p className="flex justify-between"><span className="text-slate-400">نوع المنتج</span><span className="font-bold text-ink dark:text-white">{DELIVERY_TYPE_LABELS[product.delivery_type]}</span></p>
-            <p className="flex justify-between"><span className="text-slate-400">مدة التسليم</span><span className="font-bold text-ink dark:text-white">{product.delivery_time ?? "حسب الاتفاق"}</span></p>
-            <p className="flex justify-between"><span className="text-slate-400">الدفع</span><span className="font-bold text-ink dark:text-white">إنستاباي أو فودافون كاش</span></p>
+            {infoRows.map((row) => (
+              <p key={row.label} className="flex justify-between gap-6">
+                <span className="shrink-0 text-slate-400">{row.label}</span>
+                <span className="text-left font-bold leading-relaxed text-ink dark:text-white">{row.value}</span>
+              </p>
+            ))}
           </div>
         </div>
       </div>
+
+      {/* مميزات إضافية — بتظهر بس لو فيه included ومميزات مش مكررة فيه */}
+      {extraFeatures.length > 0 && (
+        <div className="mt-8 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <h2 className="text-xl font-extrabold text-ink dark:text-white">المميزات</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {extraFeatures.map((f) => (
+              <li key={f} className="flex items-start gap-2.5 text-slate-600 dark:text-slate-300">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-600 dark:bg-emerald-500/20">✓</span>
+                <span className="leading-relaxed">{f}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* Steps + tips — من details بتاع المنتج، بتظهر بس لو موجودة */}
       {product.details?.steps && (
@@ -258,6 +400,38 @@ export default function ProductDetails({
         </div>
       )}
 
+      {/* أمثلة حقيقية من سابقة الأعمال — روابط /works بس، من غير أمثلة مخترعة */}
+      <div className="mt-12 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
+        <h2 className="text-xl font-extrabold text-ink dark:text-white">أمثلة من شغلنا الحقيقي</h2>
+        {works.length > 0 ? (
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {works.map((work) => (
+              <Link
+                key={work.slug}
+                href={`/works/${work.slug}`}
+                className="group rounded-2xl border border-slate-100 bg-mist p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-white/10 dark:bg-white/5"
+              >
+                <span className="text-xs font-bold text-primary dark:text-violet-300">{work.category}</span>
+                <span className="mt-1.5 block font-extrabold text-ink group-hover:text-primary dark:text-white dark:group-hover:text-accent">
+                  {work.title}
+                </span>
+                <span className="mt-2 block text-sm font-bold text-slate-400">شوف دراسة الحالة</span>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-3 leading-relaxed text-slate-500 dark:text-slate-400">
+            شوف نماذج حقيقية من المواقع والأنظمة اللي بنيناها قبل ما تطلب.
+          </p>
+        )}
+        <Link
+          href="/works"
+          className="mt-5 inline-flex items-center gap-2 rounded-full border border-primary px-5 py-2.5 font-bold text-primary transition hover:bg-primary-light dark:text-accent dark:hover:bg-white/10"
+        >
+          شوف سابقة أعمالنا
+        </Link>
+      </div>
+
       {/* Product FAQ */}
       <div className="mx-auto mt-12 max-w-3xl">
         <h2 className="text-center text-xl font-extrabold text-ink dark:text-white">أسئلة عن المنتج ده</h2>
@@ -271,7 +445,7 @@ export default function ProductDetails({
           <details className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
             <summary className="cursor-pointer list-none font-bold text-ink dark:text-white">إزاي أطلب المنتج ده؟</summary>
             <p className="mt-3 leading-relaxed text-slate-500 dark:text-slate-400">
-              اضغط على زر «اطلب دلوقتي»، املى بياناتك، وادفع بإنستاباي أو فودافون كاش، وارفع سكرين شوت التحويل. هنأكد طلبك ونبدأ التنفيذ أو نبعت لك رابط التحميل. ولو تفضل تطلب من الواتساب على طول، زر «اطلب على واتساب» بيبعت رسالة جاهزة فيها اسم المنتج وسعره.
+              اضغط على زر «اطلب دلوقتي»، املى بياناتك، وادفع بإنستاباي أو فودافون كاش، وارفع سكرين شوت التحويل. هنأكد طلبك ونبدأ التنفيذ أو نبعت لك رابط التحميل. ولو عندك سؤال قبل ما تطلب، زر «استفسر واتساب» بيفتح رسالة جاهزة فيها اسم المنتج.
             </p>
           </details>
           <details className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
@@ -279,7 +453,9 @@ export default function ProductDetails({
             <p className="mt-3 leading-relaxed text-slate-500 dark:text-slate-400">
               {product.delivery_type === "instant_download"
                 ? "التحميل فوري — أول ما نأكد الدفع بيوصلك رابط التحميل، وتقدر تنزله من صفحة تتبع طلبك."
-                : `مدة التسليم هي ${product.delivery_time ?? "حسب الاتفاق"} من تأكيد الدفع، وهنبلغك بكل خطوة على واتساب.`}
+                : product.delivery_time
+                  ? `مدة التسليم هي ${product.delivery_time} من تأكيد الدفع، وهنبلغك بكل خطوة على واتساب.`
+                  : "هنبلغك بمعاد التسليم على واتساب بعد تأكيد الدفع، وهنبلغك بكل خطوة لحد ما تستلم."}
             </p>
           </details>
           <details className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
@@ -294,43 +470,37 @@ export default function ProductDetails({
       {/* Related */}
       {related.length > 0 && (
         <div className="mt-14">
-          <h2 className="text-2xl font-extrabold text-ink dark:text-white">منتجات مشابهة</h2>
+          <h2 className="text-2xl font-extrabold text-ink dark:text-white">منتجات مكملة ومشابهة</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
-              <Link
-                key={p.id}
-                href={`/products/${encodeURIComponent(p.slug)}`}
-                className="group overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/5"
-              >
-                <ProductVisual product={p} className="aspect-[16/10] w-full" />
-                <div className="p-5">
-                  <h3 className="font-bold text-ink group-hover:text-primary dark:text-white dark:group-hover:text-accent">{p.name}</h3>
-                  <p className="mt-2 text-lg font-extrabold text-primary dark:text-accent">{formatPrice(p.price)}</p>
-                </div>
-              </Link>
+              <ProductCard key={p.id} product={p} />
             ))}
           </div>
         </div>
       )}
 
-      {/* Sticky mobile order button */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-100 bg-white/95 p-3 backdrop-blur dark:border-white/10 dark:bg-night/95 lg:hidden">
-        <div className="flex items-center gap-2">
+      {/* شريط طلب ثابت للموبايل — فوق شريط التنقل السفلي (ارتفاعه حوالي 65px
+          + safe-area) من غير ما يغطيه، وارتفاع الشريط نفسه 56px بس */}
+      <div className="fixed inset-x-0 bottom-[calc(4.0625rem+env(safe-area-inset-bottom))] z-40 border-t border-slate-100 bg-white/95 backdrop-blur dark:border-white/10 dark:bg-night/95 md:hidden">
+        <div className="flex h-14 items-center gap-2 px-3">
+          <div className="shrink-0 leading-tight">
+            <span className="block text-[11px] font-bold text-slate-400">السعر</span>
+            <span className="block text-base font-extrabold text-primary dark:text-accent">{formatPrice(price)}</span>
+          </div>
           <Link
             href={checkoutHref}
-            className="flex-1 rounded-full bg-primary py-3.5 text-center text-base font-extrabold text-white shadow-lg shadow-primary/30"
+            className="flex h-11 flex-1 items-center justify-center rounded-full bg-primary text-base font-extrabold text-white shadow-lg shadow-primary/30"
           >
-            اطلب دلوقتي — {formatPrice(price)}
+            اطلب الآن
           </Link>
-          <a
+          <WhatsAppButton
             href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="اطلب على واتساب"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-green-500/25"
+            source="product-page"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-green-500/25"
           >
             {WHATSAPP_ICON}
-          </a>
+            <span className="sr-only">استفسر واتساب عن {product.name}</span>
+          </WhatsAppButton>
         </div>
       </div>
     </div>
