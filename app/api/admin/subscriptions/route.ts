@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 import { NextResponse } from "next/server";
 import { adminGuard, readJson } from "@/lib/admin-api";
+import { logAdminActivity } from "@/lib/admin-activity";
 import { fetchProducts } from "@/lib/data";
 import { normalizeEgyptianMobile } from "@/lib/validation";
 
@@ -184,7 +185,14 @@ export async function POST(req: Request) {
       .insert({ ...base, code: generateCode() })
       .select("*")
       .single();
-    if (!error) return NextResponse.json({ subscription: data }, { status: 201 });
+    if (!error) {
+      void logAdminActivity(guard.admin, guard.email, "create", "subscription", String(data.id), {
+        client_name: clientName,
+        plan_name: planName,
+        code: data.code,
+      });
+      return NextResponse.json({ subscription: data }, { status: 201 });
+    }
     if (isMissingTable(error)) return NextResponse.json({ error: MISSING_TABLES }, { status: 503 });
     if (error.code === "23505") continue;
     if (error.code === "23503") {
