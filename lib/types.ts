@@ -45,6 +45,8 @@ export interface ProductDetailsContent {
   included?: { title: string; items: { title: string; desc: string }[] };
   /** ملاحظة صغيرة تحت قسم «الباقة فيها إيه؟» */
   note?: string;
+  /** رسوم شهرية إضافية فوق سعر الإعداد (زي دعم AI Workforce الشهري) */
+  monthly_fee?: number;
   /** رسالة مخصصة بتظهر في شاشة نجاح الطلب بدل/بعد النص العام */
   success_message?: string;
   /** حقول إضافية في فورم الطلب للمنتج ده */
