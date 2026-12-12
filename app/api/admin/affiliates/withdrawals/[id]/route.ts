@@ -4,6 +4,7 @@ import {
   computeAffiliateBalances,
   isMissingAffiliateTableError,
 } from "@/lib/affiliate-balance";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 export const dynamic = "force-dynamic";
 
@@ -108,5 +109,9 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     return NextResponse.json({ error: "تعذر تحديث طلب السحب" }, { status: 500 });
   }
   if (!data) return NextResponse.json({ error: "طلب السحب مش موجود" }, { status: 404 });
+  void logAdminActivity(guard.admin, guard.email, "update", "withdrawal", id, {
+    status: nextStatus,
+    amount: withdrawal.amount,
+  });
   return NextResponse.json({ withdrawal: data });
 }
