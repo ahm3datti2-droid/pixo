@@ -29,9 +29,9 @@ export default async function CheckoutPage({
   const validPackage = product.packages.some((p) => p.id === initialPackageId) ? initialPackageId : null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-extrabold text-ink dark:text-white">إتمام الطلب</h1>
-      <p className="mt-2 text-slate-500 dark:text-slate-400">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
+      <h1 className="font-heading text-3xl font-extrabold text-ink dark:text-white">إتمام الطلب</h1>
+      <p className="mt-2 text-secondary dark:text-slate-400">
         بتطلب: <span className="font-bold text-ink dark:text-white">{product.name}</span> —{" "}
         <span className="font-bold text-primary dark:text-accent">{formatPrice(product.price)}</span>
       </p>
