@@ -61,7 +61,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         → كل المقالات
       </Link>
 
-      <header className="mt-6 overflow-hidden rounded-3xl bg-gradient-to-bl from-primary via-[#5a3df0] to-[#2b1a7a] p-8 text-center text-white sm:p-10">
+      <header className="mt-6 overflow-hidden rounded-[28px] bg-gradient-to-bl from-primary via-primary-dark to-deep p-8 text-center text-white sm:p-10">
         <div className="text-6xl">{article.emoji}</div>
         <span className="mt-4 inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold backdrop-blur">
           {article.category}
@@ -106,7 +106,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <Link
                 key={p.id}
                 href={`/products/${encodeURIComponent(p.slug)}`}
-                className="group overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/5"
+                className="group overflow-hidden rounded-[28px] border border-line bg-white shadow-sm transition motion-safe:hover:-translate-y-1 hover:shadow-lg dark:border-white/10 dark:bg-white/5"
               >
                 <ProductVisual product={p} className="aspect-[16/10] w-full" />
                 <div className="p-5">
