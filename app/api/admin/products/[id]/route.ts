@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminGuard, readJson } from "@/lib/admin-api";
 import { saveRelations } from "@/lib/product-relations";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 export const dynamic = "force-dynamic";
 
@@ -60,6 +61,12 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     await guard.admin.from("packages").delete().eq("product_id", id);
     await saveRelations(guard.admin, id, body);
   }
+  void logAdminActivity(guard.admin, guard.email, "update", "product", id, {
+    fields: Object.keys(payload),
+    ...(previous && Number(payload.price) !== previous.price
+      ? { old_price: previous.price, new_price: Number(payload.price) }
+      : {}),
+  });
   return NextResponse.json({ ok: true });
 }
 
@@ -71,5 +78,6 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
   await guard.admin.from("packages").delete().eq("product_id", id);
   const { error } = await guard.admin.from("products").delete().eq("id", id);
   if (error) return NextResponse.json({ error: "تعذر حذف المنتج" }, { status: 500 });
+  void logAdminActivity(guard.admin, guard.email, "delete", "product", id);
   return NextResponse.json({ ok: true });
 }
