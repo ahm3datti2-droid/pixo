@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { adminGuard, readJson } from "@/lib/admin-api";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 export const dynamic = "force-dynamic";
 
@@ -93,6 +94,16 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     .maybeSingle();
   if (error) return NextResponse.json({ error: "تعذر تحديث العميل المحتمل" }, { status: 500 });
   if (!data) return NextResponse.json({ error: "العميل المحتمل مش موجود" }, { status: 404 });
+  void logAdminActivity(
+    guard.admin,
+    guard.email,
+    "update",
+    "lead",
+    id,
+    payload.status
+      ? { status: payload.status }
+      : { fields: Object.keys(payload).filter((f) => f !== "updated_at") }
+  );
   return NextResponse.json({ lead: data });
 }
 
@@ -103,5 +114,6 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
   const { data, error } = await guard.admin.from("leads").delete().eq("id", id).select("id").maybeSingle();
   if (error) return NextResponse.json({ error: "تعذر حذف العميل المحتمل" }, { status: 500 });
   if (!data) return NextResponse.json({ error: "العميل المحتمل مش موجود" }, { status: 404 });
+  void logAdminActivity(guard.admin, guard.email, "delete", "lead", id);
   return NextResponse.json({ ok: true });
 }
