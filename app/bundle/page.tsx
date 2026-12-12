@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { fetchProducts } from "@/lib/data";
 import BundleBuilder from "@/components/BundleBuilder";
@@ -22,7 +23,15 @@ export default async function BundlePage() {
         جمّع الخدمات اللي بيزنسك محتاجها في باقة واحدة، واطلبها على واتساب برسالة جاهزة.
       </p>
       <div className="mt-8">
-        <BundleBuilder products={products} blackFriday={blackFriday} />
+        <Suspense
+          fallback={
+            <p className="rounded-3xl border border-line bg-white p-8 text-center font-bold text-secondary dark:border-white/10 dark:bg-white/5 dark:text-slate-400">
+              بنجهز الخدمات
+            </p>
+          }
+        >
+          <BundleBuilder products={products} blackFriday={blackFriday} />
+        </Suspense>
       </div>
     </div>
   );
