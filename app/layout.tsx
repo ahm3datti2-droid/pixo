@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo } from "next/font/google";
+import { Alexandria, IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,10 +11,24 @@ import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { getSettings } from "@/lib/settings";
 import { fetchProducts } from "@/lib/data";
 
-const cairo = Cairo({
-  variable: "--font-cairo",
+const headingFont = Alexandria({
+  variable: "--font-heading-var",
   subsets: ["arabic", "latin"],
-  weight: ["400", "600", "700", "800", "900"],
+  weight: ["500", "600", "700", "800", "900"],
+  display: "swap",
+});
+
+const bodyFont = IBM_Plex_Sans_Arabic({
+  variable: "--font-body",
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+const latinFont = Plus_Jakarta_Sans({
+  variable: "--font-latin-var",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -52,7 +66,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const products = await fetchProducts();
 
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} h-full antialiased`} suppressHydrationWarning>
+    <html
+      lang="ar"
+      dir="rtl"
+      className={`${headingFont.variable} ${bodyFont.variable} ${latinFont.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

@@ -2,42 +2,96 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Pixo design tokens — "White Luxury × Creative 3D × Modern SaaS"
+ * Utilities generated from these: bg-primary, text-primary-dark, bg-deep,
+ * bg-primary-light, text-accent, bg-mist, bg-night, text-ink, text-secondary,
+ * border-line, font-sans (body), font-heading, font-latin.
+ * The font variables themselves are injected on <html> by next/font in layout.tsx.
+ */
 @theme {
   --color-primary: #6c4dff;
-  --color-primary-dark: #5a3df0;
-  --color-primary-light: #efeaff;
+  --color-primary-dark: #5135e8;
+  --color-deep: #5135e8;
+  --color-primary-light: #eeeaff;
   --color-accent: #00d1ff;
-  --color-night: #0b0b14;
-  --color-ink: #1a1a2e;
-  --color-mist: #fafafc;
-  --font-sans: var(--font-cairo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-mist: #f8f9fc;
+  --color-night: #101014;
+  --color-ink: #141419;
+  --color-secondary: #6b6b78;
+  --color-line: #eaeaf0;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading-var), var(--font-body), sans-serif;
+  --font-latin: var(--font-latin-var), var(--font-body), sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-fade-up,
-  .animate-fade-in,
-  .animate-float,
-  .animate-drift {
-    animation: none;
-  }
-}
-
 body {
   background-color: var(--color-mist);
   color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* clip (not hidden) so position: sticky keeps working */
+  overflow-x: clip;
 }
 
 .dark body {
   background-color: var(--color-night);
   color: #f4f4f8;
 }
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+::selection {
+  background: #6c4dff;
+  color: #fff;
+}
+
+/* ---------- Shared surfaces ---------- */
+
+.glass {
+  background: rgb(255 255 255 / 0.7);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow: 0 12px 40px -12px rgb(20 20 25 / 0.14);
+}
+
+.dark .glass {
+  background: rgb(16 16 20 / 0.7);
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.55);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #6c4dff 0%, #5135e8 55%, #00d1ff 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-shadow {
+  box-shadow:
+    0 1px 2px rgb(20 20 25 / 0.04),
+    0 12px 32px -12px rgb(20 20 25 / 0.12);
+}
+
+.dark .card-shadow {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 12px 32px -12px rgb(0 0 0 / 0.5);
+}
+
+/* ---------- Motion ---------- */
 
 @keyframes fade-up {
   from {
@@ -57,10 +111,6 @@ body {
   to {
     opacity: 1;
   }
-}
-
-.animate-fade-up {
-  animation: fade-up 0.55s ease both;
 }
 
 @keyframes float-y {
@@ -83,19 +133,75 @@ body {
   }
 }
 
-.animate-float {
-  animation: float-y 3s ease-in-out infinite;
+/*
+ * Marquee, RTL-safe: in a dir=rtl flex row the track starts at the right edge
+ * and overflows to the left, so translating +50% (rightwards) by exactly one
+ * copy of the duplicated content loops seamlessly. Markup must duplicate the
+ * content once (two identical halves) inside .animate-marquee.
+ */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
 }
 
-.animate-drift {
-  animation: drift 9s ease-in-out infinite;
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(108 77 255 / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgb(108 77 255 / 0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.55s ease both;
 }
 
 .animate-fade-in {
   animation: fade-in 0.4s ease both;
 }
 
-::selection {
-  background: #6c4dff;
-  color: #fff;
+.animate-float {
+  animation: float-y 3s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift 9s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+
+.marquee-paused:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-float,
+  .animate-float-slow,
+  .animate-drift,
+  .animate-marquee,
+  .animate-pulse-glow {
+    animation: none;
+  }
 }
