@@ -79,13 +79,13 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="التنقل السريع"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/70 bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-night/90"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/70 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-night/95"
     >
       <div className="mx-auto flex max-w-md items-stretch">
         {ITEMS.map((item) => {
           const active = !item.external && isActive(pathname, item.href);
           const classes = `flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-bold transition-all duration-300 ${
-            active ? "text-primary dark:text-accent" : "text-slate-500 dark:text-slate-400"
+            active ? "text-primary dark:text-violet-300" : "text-slate-500 dark:text-slate-400"
           }`;
           const inner = (
             <>
