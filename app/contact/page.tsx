@@ -16,16 +16,16 @@ export default async function ContactPage() {
   const settings = await getSettings();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-extrabold text-ink dark:text-white">تواصل معنا</h1>
-      <p className="mt-2 text-slate-500 dark:text-slate-400">عندك سؤال أو عايز تطلب خدمة مخصوصة؟ ابعت لنا أو كلمنا واتساب.</p>
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
+      <h1 className="font-heading text-3xl font-extrabold text-ink dark:text-white">تواصل معنا</h1>
+      <p className="mt-2 text-secondary dark:text-slate-400">عندك سؤال أو عايز تطلب خدمة مخصوصة؟ ابعت لنا أو كلمنا واتساب.</p>
       <div className="mt-8 grid gap-8 lg:grid-cols-5">
         <div className="lg:col-span-3">
           <ContactForm />
         </div>
         <div className="space-y-4 lg:col-span-2">
-          <div className="rounded-3xl bg-gradient-to-br from-primary to-[#2b1a7a] p-6 text-white shadow-lg">
-            <h2 className="text-lg font-extrabold">أسرع طريقة للتواصل</h2>
+          <div className="rounded-[28px] bg-gradient-to-br from-primary to-primary-dark p-6 text-white shadow-lg">
+            <h2 className="font-heading text-lg font-extrabold">أسرع طريقة للتواصل</h2>
             <p className="mt-2 text-sm leading-relaxed text-white/85">
               كلمنا واتساب على رقم <span className="font-bold" dir="ltr">{settings.whatsapp_number}</span> وهنرد عليك في أقرب وقت.
             </p>
@@ -38,9 +38,9 @@ export default async function ContactPage() {
               افتح واتساب
             </a>
           </div>
-          <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
-            <h2 className="font-extrabold text-ink dark:text-white">معلومات التواصل</h2>
-            <ul className="mt-3 space-y-2 text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+            <h2 className="font-heading font-extrabold text-ink dark:text-white">معلومات التواصل</h2>
+            <ul className="mt-3 space-y-2 text-sm text-secondary dark:text-slate-400">
               <li>واتساب / موبايل: <span className="font-bold text-ink dark:text-white" dir="ltr">{settings.whatsapp_number}</span></li>
               <li>البريد الإلكتروني: <a href="mailto:info@pixoeg.store" className="font-bold text-primary hover:underline dark:text-accent" dir="ltr">info@pixoeg.store</a></li>
               <li>المقر: الإسماعيلية، مصر — بنخدم كل المحافظات أونلاين</li>
