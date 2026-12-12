@@ -4,7 +4,31 @@ import { fetchProductBySlug, fetchProducts } from "@/lib/data";
 import { getSettings } from "@/lib/settings";
 import ProductDetails from "@/components/ProductDetails";
 import PixelEvent from "@/components/PixelEvent";
-import { formatPrice } from "@/lib/utils";
+import { CASE_STUDIES } from "@/lib/case-studies";
+
+/**
+ * منتجات مكملة معروفة لكل منتج (بالـslug) — بتتقدم على منتجات نفس
+ * التصنيف. ملحوظة: lib/product-relations.ts خاص بحفظ صور وباقات
+ * المنتج في الأدمن، مش بعلاقات العرض، فالعلاقات هنا.
+ */
+const COMPLEMENT_SLUGS: Record<string, string[]> = {
+  "متجر-إلكتروني-بطلب-على-واتساب": ["صور-منتجات-احترافية-بالذكاء-الاصطناعي", "باقة-تسويق-basic", "لوجو-وهوية-بصرية"],
+  "منيو-ديجيتال-qr-للمطاعم-والكافيهات": ["30-قالب-بوست-جاهز-للمطاعم", "باقة-تسويق-basic", "فيديو-موشن-جرافيك-لافتتاح-محل"],
+  "نظام-حجز-للعيادات-والصالونات": ["باقة-تسويق-basic", "لوجو-وهوية-بصرية"],
+  "لوجو-وهوية-بصرية": ["متجر-إلكتروني-بطلب-على-واتساب", "باقة-تسويق-basic"],
+  "فيديو-موشن-جرافيك-لافتتاح-محل": ["باقة-تسويق-basic", "لوجو-وهوية-بصرية"],
+  "صور-منتجات-احترافية-بالذكاء-الاصطناعي": ["متجر-إلكتروني-بطلب-على-واتساب", "باقة-تسويق-basic"],
+  "بيزنسك-أونلاين-في-48-ساعة": ["متجر-إلكتروني-بطلب-على-واتساب", "باقة-تسويق-basic"],
+  "باقة-البداية-الكاملة-متجر-تسويق": ["صور-منتجات-احترافية-بالذكاء-الاصطناعي", "لوجو-وهوية-بصرية"],
+};
+
+/** أمثلة حقيقية من سابقة الأعمال ذات صلة مباشرة بالمنتج */
+const WORK_SLUGS_BY_PRODUCT: Record<string, string[]> = {
+  "متجر-إلكتروني-بطلب-على-واتساب": ["ezz-gallery", "al-hakamdar", "mekkawy"],
+  "باقة-البداية-الكاملة-متجر-تسويق": ["ezz-gallery", "al-hakamdar", "mekkawy"],
+  "عرض-البلاك-فرايدي": ["ezz-gallery", "al-hakamdar", "mekkawy"],
+  "نظام-حجز-للعيادات-والصالونات": ["heba-ramadan"],
+};
 
 export const dynamic = "force-dynamic";
 
@@ -37,9 +61,23 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   const all = await fetchProducts();
   const settings = await getSettings();
-  const related = all
-    .filter((p) => p.id !== product.id && (p.category_id === product.category_id || p.category_name === product.category_name))
-    .slice(0, 3);
+  const others = all.filter((p) => p.id !== product.id);
+  const complements = (COMPLEMENT_SLUGS[product.slug] ?? [])
+    .map((slug) => others.find((p) => p.slug === slug))
+    .filter((p): p is (typeof others)[number] => Boolean(p));
+  const sameCategory = others.filter(
+    (p) => !complements.some((c) => c.id === p.id) && (p.category_id === product.category_id || p.category_name === product.category_name)
+  );
+  const related = [...complements, ...sameCategory].slice(0, 3);
+
+  // أمثلة الشغل الحقيقي: مطابقة مباشرة بالمنتج، وإلا متاجر حقيقية
+  // لمنتجات الأنظمة والمواقع، وإلا فاضية وبيظهر رابط سابقة الأعمال العام
+  const workSlugs =
+    WORK_SLUGS_BY_PRODUCT[product.slug] ??
+    (product.category_name?.includes("أنظمة") ? ["ezz-gallery", "al-hakamdar", "mekkawy"] : []);
+  const works = workSlugs
+    .map((slug) => CASE_STUDIES.find((c) => c.slug === slug))
+    .filter((c): c is (typeof CASE_STUDIES)[number] => Boolean(c));
 
   const base = process.env.NEXT_PUBLIC_SITE_URL || "https://pixo.vercel.app";
   const jsonLd = {
@@ -56,8 +94,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     },
   };
 
+  // مسافة سفلية للموبايل (pb) عشان المحتوى ما يتغطاش بشريط الطلب الثابت + شريط التنقل
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 pb-24 sm:px-6 lg:pb-10">
+    <div className="mx-auto max-w-7xl px-4 py-10 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6 md:pb-10">
       <PixelEvent
         event="ViewContent"
         params={{ content_ids: [product.slug], content_name: product.name, content_type: "product", value: product.price, currency: "EGP" }}
@@ -66,7 +105,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           وJSON.stringify لوحده مش بيهرّب </script> — من غير التهريب ده اسم
           منتج خبيث كان ممكن يكسر وسم السكربت وينفّذ كود. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <ProductDetails product={product} related={related} whatsappNumber={settings.whatsapp_number} />
+      <ProductDetails product={product} related={related} works={works} whatsappNumber={settings.whatsapp_number} />
     </div>
   );
 }
