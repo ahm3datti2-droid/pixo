@@ -158,9 +158,9 @@ function SectionHeader({
   return (
     <div className="mb-12 text-center">
       <p className="text-sm font-bold text-primary dark:text-violet-300">{eyebrow}</p>
-      <h2 className="mt-2 text-3xl font-extrabold text-ink dark:text-white sm:text-4xl">{title}</h2>
+      <h2 className="mt-2 font-heading text-3xl font-extrabold text-ink dark:text-white sm:text-4xl">{title}</h2>
       {subtitle ? (
-        <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-slate-500 dark:text-slate-400">{subtitle}</p>
+        <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-secondary dark:text-slate-400">{subtitle}</p>
       ) : null}
     </div>
   );
@@ -197,7 +197,7 @@ export default async function AiWorkforcePage() {
         className="relative overflow-hidden text-center text-white"
         style={{ background: "radial-gradient(ellipse 80% 60% at 50% 0%, #3A1A6E 0%, #0B0716 70%)" }}
       >
-        <div className="relative mx-auto max-w-4xl px-4 pt-16 sm:px-6 sm:pt-24">
+        <div className="relative mx-auto max-w-4xl px-4 pt-12 sm:px-6 sm:pt-16">
           <Reveal>
             <span
               dir="ltr"
@@ -205,7 +205,7 @@ export default async function AiWorkforcePage() {
             >
               PIXO AI Workforce
             </span>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.25] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 font-heading text-4xl font-extrabold leading-[1.25] text-white sm:text-5xl lg:text-6xl">
               تخيل عندك 5 موظفين شغالين 24 ساعة!
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
@@ -225,7 +225,7 @@ export default async function AiWorkforcePage() {
           </Reveal>
         </div>
         <Reveal delay={120} className="relative mx-auto mt-12 max-w-5xl px-4 sm:mt-16 sm:px-6">
-          <div className="max-h-[300px] overflow-hidden rounded-t-3xl shadow-[0_24px_80px_-24px_rgba(108,77,255,0.55)] ring-1 ring-white/10 sm:max-h-[520px]">
+          <div className="max-h-[300px] overflow-hidden rounded-t-[28px] shadow-[0_24px_80px_-24px_rgba(108,77,255,0.55)] ring-1 ring-white/10 sm:max-h-[520px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/pixo-dashboard-wide.png"
@@ -248,7 +248,7 @@ export default async function AiWorkforcePage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {EMPLOYEES.map((emp, i) => (
               <Reveal key={emp.name} delay={(i % 3) * 80} className="h-full">
-                <div className="h-full rounded-3xl border border-slate-200/70 bg-white p-6 shadow-[0_2px_20px_-6px_rgba(26,26,46,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_-12px_rgba(108,77,255,0.25)] dark:border-white/10 dark:bg-white/5">
+                <div className="h-full rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_20px_-6px_rgba(26,26,46,0.08)] transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_12px_40px_-12px_rgba(108,77,255,0.25)] dark:border-white/10 dark:bg-white/5">
                   <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${emp.color}`}>
                     <svg
                       className="h-7 w-7"
@@ -261,11 +261,11 @@ export default async function AiWorkforcePage() {
                       {emp.icon}
                     </svg>
                   </div>
-                  <h3 className="mt-4 text-xl font-extrabold text-ink dark:text-white">{emp.name}</h3>
+                  <h3 className="mt-4 font-heading text-xl font-extrabold text-ink dark:text-white">{emp.name}</h3>
                   <p className="mt-1 text-sm font-bold text-primary dark:text-violet-300">{emp.role}</p>
                   <ul className="mt-4 space-y-2.5">
                     {emp.tasks.map((task) => (
-                      <li key={task} className="flex items-start gap-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      <li key={task} className="flex items-start gap-2 text-sm leading-relaxed text-secondary dark:text-slate-300">
                         <svg
                           className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
                           fill="none"
@@ -286,10 +286,10 @@ export default async function AiWorkforcePage() {
             {/* بطاقة ختامية في نفس الشبكة */}
             <Reveal delay={160} className="h-full">
               <div
-                className="flex h-full flex-col justify-center rounded-3xl p-6 text-white shadow-[0_12px_40px_-12px_rgba(58,26,110,0.6)]"
+                className="flex h-full flex-col justify-center rounded-[28px] p-6 text-white shadow-[0_12px_40px_-12px_rgba(58,26,110,0.6)]"
                 style={{ background: "linear-gradient(150deg, #3A1A6E 0%, #1a1a2e 75%, #0B0716 100%)" }}
               >
-                <h3 className="text-xl font-extrabold">وانت المدير</h3>
+                <h3 className="font-heading text-xl font-extrabold">وانت المدير</h3>
                 <p className="mt-2 leading-relaxed text-slate-300">
                   الفريق بيشتغل وانت بتتابع من لوحة واحدة: المحادثات والطلبات والمبيعات والمخزون
                   والتقارير، والقرارات المهمة بتوصلك قبل ما تتنفذ.
@@ -297,14 +297,14 @@ export default async function AiWorkforcePage() {
               </div>
             </Reveal>
           </div>
-          <p className="mx-auto mt-10 max-w-2xl text-center leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="mx-auto mt-10 max-w-2xl text-center leading-relaxed text-secondary dark:text-slate-400">
             المهام بتتظبط على طبيعة بيزنسك وقت التفعيل، وفريق Pixo بيراجع الإعداد معاك قبل التشغيل.
           </p>
         </div>
       </section>
 
       {/* النموذج التجريبي */}
-      <section id="demo" className="scroll-mt-24 bg-mist py-20 dark:bg-white/[0.03] sm:py-24">
+      <section id="demo" className="scroll-mt-28 bg-mist py-20 dark:bg-white/[0.03] sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeader
             eyebrow="جرب بنفسك"
@@ -342,26 +342,26 @@ export default async function AiWorkforcePage() {
           <div className="grid gap-6 sm:grid-cols-2">
             {INCLUDED.map((item, i) => (
               <Reveal key={item.title} delay={(i % 2) * 80} className="h-full">
-                <div className="flex h-full items-start gap-4 rounded-3xl border border-slate-200/70 bg-white p-6 shadow-[0_2px_20px_-6px_rgba(26,26,46,0.08)] dark:border-white/10 dark:bg-white/5">
+                <div className="flex h-full items-start gap-4 rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_20px_-6px_rgba(26,26,46,0.08)] dark:border-white/10 dark:bg-white/5">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-base font-extrabold text-primary dark:bg-primary/20 dark:text-violet-300">
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="font-extrabold text-ink dark:text-white">{item.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{item.text}</p>
+                    <h3 className="font-heading font-extrabold text-ink dark:text-white">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-secondary dark:text-slate-400">{item.text}</p>
                   </div>
                 </div>
               </Reveal>
             ))}
           </div>
           <Reveal>
-            <div className="mt-8 rounded-3xl border border-amber-200 bg-amber-50 px-6 py-5 leading-relaxed text-amber-900 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-200">
+            <div className="mt-8 rounded-[28px] border border-amber-200 bg-amber-50 px-6 py-5 leading-relaxed text-amber-900 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-200">
               أي تكاليف تشغيل خارجية (زي رسوم منصات المراسلة أو واجهات برمجية) بتتوضح لك بالكامل قبل
               التفعيل، ومفيش أي مبلغ بيتدفع غير بعد ما توافق.
             </div>
           </Reveal>
           <Reveal>
-            <div className="mt-8 flex flex-col items-center justify-between gap-6 rounded-3xl border border-slate-200/70 bg-white px-6 py-8 text-center shadow-[0_2px_20px_-6px_rgba(26,26,46,0.08)] dark:border-white/10 dark:bg-white/5 sm:px-10 md:flex-row md:text-start">
+            <div className="mt-8 flex flex-col items-center justify-between gap-6 rounded-[28px] border border-line bg-white px-6 py-8 text-center shadow-[0_2px_20px_-6px_rgba(26,26,46,0.08)] dark:border-white/10 dark:bg-white/5 sm:px-10 md:flex-row md:text-start">
               <div>
                 <p className="text-2xl font-extrabold text-ink dark:text-white sm:text-3xl">
                   12,000 جنيه رسوم تأسيس + 500 جنيه دعم شهري
@@ -385,7 +385,7 @@ export default async function AiWorkforcePage() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <SectionHeader eyebrow="عندك سؤال؟" title="أسئلة شائعة" subtitle="كل اللي محتاج تعرفه قبل ما تبدأ" />
           <Reveal>
-            <div className="divide-y divide-slate-200/80 border-y border-slate-200/80 dark:divide-white/10 dark:border-white/10">
+            <div className="divide-y divide-line border-y border-line dark:divide-white/10 dark:border-white/10">
               {FAQ.map((item) => (
                 <details key={item.q} className="group py-5">
                   <summary className="cursor-pointer list-none font-bold text-ink marker:hidden dark:text-white">
@@ -396,7 +396,7 @@ export default async function AiWorkforcePage() {
                       </span>
                     </span>
                   </summary>
-                  <p className="mt-3 leading-relaxed text-slate-500 dark:text-slate-400">{item.a}</p>
+                  <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">{item.a}</p>
                 </details>
               ))}
             </div>
@@ -409,10 +409,10 @@ export default async function AiWorkforcePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <Reveal>
             <div
-              className="overflow-hidden rounded-3xl px-6 py-14 text-center text-white shadow-[0_24px_64px_-24px_rgba(58,26,110,0.6)] sm:px-12 sm:py-16"
+              className="overflow-hidden rounded-[28px] px-6 py-14 text-center text-white shadow-[0_24px_64px_-24px_rgba(58,26,110,0.6)] sm:px-12 sm:py-16"
               style={{ background: "linear-gradient(135deg, #3A1A6E 0%, #1a1a2e 60%, #0B0716 100%)" }}
             >
-              <h2 className="text-3xl font-extrabold sm:text-4xl">جاهز فريقك الذكي يبدأ شغل؟</h2>
+              <h2 className="font-heading text-3xl font-extrabold sm:text-4xl">جاهز فريقك الذكي يبدأ شغل؟</h2>
               <p className="mx-auto mt-3 max-w-xl leading-relaxed text-slate-300">
                 جرب النموذج، أو احجز عرض مباشر نشرح لك فيه النظام على طبيعة بيزنسك،
                 أو اطلب التفعيل على طول. الدفع بعد التفعيل.
