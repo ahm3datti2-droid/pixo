@@ -22,6 +22,10 @@ const NAV = [
   { href: "/admin/messages", label: "✉️ الرسائل" },
   { href: "/admin/pricing", label: "💰 إدارة التسعير" },
   { href: "/admin/pricing-check", label: "⚖️ مراجعة الأسعار" },
+  { href: "/admin/analytics", label: "📈 التحليلات" },
+  { href: "/admin/expenses", label: "🧾 المصروفات" },
+  { href: "/admin/activity", label: "🕘 سجل النشاط" },
+  { href: "/admin/users", label: "👥 المستخدمون" },
   { href: "/admin/settings", label: "⚙️ الإعدادات" },
   { href: "/admin/security", label: "🔐 الأمان" },
 ];
