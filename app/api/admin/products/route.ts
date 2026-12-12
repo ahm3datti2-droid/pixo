@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminGuard, readJson } from "@/lib/admin-api";
 import { saveRelations } from "@/lib/product-relations";
+import { logAdminActivity } from "@/lib/admin-activity";
 import { slugify } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -51,6 +52,10 @@ export async function POST(req: Request) {
     if (pkgs.length > 0) {
       await guard.admin.from("packages").insert(pkgs.map((p, i) => ({ product_id: newId, name: p.name, price: p.price, features: p.features ?? [], sort_order: i })));
     }
+    void logAdminActivity(guard.admin, guard.email, "create", "product", newId, {
+      name: copy.name,
+      duplicated_from: String(body.duplicate_id),
+    });
     return NextResponse.json({ ok: true, id: newId });
   }
 
@@ -84,5 +89,6 @@ export async function POST(req: Request) {
   }
   const newId = created.id as string;
   await saveRelations(guard.admin, newId, body);
+  void logAdminActivity(guard.admin, guard.email, "create", "product", newId, { name, price });
   return NextResponse.json({ ok: true, id: newId });
 }
