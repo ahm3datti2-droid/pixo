@@ -21,6 +21,17 @@ export const metadata: Metadata = {
   openGraph: { url: "/" },
 };
 
+/* PIXO AI Workforce منتج كتالوج: السعر والدعم الشهري بييجوا منه.
+   الأرقام اللي تحت دي fallback بس لو المنتج مش موجود في الكتالوج. */
+const AI_WORKFORCE_SLUG = "pixo-ai-workforce";
+const FALLBACK_AI_PRICE = 12000;
+const FALLBACK_AI_MONTHLY_FEE = 500;
+
+function monthlyFeeOf(product: Product | undefined): number | null {
+  const fee = (product?.details as { monthly_fee?: unknown } | null | undefined)?.monthly_fee;
+  return typeof fee === "number" && fee > 0 ? fee : null;
+}
+
 const FAQ = [
   {
     q: "إزاي أطلب من Pixo؟",
@@ -165,6 +176,11 @@ export default async function HomePage() {
       : null;
   };
 
+  /* سعر AI Workforce ودعمه الشهري من منتجه في الكتالوج */
+  const aiProduct = products.find((p) => p.slug === AI_WORKFORCE_SLUG);
+  const aiPrice = aiProduct && aiProduct.price > 0 ? aiProduct.price : FALLBACK_AI_PRICE;
+  const aiMonthlyFee = monthlyFeeOf(aiProduct) ?? FALLBACK_AI_MONTHLY_FEE;
+
   return (
     <div className="overflow-x-clip">
       {/* الهيرو */}
@@ -261,6 +277,7 @@ export default async function HomePage() {
 
       {/* خدماتنا — بينتو */}
       <ServicesBento
+        ai={{ price: aiPrice, href: "/ai-workforce" }}
         store={serviceLink("متجر-إلكتروني-بطلب-على-واتساب")}
         web={serviceLink("بيزنسك-أونلاين-في-48-ساعة")}
         marketing={serviceLink("باقة-تسويق-basic")}
@@ -269,7 +286,11 @@ export default async function HomePage() {
       />
 
       {/* فريق الذكاء الاصطناعي */}
-      <AiWorkforceSection whatsappNumber={settings.whatsapp_number} />
+      <AiWorkforceSection
+        whatsappNumber={settings.whatsapp_number}
+        price={aiPrice}
+        monthlyFee={aiMonthlyFee}
+      />
 
       {/* أعمالنا */}
       <PortfolioSection portfolio={portfolio} whatsappNumber={settings.whatsapp_number} />
@@ -283,6 +304,7 @@ export default async function HomePage() {
           delivery_type: p.delivery_type,
           is_featured: p.is_featured,
           highlighted: p.highlighted,
+          monthly_fee: monthlyFeeOf(p),
         }))}
         whatsappNumber={settings.whatsapp_number}
       />
