@@ -61,6 +61,25 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
   const { error } = await guard.admin.from("orders").update(payload).eq("id", id);
   if (error) return NextResponse.json({ error: "تعذر حفظ التعديلات" }, { status: 500 });
+
+  // إلغاء الطلب بيلغي عمولات الشريك اللي لسه «قيد الانتظار» عليه —
+  // العمولات المتاحة أو المدفوعة مبتتلمسش. ده أفضل جهد: لو فشل
+  // (زي إن جدول العمولات لسه مش موجود) تغيير الحالة بيكمل عادي.
+  if (payload.status === "cancelled") {
+    try {
+      const { error: commissionError } = await guard.admin
+        .from("affiliate_commissions")
+        .update({ status: "cancelled" })
+        .eq("order_id", id)
+        .eq("status", "pending");
+      if (commissionError) {
+        console.error("admin/orders: تعذر إلغاء عمولات الطلب الملغي", commissionError.message);
+      }
+    } catch (err) {
+      console.error("admin/orders: تعذر إلغاء عمولات الطلب الملغي", err);
+    }
+  }
+
   return NextResponse.json({ ok: true });
 }
 
