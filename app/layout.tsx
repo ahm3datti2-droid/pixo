@@ -6,7 +6,6 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import SiteChat from "@/components/SiteChat";
-import SplashScreen from "@/components/SplashScreen";
 import MetaPixel from "@/components/MetaPixel";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { getSettings } from "@/lib/settings";
@@ -60,7 +59,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <MetaPixel />
         <ServiceWorkerRegister />
-        <SplashScreen />
         <Header whatsappNumber={settings.whatsapp_number} announcementText={settings.announcement_text} />
         <div className="flex flex-1 flex-col pb-20 md:pb-0">
           <main className="flex-1">{children}</main>
