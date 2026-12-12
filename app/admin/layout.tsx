@@ -12,10 +12,12 @@ const NAV = [
   { href: "/admin/categories", label: "🗂️ التصنيفات" },
   { href: "/admin/orders", label: "📦 الطلبات" },
   { href: "/admin/abandoned", label: "🛒 طلبات لم تكتمل" },
+  { href: "/admin/leads", label: "🎯 العملاء المحتملون" },
   { href: "/admin/coupons", label: "🎟️ الكوبونات" },
   { href: "/admin/portfolio", label: "🖼️ الأعمال" },
   { href: "/admin/testimonials", label: "⭐ آراء العملاء" },
   { href: "/admin/messages", label: "✉️ الرسائل" },
+  { href: "/admin/pricing-check", label: "⚖️ مراجعة الأسعار" },
   { href: "/admin/settings", label: "⚙️ الإعدادات" },
   { href: "/admin/security", label: "🔐 الأمان" },
 ];
