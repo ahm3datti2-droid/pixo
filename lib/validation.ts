@@ -78,3 +78,38 @@ export async function checkCoupon(
     couponId: String(data.id),
   };
 }
+
+/**
+ * توحيد رقم موبايل مصري لصيغة 01xxxxxxxxx:
+ * - بيحوّل الأرقام العربية المشرقية (٠١٢٣٤٥٦٧٨٩) والفارسية (۰۱۲۳۴۵۶۷۸۹) لأرقام لاتينية
+ * - بيشيل المسافات والشرطات والأقواس
+ * - بيقبل بادئة +20 أو 0020 أو 20 ويرجع الرقم المحلي
+ */
+export function normalizeEgyptianMobile(raw: string): string {
+  let s = raw
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[\s\-()]/g, "");
+  if (s.startsWith("+20")) s = `0${s.slice(3)}`;
+  else if (s.startsWith("0020")) s = `0${s.slice(4)}`;
+  else if (s.startsWith("20") && s.length === 12) s = `0${s.slice(2)}`;
+  return s;
+}
+
+/** طلب استشارة مجانية / مكالمة — بيتحفظ في جدول leads */
+export const leadSchema = z.object({
+  name: z.string().trim().min(2, "اكتب اسمك (حرفين على الأقل)").max(100, "الاسم طويل جداً"),
+  phone: z
+    .string()
+    .transform((v) => normalizeEgyptianMobile(v))
+    .refine((v) => /^01[0125]\d{8}$/.test(v), "رقم الموبايل غير صحيح — اكتبه بصيغة 01xxxxxxxxx"),
+  business_type: z.string().trim().max(60).optional().nullable().or(z.literal("")),
+  service: z.string().trim().max(120).optional().nullable().or(z.literal("")),
+  // الميزانية رقم (الحد الأعلى للنطاق المختار في الفورم) — null لو لسه مش محدد
+  budget: z.number().nonnegative().max(10_000_000).optional().nullable(),
+  // «المحافظة / المدينة» حقل واحد في الفورم — بيتحفظ كله في city
+  city: z.string().trim().max(80).optional().nullable().or(z.literal("")),
+  call_time: z.string().trim().max(60).optional().nullable().or(z.literal("")),
+  message: z.string().trim().max(1000).optional().nullable().or(z.literal("")),
+  website: z.string().optional().nullable(), // honeypot — لازم يفضل فاضي
+});
