@@ -169,9 +169,31 @@ export default async function HomePage() {
   const serviceLink = (slug: string): ServiceLink | null => {
     const product: Product | undefined = products.find((p) => p.slug === slug);
     return product
-      ? { price: product.price, href: `/products/${encodeURIComponent(product.slug)}` }
+      ? {
+          price: product.price,
+          href: `/products/${encodeURIComponent(product.slug)}`,
+          image: product.images?.[0]?.url ?? null,
+        }
       : null;
   };
+
+  /* صور الهيرو: بانرات منتجات حقيقية من الكتالوج، وبديل محلي لو منتج أو صورة ناقصين */
+  const heroImage = (slug: string, fallback: string): string =>
+    products.find((p) => p.slug === slug)?.images?.[0]?.url ?? fallback;
+  const heroCollage = [
+    {
+      src: heroImage("متجر-إلكتروني-بطلب-على-واتساب", "/images/products/store-whatsapp.jpg"),
+      alt: "متجر إلكتروني بطلب على واتساب",
+    },
+    {
+      src: heroImage("باقة-الانطلاقة", "/images/products/launch-bundle.jpg"),
+      alt: "باقة الانطلاقة",
+    },
+    {
+      src: heroImage("باقة-تسويق-professional", "/images/products/marketing-pro.jpg"),
+      alt: "باقة تسويق Professional",
+    },
+  ];
 
   /* سعر AI Workforce ودعمه الشهري من منتجه في الكتالوج */
   const aiProduct = products.find((p) => p.slug === AI_WORKFORCE_SLUG);
@@ -180,54 +202,79 @@ export default async function HomePage() {
 
   return (
     <div className="overflow-x-clip">
-      {/* الهيرو — خفيف ومفتوح، من غير مشهد مرئي */}
+      {/* الهيرو — نص وصور تصميمات حقيقية من الكتالوج */}
       <section className="relative overflow-hidden bg-white dark:bg-night">
-        <div className="pointer-events-none absolute -top-48 start-1/2 h-[420px] w-[560px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl dark:bg-primary/15" />
+        <div className="pointer-events-none absolute -top-48 end-0 h-[420px] w-[560px] rounded-full bg-primary/10 blur-3xl dark:bg-primary/15" />
 
-        <div className="relative mx-auto max-w-4xl px-4 py-24 text-center sm:px-6 sm:py-32">
-          <div className="animate-fade-up">
-            <span className="inline-flex items-center rounded-full bg-primary-light px-4 py-1.5 text-sm font-bold text-primary dark:bg-primary/15 dark:text-violet-200">
-              شريكك التقني للنمو
-            </span>
-          </div>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-10 lg:py-24">
+          <div className="text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-start">
+            <div className="animate-fade-up">
+              <span className="inline-flex items-center rounded-full bg-primary-light px-4 py-1.5 text-sm font-bold text-primary dark:bg-primary/15 dark:text-violet-200">
+                شريكك التقني للنمو
+              </span>
+            </div>
 
-          <h1
-            className="animate-fade-up mt-7 font-heading text-[40px] font-extrabold leading-[1.25] text-ink dark:text-white sm:text-6xl sm:leading-[1.25]"
-            style={{ animationDelay: "100ms" }}
-          >
-            من فكرة بسيطة
-            <span className="block bg-gradient-to-l from-primary to-[#5135E8] bg-clip-text text-transparent">
-              لبيزنس كبير
-            </span>
-          </h1>
-
-          <p
-            className="animate-fade-up mx-auto mt-6 max-w-xl text-lg leading-relaxed text-secondary dark:text-slate-300"
-            style={{ animationDelay: "200ms" }}
-          >
-            مع Pixo، بنصمم ونطوّر كل الحلول الرقمية اللي مشروعك محتاجها، من المواقع والمتاجر
-            لحد أنظمة الذكاء الاصطناعي
-          </p>
-
-          <div
-            className="animate-fade-up mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
-            style={{ animationDelay: "300ms" }}
-          >
-            <WhatsAppButton
-              href={whatsappLink(settings.whatsapp_number, "عايز أبدأ مشروعي مع Pixo")}
-              source="home-hero"
-              className={`${BTN_PRIMARY} w-full sm:w-auto`}
+            <h1
+              className="animate-fade-up mt-7 font-heading text-[40px] font-extrabold leading-[1.25] text-ink dark:text-white sm:text-6xl sm:leading-[1.25]"
+              style={{ animationDelay: "100ms" }}
             >
-              ابدأ مشروعك
-              <ArrowIcon />
-            </WhatsAppButton>
-            <Link href="/works" className={`${BTN_SECONDARY} w-full sm:w-auto`}>
-              استكشف أعمالنا
-            </Link>
+              من فكرة بسيطة
+              <span className="block bg-gradient-to-l from-primary to-[#5135E8] bg-clip-text text-transparent">
+                لبيزنس كبير
+              </span>
+            </h1>
+
+            <p
+              className="animate-fade-up mx-auto mt-6 max-w-xl text-lg leading-relaxed text-secondary dark:text-slate-300 lg:mx-0"
+              style={{ animationDelay: "200ms" }}
+            >
+              مع Pixo، بنصمم ونطوّر كل الحلول الرقمية اللي مشروعك محتاجها، من المواقع والمتاجر
+              لحد أنظمة الذكاء الاصطناعي
+            </p>
+
+            <div
+              className="animate-fade-up mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
+              style={{ animationDelay: "300ms" }}
+            >
+              <WhatsAppButton
+                href={whatsappLink(settings.whatsapp_number, "عايز أبدأ مشروعي مع Pixo")}
+                source="home-hero"
+                className={`${BTN_PRIMARY} w-full sm:w-auto`}
+              >
+                ابدأ مشروعك
+                <ArrowIcon />
+              </WhatsAppButton>
+              <Link href="/works" className={`${BTN_SECONDARY} w-full sm:w-auto`}>
+                استكشف أعمالنا
+              </Link>
+            </div>
+          </div>
+
+          {/* كولاج بانرات المنتجات: واحدة كبيرة واتنين أصغر تحتها، من غير قص للنص اللي عليها */}
+          <div
+            className="animate-fade-up mx-auto grid w-full max-w-xl grid-cols-2 gap-4 sm:gap-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[540px]"
+            style={{ animationDelay: "250ms" }}
+          >
+            {heroCollage.map((image, i) => (
+              <figure
+                key={image.alt}
+                className={`overflow-hidden rounded-3xl border border-line bg-mist shadow-xl shadow-primary/10 dark:border-white/10 dark:bg-white/[0.04] ${
+                  i === 0 ? "col-span-2" : ""
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </figure>
+            ))}
           </div>
 
           <div
-            className="animate-fade-up mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm"
+            className="animate-fade-up flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm lg:col-start-1 lg:row-start-2 lg:self-start lg:justify-start"
             style={{ animationDelay: "400ms" }}
           >
             {heroStats.map((stat, i) => (
@@ -252,7 +299,11 @@ export default async function HomePage() {
 
       {/* خدماتنا */}
       <ServicesBento
-        ai={{ price: aiPrice, href: "/ai-workforce" }}
+        ai={{
+          price: aiPrice,
+          href: "/ai-workforce",
+          image: aiProduct?.images?.[0]?.url ?? "/images/products/ai-workforce.jpg",
+        }}
         store={serviceLink("متجر-إلكتروني-بطلب-على-واتساب")}
         web={serviceLink("بيزنسك-أونلاين-في-48-ساعة")}
         marketing={serviceLink("باقة-تسويق-basic")}
