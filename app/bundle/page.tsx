@@ -14,7 +14,6 @@ export const metadata: Metadata = {
 
 export default async function BundlePage() {
   const products = await fetchProducts();
-  const blackFriday = products.find((p) => p.slug === "عرض-البلاك-فرايدي") ?? null;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
@@ -30,7 +29,7 @@ export default async function BundlePage() {
             </p>
           }
         >
-          <BundleBuilder products={products} blackFriday={blackFriday} />
+          <BundleBuilder products={products} />
         </Suspense>
       </div>
     </div>
