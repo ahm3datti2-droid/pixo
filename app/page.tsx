@@ -65,20 +65,6 @@ const STEPS = [
   },
 ];
 
-/** عنوان الهيرو مع تدرج لوني على الكلمة المفتاحية — نفس الكلمات بالظبط، تنسيق بس */
-function HeroTitle({ title }: { title: string }) {
-  const keyword = "بيزنس أقوى";
-  const idx = title.indexOf(keyword);
-  if (idx === -1) return <>{title}</>;
-  return (
-    <>
-      {title.slice(0, idx)}
-      <span className="bg-gradient-to-l from-accent to-violet-300 bg-clip-text text-transparent">{keyword}</span>
-      {title.slice(idx + keyword.length)}
-    </>
-  );
-}
-
 export default async function HomePage() {
   const [settings, categories, products, portfolio, testimonials] = await Promise.all([
     getSettings(),
@@ -92,53 +78,59 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* Launch bundle offer */}
-      <Link
-        href="/products/باقة-الانطلاقة"
-        className="led-panel block px-4 py-3 text-center text-sm font-bold text-white transition hover:brightness-125 sm:text-base"
+      {/* PIXO AI Workforce hero */}
+      <section
+        className="relative overflow-hidden text-center text-white"
+        style={{ background: "radial-gradient(ellipse 80% 60% at 50% 0%, #3A1A6E 0%, #0B0716 70%)" }}
       >
-        <span className="led-white relative z-10">
-          عرض مؤقت — <span className="led-amber text-amber-400">باقة الانطلاقة</span>: متجرك الإلكتروني + 20 تصميم + 4 ريلز بـ{" "}
-          <span className="led-amber text-amber-400">4,000 جنيه</span> بدل 6,000 · شوف العرض ←
-        </span>
-      </Link>
-
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-bl from-primary via-[#5a3df0] to-[#2b1a7a] text-white">
-        <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
-        <div className="absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:py-32">
-          <div className="max-w-2xl animate-fade-up">
-            <span className="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold backdrop-blur">
-              متجر ديجيتال مصري • دفع بإنستاباي أو فودافون كاش
+        <div className="relative mx-auto max-w-4xl px-4 pt-14 sm:px-6 sm:pt-20">
+          <Reveal>
+            <span
+              dir="ltr"
+              className="inline-block rounded-full border border-violet-300/50 bg-white/5 px-4 py-1.5 text-sm font-semibold text-violet-200"
+            >
+              PIXO AI Workforce
             </span>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.25] sm:text-5xl lg:text-6xl">
-              <HeroTitle title={settings.hero_title} />
+            <h1 className="mt-6 text-4xl font-extrabold leading-[1.25] text-white sm:text-5xl lg:text-6xl">
+              فريقك الجديد مش بشر
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-white/85 sm:text-xl">{settings.hero_subtitle}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link
-                href="/products"
-                className="rounded-full bg-accent px-8 py-4 font-bold text-night shadow-[0_14px_36px_-10px_rgba(0,209,255,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-95"
-              >
-                تصفح المنتجات
-              </Link>
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
+              خمسة موظفين ذكاء اصطناعي شغالين ٢٤ ساعة.
+              <br className="hidden sm:block" /> مبيتعبوش، ومبيطلبوش أجازة، وشغلهم كله قدامك في لوحة واحدة.
+            </p>
+            <p className="mt-7 text-2xl font-extrabold text-white sm:text-3xl">
+              تركيب ١٢٬٠٠٠ جنيه، ودعم شهري ٥٠٠ جنيه
+            </p>
+            <p className="mt-2 text-sm text-slate-400">الدفع بعد التفعيل</p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
-                href={wa}
+                href="https://wa.me/201117543009?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20PIXO%20AI%20Workforce"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-white/15 px-8 py-4 font-bold text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/25"
+                className="w-full rounded-full bg-gradient-to-l from-primary to-violet-500 px-8 py-4 text-center font-bold text-white shadow-[0_14px_36px_-10px_rgba(108,77,255,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:w-auto"
               >
-                كلمنا واتساب
+                اطلب عرض سعر
               </a>
+              <Link
+                href="/products"
+                className="w-full rounded-full border border-white/25 bg-white/5 px-8 py-4 text-center font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 sm:w-auto"
+              >
+                شوف باقي الحلول
+              </Link>
             </div>
-            <div className="mt-10 flex flex-wrap gap-6 text-sm font-semibold text-white/85">
-              <span>✓ أسعار ثابتة وواضحة</span>
-              <span>✓ تسليم في معاد محدد</span>
-              <span>✓ دعم بعد التسليم</span>
-            </div>
-          </div>
+          </Reveal>
         </div>
+        <Reveal delay={120} className="relative mx-auto mt-10 max-w-6xl px-4 sm:mt-14 sm:px-6">
+          <div className="max-h-[300px] overflow-hidden rounded-t-2xl shadow-[0_20px_80px_-20px_rgba(108,77,255,0.55)] ring-1 ring-white/10 sm:max-h-[520px] sm:rounded-t-3xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/pixo-dashboard-wide.png"
+              alt="لوحة تحكم PIXO AI Workforce"
+              className="w-full object-cover object-top"
+              loading="eager"
+            />
+          </div>
+        </Reveal>
       </section>
 
       {/* Categories */}
