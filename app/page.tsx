@@ -5,6 +5,8 @@ import { caseStudyForLink } from "@/lib/case-studies";
 import { getSettings } from "@/lib/settings";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
+import BusinessPicker from "@/components/BusinessPicker";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { whatsappLink } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -79,6 +81,10 @@ const BTN_PRIMARY =
   "inline-flex items-center justify-center rounded-full bg-primary px-7 py-3.5 font-bold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-dark";
 const BTN_SECONDARY =
   "inline-flex items-center justify-center rounded-full border border-slate-300 px-7 py-3.5 font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary dark:border-white/20 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-300";
+const BTN_OUTLINE_LIGHT =
+  "inline-flex items-center justify-center rounded-full border border-white/25 px-7 py-3.5 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/5";
+const BTN_WHATSAPP =
+  "inline-flex items-center justify-center rounded-full bg-[#25D366] px-7 py-3.5 font-bold text-white shadow-lg shadow-green-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-95";
 
 export default async function HomePage() {
   const [settings, categories, products, portfolio] = await Promise.all([
@@ -100,59 +106,42 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* PIXO AI Workforce hero */}
+      {/* Main hero */}
       <section
         className="relative overflow-hidden text-center text-white"
         style={{ background: "radial-gradient(ellipse 80% 60% at 50% 0%, #3A1A6E 0%, #0B0716 70%)" }}
       >
-        <div className="relative mx-auto max-w-4xl px-4 pt-16 sm:px-6 sm:pt-24">
+        <div className="relative mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28">
           <Reveal>
-            <span
-              dir="ltr"
-              className="inline-block rounded-full border border-violet-300/40 bg-white/5 px-4 py-1.5 text-sm font-semibold text-violet-200"
-            >
-              PIXO AI Workforce
+            <span className="inline-block rounded-full border border-violet-300/40 bg-white/5 px-4 py-1.5 text-sm font-semibold text-violet-200">
+              Pixo — حلول ديجيتال جاهزة
             </span>
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.25] text-white sm:text-5xl lg:text-6xl">
-              فريقك الجديد مش بشر
+              بيزنسك يستاهل يشتغل{" "}
+              <span className="bg-gradient-to-l from-accent to-violet-300 bg-clip-text text-transparent">
+                أذكى
+              </span>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-              خمسة موظفين ذكاء اصطناعي شغالين ٢٤ ساعة.
-              <br className="hidden sm:block" /> مبيتعبوش، ومبيطلبوش أجازة، وشغلهم كله قدامك في لوحة واحدة.
+              من أول موقعك الإلكتروني لحد فريق موظفين بالذكاء الاصطناعي، Pixo بتجهزلك كل اللي محتاجه عشان تدير وتكبر بيزنسك
             </p>
-            <p className="mt-8 text-2xl font-extrabold text-white sm:text-3xl">
-              تركيب ١٢٬٠٠٠ جنيه، ودعم شهري ٥٠٠ جنيه
-            </p>
-            <p className="mt-2 text-sm text-slate-400">الدفع بعد التفعيل</p>
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a
-                href="https://wa.me/201117543009?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20PIXO%20AI%20Workforce"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full rounded-full bg-primary px-7 py-3.5 text-center font-bold text-white shadow-lg shadow-primary/40 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-dark sm:w-auto"
-              >
-                اطلب عرض سعر
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+              <a href="#business-picker" className={`${BTN_PRIMARY} w-full shadow-primary/40 sm:w-auto`}>
+                اكتشف الحلول
               </a>
-              <Link
-                href="/products"
-                className="w-full rounded-full border border-white/25 px-7 py-3.5 text-center font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/5 sm:w-auto"
-              >
-                شوف باقي الحلول
+              <Link href="/demo" className={`${BTN_OUTLINE_LIGHT} w-full sm:w-auto`}>
+                جرب قبل ما تشتري
               </Link>
+              <WhatsAppButton
+                href={whatsappLink(settings.whatsapp_number, "عايز استشارة مجانية من Pixo")}
+                source="home-hero-consultation"
+                className={`${BTN_WHATSAPP} w-full sm:w-auto`}
+              >
+                احصل على استشارة مجانية
+              </WhatsAppButton>
             </div>
           </Reveal>
         </div>
-        <Reveal delay={120} className="relative mx-auto mt-12 max-w-5xl px-4 sm:mt-16 sm:px-6">
-          <div className="max-h-[300px] overflow-hidden rounded-t-3xl shadow-[0_24px_80px_-24px_rgba(108,77,255,0.55)] ring-1 ring-white/10 sm:max-h-[520px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/pixo-dashboard-wide.png"
-              alt="لوحة تحكم PIXO AI Workforce"
-              className="w-full object-cover object-top"
-              loading="eager"
-            />
-          </div>
-        </Reveal>
       </section>
 
       {/* Trust strip — أرقام حقيقية من بيانات الموقع نفسه، بتتحدث تلقائياً */}
@@ -169,6 +158,75 @@ export default async function HomePage() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* Business picker */}
+      <section id="business-picker" className="scroll-mt-24 bg-white py-20 dark:bg-night sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeader
+            eyebrow="حلول على مقاسك"
+            title="إيه نوع البيزنس بتاعك؟"
+            subtitle="اختار نوع بيزنسك وهنعرض لك الخدمات المناسبة ليه بأسعارها الحقيقية، مع مثال من شغلنا لو متاح"
+          />
+          <Reveal>
+            <BusinessPicker
+              products={products}
+              portfolio={portfolio}
+              whatsappNumber={settings.whatsapp_number}
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* PIXO AI Workforce */}
+      <section
+        className="relative overflow-hidden text-center text-white"
+        style={{ background: "radial-gradient(ellipse 80% 60% at 50% 0%, #3A1A6E 0%, #0B0716 70%)" }}
+      >
+        <div className="relative mx-auto max-w-4xl px-4 pt-20 sm:px-6 sm:pt-24">
+          <Reveal>
+            <span
+              dir="ltr"
+              className="inline-block rounded-full border border-violet-300/40 bg-white/5 px-4 py-1.5 text-sm font-semibold text-violet-200"
+            >
+              PIXO AI Workforce
+            </span>
+            <h2 className="mt-6 text-4xl font-extrabold leading-[1.25] text-white sm:text-5xl">
+              فريقك الجديد مش بشر
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
+              خمسة موظفين ذكاء اصطناعي شغالين ٢٤ ساعة.
+              <br className="hidden sm:block" /> مبيتعبوش، ومبيطلبوش أجازة، وشغلهم كله قدامك في لوحة واحدة.
+            </p>
+            <p className="mt-8 text-2xl font-extrabold text-white sm:text-3xl">
+              تركيب ١٢٬٠٠٠ جنيه، ودعم شهري ٥٠٠ جنيه
+            </p>
+            <p className="mt-2 text-sm text-slate-400">الدفع بعد التفعيل</p>
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link href="/ai-workforce" className={`${BTN_PRIMARY} w-full shadow-primary/40 sm:w-auto`}>
+                اكتشف فريقك الذكي
+              </Link>
+              <WhatsAppButton
+                href={whatsappLink(settings.whatsapp_number, "عايز أعرف تفاصيل PIXO AI Workforce")}
+                source="home-ai-workforce"
+                className={`${BTN_OUTLINE_LIGHT} w-full sm:w-auto`}
+              >
+                اطلب عرض سعر
+              </WhatsAppButton>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal delay={120} className="relative mx-auto mt-12 max-w-5xl px-4 sm:mt-16 sm:px-6">
+          <div className="max-h-[300px] overflow-hidden rounded-t-3xl shadow-[0_24px_80px_-24px_rgba(108,77,255,0.55)] ring-1 ring-white/10 sm:max-h-[520px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/pixo-dashboard-wide.png"
+              alt="لوحة تحكم PIXO AI Workforce"
+              className="w-full object-cover object-top"
+              loading="lazy"
+            />
+          </div>
+        </Reveal>
       </section>
 
       {/* Featured products */}
@@ -319,14 +377,9 @@ export default async function HomePage() {
                 <Link href="/products" className={`${BTN_PRIMARY} w-full sm:w-auto`}>
                   تصفح المنتجات
                 </Link>
-                <a
-                  href={wa}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center rounded-full bg-[#25D366] px-7 py-3.5 font-bold text-white shadow-lg shadow-green-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-95 sm:w-auto"
-                >
+                <WhatsAppButton href={wa} source="home-final-cta" className={`${BTN_WHATSAPP} w-full sm:w-auto`}>
                   كلمنا واتساب
-                </a>
+                </WhatsAppButton>
               </div>
             </div>
           </Reveal>
