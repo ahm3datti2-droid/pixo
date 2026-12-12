@@ -1,12 +1,53 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { getAdminClient } from "@/lib/supabase-admin";
-import { checkCoupon, orderSchema } from "@/lib/validation";
+import { checkCoupon, normalizeEgyptianMobile, orderSchema } from "@/lib/validation";
 import { nextOrderNumber } from "@/lib/orders";
 import { clientIp, rateLimitResponse } from "@/lib/rate-limit";
 import { sendCapiEvent } from "@/lib/capi";
 import { validateUpload, IMAGE_KINDS } from "@/lib/file-validation";
 
 export const dynamic = "force-dynamic";
+
+/**
+ * مصدر الزيارة (كود شريك / وسوم حملة) اللي المتصفح بيبعته مع الطلب.
+ * بيتحقق منه لوحده: لو القيم مش صالحة بتتتجاهل خالص، والطلب نفسه
+ * مبيفشلش أبداً بسبب التتبع.
+ */
+const attributionSchema = z.object({
+  affiliate_code: z.string().trim().max(64).optional().nullable().or(z.literal("")),
+  utm_source: z.string().trim().max(120).optional().nullable().or(z.literal("")),
+  utm_medium: z.string().trim().max(120).optional().nullable().or(z.literal("")),
+  utm_campaign: z.string().trim().max(120).optional().nullable().or(z.literal("")),
+});
+
+function parseAttribution(form: FormData): Record<string, string> {
+  const parsed = attributionSchema.safeParse({
+    affiliate_code: form.get("affiliate_code"),
+    utm_source: form.get("utm_source"),
+    utm_medium: form.get("utm_medium"),
+    utm_campaign: form.get("utm_campaign"),
+  });
+  if (!parsed.success) return {};
+  const result: Record<string, string> = {};
+  for (const [key, value] of Object.entries(parsed.data)) {
+    const cleaned = value?.trim();
+    if (cleaned) result[key] = cleaned;
+  }
+  return result;
+}
+
+/** هل خطأ الإدخال سببه إن أعمدة التتبع لسه مش موجودة في الجدول؟ */
+function isMissingAttributionColumn(error: { code?: string; message?: string }): boolean {
+  if (error.code === "42703" || error.code === "PGRST204") return true;
+  const message = error.message ?? "";
+  return /affiliate_code|utm_source|utm_medium|utm_campaign/.test(message);
+}
+
+/** بيهرب رموز الـ LIKE عشان كود فيه % أو _ ميماتش أكواد تانية */
+function escapeLikePattern(value: string): string {
+  return value.replace(/[\\%_]/g, (ch) => `\\${ch}`);
+}
 
 /**
  * إنشاء طلب جديد.
@@ -214,34 +255,50 @@ export async function POST(req: Request) {
 
   const orderNumber = await nextOrderNumber(admin);
 
-  const { data: order, error: insertError } = await admin
+  const orderRow = {
+    order_number: orderNumber,
+    product_id: product.id,
+    product_name: product.name,
+    package_id: input.package_id ?? null,
+    package_name: packageName,
+    customer_name: input.customer_name,
+    phone: input.phone,
+    whatsapp: input.whatsapp,
+    email: input.email || null,
+    business_name: input.business_name || null,
+    notes: input.notes || null,
+    product_count: productCount,
+    style,
+    product_photos: productPhotos,
+    extra_fields: extraFields,
+    payment_method: input.payment_method,
+    coupon_code: couponCode,
+    subtotal: unitPrice,
+    discount,
+    total,
+    receipt_url: receiptUrl,
+    status: "pending",
+  };
+
+  // مصدر الزيارة بيتحفظ زي ما هو — حتى لو كود الشريك غير معروف،
+  // ده مش سبب يفشل الطلب.
+  const attribution = parseAttribution(form);
+  let { data: order, error: insertError } = await admin
     .from("orders")
-    .insert({
-      order_number: orderNumber,
-      product_id: product.id,
-      product_name: product.name,
-      package_id: input.package_id ?? null,
-      package_name: packageName,
-      customer_name: input.customer_name,
-      phone: input.phone,
-      whatsapp: input.whatsapp,
-      email: input.email || null,
-      business_name: input.business_name || null,
-      notes: input.notes || null,
-      product_count: productCount,
-      style,
-      product_photos: productPhotos,
-      extra_fields: extraFields,
-      payment_method: input.payment_method,
-      coupon_code: couponCode,
-      subtotal: unitPrice,
-      discount,
-      total,
-      receipt_url: receiptUrl,
-      status: "pending",
-    })
+    .insert({ ...orderRow, ...attribution })
     .select("id, order_number, total, product_name")
     .single();
+
+  if (insertError && Object.keys(attribution).length > 0 && isMissingAttributionColumn(insertError)) {
+    // أعمدة التتبع لسه مش موجودة (قبل الـ migration) — بنحفظ الطلب
+    // من غيرها بدل ما نضيّعه.
+    console.error("orders: أعمدة التتبع مش موجودة، بيتحفظ الطلب من غيرها", insertError.message);
+    ({ data: order, error: insertError } = await admin
+      .from("orders")
+      .insert(orderRow)
+      .select("id, order_number, total, product_name")
+      .single());
+  }
 
   if (insertError || !order) {
     return NextResponse.json({ error: "تعذر حفظ الطلب — حاول تاني" }, { status: 500 });
@@ -266,6 +323,45 @@ export async function POST(req: Request) {
       // نفس المنطق القديم — صحيح بس مش آمن ضد التزامن.
       const { data: c } = await admin.from("coupons").select("id, uses_count").ilike("code", couponCode).maybeSingle();
       if (c) await admin.from("coupons").update({ uses_count: Number(c.uses_count ?? 0) + 1 }).eq("id", c.id);
+    }
+  }
+
+  // عمولة الشريك التسويقي: لو الطلب جاي بكود شريك مفعّل، بنسجل عمولة
+  // «قيد الانتظار» بنسبة الشريك من إجمالي الطلب. الشريك مبياخدش عمولة
+  // على طلب برقم موبايله هو. أي فشل هنا بيتلوج بس — الطلب اتعمل خلاص
+  // وممنوع يفشل بسبب العمولة.
+  if (attribution.affiliate_code) {
+    try {
+      const { data: affiliate } = await admin
+        .from("affiliates")
+        .select("id, phone, commission_percent")
+        .ilike("code", escapeLikePattern(attribution.affiliate_code))
+        .eq("status", "active")
+        .maybeSingle();
+      if (affiliate) {
+        const orderPhone = normalizeEgyptianMobile(input.phone);
+        const affiliatePhone = affiliate.phone ? normalizeEgyptianMobile(String(affiliate.phone)) : "";
+        if (orderPhone !== affiliatePhone) {
+          const percent = Number(affiliate.commission_percent ?? 15);
+          const orderTotal = Number(order.total ?? total);
+          if (Number.isFinite(percent) && percent > 0 && Number.isFinite(orderTotal)) {
+            const { error: commissionError } = await admin.from("affiliate_commissions").insert({
+              affiliate_id: affiliate.id,
+              order_id: order.id,
+              order_number: order.order_number,
+              order_total: orderTotal,
+              commission_percent: percent,
+              commission_amount: Math.round(orderTotal * percent) / 100,
+              status: "pending",
+            });
+            if (commissionError) {
+              console.error("orders: تعذر تسجيل عمولة الشريك", commissionError.message);
+            }
+          }
+        }
+      }
+    } catch (err) {
+      console.error("orders: تعذر تسجيل عمولة الشريك", err);
     }
   }
 
