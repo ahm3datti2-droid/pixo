@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { adminGuard, readJson } from "@/lib/admin-api";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 export const dynamic = "force-dynamic";
 
@@ -80,6 +81,14 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     }
   }
 
+  void logAdminActivity(
+    guard.admin,
+    guard.email,
+    "update",
+    "order",
+    id,
+    payload.status ? { status: payload.status } : { admin_notes_updated: true }
+  );
   return NextResponse.json({ ok: true });
 }
 
