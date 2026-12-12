@@ -25,6 +25,7 @@ const IMPORTANT_LINKS = [
   { href: "/blog", label: "المدونة" },
   { href: "/about", label: "من نحن" },
   { href: "/contact", label: "تواصل معنا" },
+  { href: "/consultation", label: "استشارة مجانية" },
 ];
 
 const POLICY_LINKS = [
