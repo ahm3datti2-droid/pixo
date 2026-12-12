@@ -31,7 +31,12 @@ const PRODUCT_KEYWORDS: Array<{ slug: string; words: string[] }> = [
   { slug: "30-قالب-بوست-جاهز-للمطاعم", words: ["قالب", "قوالب", "بوست"] },
   { slug: "اشتراك-chatgpt-plus-شهري", words: ["chatgpt", "شات جي بي تي"] },
   { slug: "اشتراك-claude-plus-شهري", words: ["claude", "كلود"] },
-  { slug: "عرض-البلاك-فرايدي", words: ["بلاك", "فرايدي", "عرض البلاك"] },
+  { slug: "تصميمات-سوشيال-ميديا", words: ["تصميمات سوشيال", "تصميم بوستات", "تصميمات"] },
+  { slug: "مونتاج-ريلز", words: ["مونتاج", "ريلز", "ريل"] },
+  { slug: "pixo-ai-workforce", words: ["ai workforce", "فريق ذكاء", "موظفين ذكاء", "فريقك الجديد"] },
+  { slug: "باقة-الانطلاقة", words: ["باقة الانطلاقة", "الانطلاقة"] },
+  { slug: "باقة-النمو", words: ["باقة النمو"] },
+  { slug: "باقة-التوسع", words: ["باقة التوسع"] },
   { slug: "باقة-البداية-الكاملة-متجر-تسويق", words: ["باقة البداية", "باقة كاملة"] },
 ];
 
@@ -119,16 +124,6 @@ export default function SiteChat({
         text: "اختار المنتج اللي عايزه من صفحة المنتجات، اضغط «اطلب دلوقتي»، املى بياناتك، وادفع بإنستاباي أو فودافون كاش، وبعدين ارفع سكرين شوت التحويل.",
         link: { href: "/products", label: "تصفح المنتجات" },
       };
-    }
-    if (text.includes("بلاك") || text.includes("فرايدي")) {
-      const bf = bySlug.get("عرض-البلاك-فرايدي");
-      if (bf) {
-        const note = bf.details?.note ? ` ${bf.details.note}` : "";
-        return {
-          text: `عرض البلاك فرايدي: ${formatPrice(bf.price)}.${note}`,
-          link: { href: `/products/${encodeURIComponent(bf.slug)}`, label: "شوف العرض" },
-        };
-      }
     }
     if (text.includes("بكام") || text.includes("سعر") || text.includes("أسعار") || text.includes("تكلفة")) {
       const matched = findProduct(text, products);

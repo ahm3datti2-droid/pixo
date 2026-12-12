@@ -10,6 +10,8 @@ export interface QuoteItem {
   slug: string;
   price: number;
   shortDescription: string;
+  /** ملحوظة نوع الرسوم (اشتراك شهري، باقة مجمعة، إعداد مرة واحدة) */
+  note?: string | null;
 }
 
 export interface QuoteData {
@@ -17,6 +19,9 @@ export interface QuoteData {
   subtotal: number;
   discount: number;
   total: number;
+  /** بنود التجديد الشهري منفصلة عن المستحق الآن */
+  monthlyItems: { name: string; price: number }[];
+  monthlyTotal: number;
   couponCode: string | null;
   /** ملحوظة صادقة عن الكوبون لو معرفناش نتحقق منه أو طلع غير صالح */
   couponNote: string | null;
@@ -74,8 +79,14 @@ export default function QuoteView({ quote }: { quote: QuoteData }) {
 
   const waMessage = `أهلاً Pixo، ده عرض السعر اللي كوّنته من الموقع:\n${quote.items
     .map((i) => `- ${i.name}: ${formatPrice(i.price)}`)
-    .join("\n")}\nالإجمالي: ${formatPrice(quote.total)}${
+    .join("\n")}\nالمستحق الآن: ${formatPrice(quote.total)}${
     quote.couponCode ? `\nكوبون الخصم: ${quote.couponCode}` : ""
+  }${
+    quote.monthlyTotal > 0
+      ? `\nالتجديد الشهري: ${formatPrice(quote.monthlyTotal)} (${quote.monthlyItems
+          .map((i) => `${i.name}: ${formatPrice(i.price)}`)
+          .join("، ")})`
+      : ""
   }`;
 
   return (
@@ -164,6 +175,11 @@ export default function QuoteView({ quote }: { quote: QuoteData }) {
                       {item.shortDescription}
                     </span>
                   )}
+                  {item.note && (
+                    <span className="mt-1 inline-block rounded-full bg-primary-light px-2.5 py-0.5 text-xs font-bold text-deep">
+                      {item.note}
+                    </span>
+                  )}
                 </td>
                 <td className="py-3.5 font-bold whitespace-nowrap">{formatPrice(item.price)}</td>
               </tr>
@@ -185,9 +201,27 @@ export default function QuoteView({ quote }: { quote: QuoteData }) {
             </p>
           )}
           <p className="flex justify-between gap-4 border-t-2 border-primary-light pt-3 text-xl font-extrabold">
-            <span>الإجمالي</span>
+            <span>المستحق الآن</span>
             <span className="text-deep">{formatPrice(quote.total)}</span>
           </p>
+          {quote.monthlyTotal > 0 && (
+            <div className="mt-4 rounded-2xl bg-primary-light/50 px-4 py-3">
+              <p className="font-heading font-extrabold text-deep">التجديد الشهري (منفصل عن المستحق الآن)</p>
+              {quote.monthlyItems.map((item) => (
+                <p key={item.name} className="mt-1.5 flex justify-between gap-4 text-sm">
+                  <span className="text-secondary">{item.name}</span>
+                  <span className="font-bold">{formatPrice(item.price)} / شهر</span>
+                </p>
+              ))}
+              <p className="mt-2 flex justify-between gap-4 border-t border-primary-light pt-2 font-extrabold">
+                <span>إجمالي التجديد الشهري</span>
+                <span className="text-deep">{formatPrice(quote.monthlyTotal)} / شهر</span>
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-secondary">
+                التجديد بيكون بالسعر الشهري المعلن، ولا يتم تلقائيًا دون موافقة العميل.
+              </p>
+            </div>
+          )}
         </div>
 
         {quote.couponNote && (

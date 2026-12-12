@@ -11,8 +11,9 @@ import type { DeliveryType } from "@/lib/types";
  * مخطط الميزانية: سلايدر بيقترح تركيبة خدمات بأسعار الكتالوج الحقيقية.
  * المنطق: ترتيب أولوية ثابت للخدمات الأساسية، واختيار جشع (greedy) —
  * بناخد كل خدمة لو سعرها يدخل في اللي فاضل من الميزانية.
- * PIXO AI Workforce مش منتج كتالوج، فبيتضاف كخيار ثابت بسعره الحقيقي
- * وبيتصدر الأولوية لما الميزانية تسمح بيه.
+ * PIXO AI Workforce منتج كتالوج (pixo-ai-workforce) بييجي جوه قائمة
+ * المنتجات، بس بيخرج من الاختيار الجشع العادي وبيتصدر الأولوية كخيار
+ * خاص لما الميزانية تسمح بسعره، بسعره ودعمه الشهري من الكتالوج.
  */
 export interface BudgetProduct {
   name: string;
@@ -21,7 +22,11 @@ export interface BudgetProduct {
   delivery_type: DeliveryType;
   is_featured: boolean;
   highlighted: boolean;
+  /** الدعم الشهري من details.monthly_fee لو موجود (منتج AI Workforce) */
+  monthly_fee?: number | null;
 }
+
+const AI_SLUG = "pixo-ai-workforce";
 
 interface Option {
   name: string;
@@ -40,18 +45,16 @@ const PRIORITY_SLUGS = [
   "منيو-ديجيتال-qr-للمطاعم-والكافيهات",
 ];
 const EXCLUDED_SLUGS = new Set([
+  AI_SLUG,
   "باقة-تسويق-professional",
   "باقة-تسويق-premium",
   "باقة-البداية-الكاملة-متجر-تسويق",
   "عرض-البلاك-فرايدي",
+  /* باقات مركبة: مينفعش الاختيار الجشع ياخدها كمكوّن جوه تركيبة تانية */
+  "باقة-الانطلاقة",
+  "باقة-النمو",
+  "باقة-التوسع",
 ]);
-
-const AI_OPTION: Option = {
-  name: "PIXO AI Workforce — فريق ذكاء اصطناعي",
-  price: 12000,
-  href: "/ai-workforce",
-  note: "تركيب، والدعم الشهري ٥٠٠ جنيه",
-};
 
 const MIN = 1000;
 const MAX = 50000;
@@ -84,9 +87,24 @@ function buildOptions(products: BudgetProduct[]): Option[] {
     }));
 }
 
-function recommend(options: Option[], budget: number): Option[] {
+/** خيار AI Workforce الخاص من منتجه في الكتالوج — null لو المنتج مش موجود */
+function aiOptionFrom(products: BudgetProduct[]): Option | null {
+  const product = products.find((p) => p.slug === AI_SLUG);
+  if (!product || product.price <= 0) return null;
+  return {
+    name: product.name,
+    price: product.price,
+    href: "/ai-workforce",
+    note:
+      product.monthly_fee && product.monthly_fee > 0
+        ? `تركيب، والدعم الشهري ${formatPrice(product.monthly_fee)}`
+        : "رسوم تركيب",
+  };
+}
+
+function recommend(options: Option[], budget: number, aiOption: Option | null): Option[] {
   // لما الميزانية تسمح بفريق الذكاء الاصطناعي بيبقى هو الأساس، وبنكمل حواليه
-  const pool = budget >= AI_OPTION.price ? [AI_OPTION, ...options] : options;
+  const pool = aiOption && budget >= aiOption.price ? [aiOption, ...options] : options;
   const chosen: Option[] = [];
   let remaining = budget;
   for (const option of pool) {
@@ -132,7 +150,8 @@ export default function BudgetPlanner({
   }, [budget]);
 
   const options = useMemo(() => buildOptions(products), [products]);
-  const chosen = useMemo(() => recommend(options, budget), [options, budget]);
+  const aiOption = useMemo(() => aiOptionFrom(products), [products]);
+  const chosen = useMemo(() => recommend(options, budget, aiOption), [options, budget, aiOption]);
   const total = chosen.reduce((sum, option) => sum + option.price, 0);
   const remaining = budget - total;
   const cheapest = useMemo(

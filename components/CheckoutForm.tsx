@@ -317,7 +317,7 @@ export default function CheckoutForm({
           <div className="mx-auto mt-6 max-w-md rounded-2xl bg-gradient-to-br from-primary to-[#2b1a7a] p-5 text-white shadow-lg">
             <h2 className="font-extrabold">عايز بيزنسك يكبر كل شهر؟</h2>
             <p className="mt-1 text-sm leading-relaxed text-white/85">
-              باقات التسويق الشهرية من Pixo تبدأ من 3,500 ج.م في الشهر — محتوى وإدارة صفحات وإعلانات، من غير ما تشيل همها.
+              باقات التسويق الشهرية من Pixo — محتوى وإدارة صفحات وإعلانات، من غير ما تشيل همها. شوف الأسعار والتفاصيل في صفحة الباقة.
             </p>
             <a
               href="/products/باقة-تسويق-basic"

@@ -13,6 +13,8 @@ export interface ServiceLink {
 }
 
 export interface ServicesBentoProps {
+  /** كارت الذكاء الاصطناعي: سعره من منتج الكتالوج pixo-ai-workforce، ورابطه لصفحة /ai-workforce */
+  ai: ServiceLink | null;
   store: ServiceLink | null;
   web: ServiceLink | null;
   marketing: ServiceLink | null;
@@ -81,34 +83,27 @@ function CardHead({
 
 function PriceRow({
   service,
-  fixedLabel,
   dark = false,
 }: {
   service: ServiceLink | null;
-  fixedLabel?: string;
   dark?: boolean;
 }) {
   return (
     <div className="mt-auto flex items-end justify-between gap-3 pt-6">
       <div>
-        {fixedLabel ? (
+        {service ? (
           <>
             <p className={`text-xs font-semibold ${dark ? "text-slate-400" : "text-secondary dark:text-slate-400"}`}>
               يبدأ من
             </p>
             <p className={`font-heading text-xl font-extrabold ${dark ? "text-white" : "text-ink dark:text-white"}`}>
-              {fixedLabel}
-            </p>
-          </>
-        ) : service ? (
-          <>
-            <p className="text-xs font-semibold text-secondary dark:text-slate-400">يبدأ من</p>
-            <p className="font-heading text-xl font-extrabold text-ink dark:text-white">
               {formatPrice(service.price)}
             </p>
           </>
         ) : (
-          <p className="text-sm font-bold text-primary dark:text-violet-300">شوف التفاصيل</p>
+          <p className={`text-sm font-bold ${dark ? "text-violet-300" : "text-primary dark:text-violet-300"}`}>
+            شوف التفاصيل
+          </p>
         )}
       </div>
       <ArrowButton dark={dark} />
@@ -119,7 +114,7 @@ function PriceRow({
 const CARD =
   "group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-white p-6 shadow-[0_4px_32px_-16px_rgba(20,20,25,0.12)] transition-all duration-500 [transform-style:preserve-3d] hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-24px_rgba(81,53,232,0.35)] dark:border-white/10 dark:bg-white/[0.04] sm:p-8 lg:hover:[transform:perspective(900px)_rotateX(1.5deg)_rotateY(-1.5deg)_translateY(-6px)]";
 
-export default function ServicesBento({ store, web, marketing, branding, systems }: ServicesBentoProps) {
+export default function ServicesBento({ ai, store, web, marketing, branding, systems }: ServicesBentoProps) {
   return (
     <section className="relative overflow-hidden bg-mist py-20 dark:bg-white/[0.02] sm:py-28">
       <div className="pointer-events-none absolute -top-32 start-1/3 h-80 w-80 rounded-full bg-primary/10 blur-3xl dark:bg-primary/15" />
@@ -152,7 +147,7 @@ export default function ServicesBento({ store, web, marketing, branding, systems
                     en="AI Solutions"
                     desc="فريق موظفين بالذكاء الاصطناعي يرد على عملائك، يتابع مبيعاتك، ويجهز تقاريرك على مدار الساعة."
                   />
-                  <PriceRow dark service={null} fixedLabel="12,000 ج.م" />
+                  <PriceRow dark service={ai} />
                 </div>
                 {/* مرئي: نواة مضيئة وحلقات ونقط الموظفين الخمسة */}
                 <div className="relative mx-auto flex h-48 w-48 items-center justify-center" aria-hidden="true">

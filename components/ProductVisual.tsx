@@ -28,7 +28,7 @@ export default function ProductVisual({
   const firstImage = product.images?.[0]?.url;
   if (firstImage) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={firstImage} alt={product.name} className={`object-cover ${className}`} loading="lazy" />;
+    return <img src={firstImage} alt={product.name} className={`bg-mist object-contain dark:bg-white/5 ${className}`} loading="lazy" />;
   }
   const initial = product.name.trim().charAt(0);
   return (

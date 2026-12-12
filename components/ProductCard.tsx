@@ -23,7 +23,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <Link href={productHref} aria-label={product.name} className="block">
           <ProductVisual
             product={product}
-            className="aspect-[4/3] w-full transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
+            className="aspect-[4/3] w-full"
           />
         </Link>
         {(discount > 0 || product.badge || product.is_new) && (

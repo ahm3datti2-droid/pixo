@@ -5,12 +5,12 @@ import { formatPrice } from "@/lib/utils";
 
 /**
  * حاسبة توفير تقديرية: بتقارن قيمة وقت الردود والمتابعات المتكررة
- * بالدعم الشهري لـ PIXO AI Workforce (500 جنيه).
+ * بالدعم الشهري لـ PIXO AI Workforce (بييجي من سعر المنتج في الكتالوج
+ * عن طريق الصفحة، مش رقم ثابت هنا).
  * الافتراض معلن للمستخدم: الفريق الذكي بيغطي 70% من الوقت المتكرر.
  */
 
 const AI_COVERAGE = 0.7;
-const MONTHLY_SUPPORT = 500;
 
 function Slider({
   label,
@@ -51,7 +51,7 @@ function Slider({
   );
 }
 
-export default function SavingsCalculator() {
+export default function SavingsCalculator({ monthlySupport }: { monthlySupport: number }) {
   const [hoursPerDay, setHoursPerDay] = useState(4);
   const [daysPerMonth, setDaysPerMonth] = useState(26);
   const [hourlyCost, setHourlyCost] = useState(60);
@@ -59,7 +59,7 @@ export default function SavingsCalculator() {
   const monthlyHours = hoursPerDay * daysPerMonth;
   const savedHours = monthlyHours * AI_COVERAGE;
   const savedValue = savedHours * hourlyCost;
-  const netSaving = savedValue - MONTHLY_SUPPORT;
+  const netSaving = savedValue - monthlySupport;
   const fmt = (n: number) =>
     new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 0 }).format(Math.round(n));
 
@@ -122,7 +122,7 @@ export default function SavingsCalculator() {
             </div>
             <div className="border-t border-white/15 pt-5">
               <p className="text-sm text-slate-300">الدعم الشهري لـ PIXO AI Workforce</p>
-              <p className="mt-1 text-2xl font-extrabold">{formatPrice(MONTHLY_SUPPORT)}</p>
+              <p className="mt-1 text-2xl font-extrabold">{formatPrice(monthlySupport)}</p>
               {netSaving > 0 ? (
                 <p className="mt-3 leading-relaxed text-emerald-300">
                   يعني قيمة الوقت الموفّر أكبر من الدعم الشهري بحوالي {formatPrice(Math.round(netSaving))} كل

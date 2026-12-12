@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { whatsappLink } from "@/lib/utils";
+import { formatPrice, whatsappLink } from "@/lib/utils";
 
 /**
  * قسم PIXO AI Workforce الداكن: اختيار موظف من الخمسة يعرض مهامه الحقيقية
@@ -61,7 +61,17 @@ const EMPLOYEES = [
   },
 ];
 
-export default function AiWorkforceSection({ whatsappNumber }: { whatsappNumber: string }) {
+export default function AiWorkforceSection({
+  whatsappNumber,
+  price,
+  monthlyFee,
+}: {
+  whatsappNumber: string;
+  /** رسوم التركيب من منتج الكتالوج pixo-ai-workforce (الصفحة بتجيبها سيرفر) */
+  price: number;
+  /** الدعم الشهري من details.monthly_fee في نفس المنتج */
+  monthlyFee: number;
+}) {
   const [active, setActive] = useState(0);
   const employee = EMPLOYEES[active];
 
@@ -178,9 +188,12 @@ export default function AiWorkforceSection({ whatsappNumber }: { whatsappNumber:
         {/* السعر والأزرار */}
         <Reveal delay={80} className="mt-12 text-center">
           <p className="font-heading text-2xl font-extrabold sm:text-3xl">
-            تركيب ١٢٬٠٠٠ جنيه، ودعم شهري ٥٠٠ جنيه
+            تركيب {formatPrice(price)}، ودعم شهري {formatPrice(monthlyFee)}
           </p>
           <p className="mt-2 text-sm font-semibold text-slate-400">الدفع بعد التفعيل</p>
+          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
+            حدود الدعم وتكاليف التشغيل الخارجية تُوضح قبل التعاقد.
+          </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/ai-workforce"

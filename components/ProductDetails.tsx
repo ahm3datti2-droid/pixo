@@ -160,9 +160,9 @@ export default function ProductDetails({
           <div className="overflow-hidden rounded-[28px] border border-line shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10">
             {images.length > 0 ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={images[activeImage]?.url} alt={product.name} className="aspect-[16/10] w-full object-cover" />
+              <img src={images[activeImage]?.url} alt={product.name} className="aspect-[4/3] w-full bg-mist object-contain dark:bg-white/5" />
             ) : (
-              <ProductVisual product={product} className="aspect-[16/10] w-full" big />
+              <ProductVisual product={product} className="aspect-[4/3] w-full" big />
             )}
           </div>
           {images.length > 1 && (
@@ -176,7 +176,7 @@ export default function ProductDetails({
                   aria-label={`صورة ${i + 1}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={im.url} alt="" className="h-full w-full object-cover" />
+                  <img src={im.url} alt="" className="h-full w-full object-contain" />
                 </button>
               ))}
             </div>
