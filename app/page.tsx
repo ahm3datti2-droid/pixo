@@ -5,12 +5,13 @@ import { getSettings } from "@/lib/settings";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import HeroScene from "@/components/HeroScene";
 import TrustStrip from "@/components/TrustStrip";
 import ServicesBento, { type ServiceLink } from "@/components/ServicesBento";
 import AiWorkforceSection from "@/components/AiWorkforceSection";
 import PortfolioSection from "@/components/PortfolioSection";
 import BudgetPlanner from "@/components/BudgetPlanner";
+import AffiliateSection from "@/components/AffiliateSection";
+import AnalyticsSection from "@/components/AnalyticsSection";
 import { whatsappLink } from "@/lib/utils";
 import type { Product } from "@/lib/types";
 
@@ -90,7 +91,7 @@ function SectionHeader({
   return (
     <Reveal className="mx-auto max-w-3xl text-center">
       <p className="text-sm font-bold text-primary dark:text-violet-300">{eyebrow}</p>
-      <h2 className="mt-3 font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white sm:text-5xl sm:leading-snug">
+      <h2 className="mt-3 font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white sm:text-4xl sm:leading-snug">
         {title}
       </h2>
       {subtitle ? (
@@ -103,9 +104,9 @@ function SectionHeader({
 }
 
 const BTN_PRIMARY =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 font-bold text-white shadow-xl shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#5135E8]";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 font-bold text-white shadow-lg shadow-primary/20 transition-colors duration-300 hover:bg-[#5135E8]";
 const BTN_SECONDARY =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-8 py-4 font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-200";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-8 py-4 font-bold text-ink transition-colors duration-300 hover:border-primary/50 hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-200";
 
 function ArrowIcon() {
   return (
@@ -145,16 +146,11 @@ export default async function HomePage() {
   const featured = products.filter((p) => p.is_featured).slice(0, 6);
   const featuredShown = featured.length > 0 ? featured : products.slice(0, 6);
 
-  /* مشهد الهيرو: مشروع حقيقي للمتصفح ومنتج متجر حقيقي للموبايل */
-  const heroWork =
-    portfolio.find((w) => w.title.includes("مكاوي")) ??
-    portfolio.find((w) => w.title.includes("هبة رمضان")) ??
-    portfolio[0] ??
-    null;
+  /* منتج المتجر: سعره بيروح لقسم التسويق بالعمولة */
   const storeProduct =
     products.find((p) => p.slug === "متجر-إلكتروني-بطلب-على-واتساب") ?? products[0] ?? null;
 
-  /* أرقام شريط الثقة — كلها من بيانات الموقع نفسه */
+  /* أرقام الثقة — كلها من بيانات الموقع نفسه */
   const ownHosts = new Set(["ismailiahub.com", "urbano1.app", "telkebir.com"]);
   const clientProjects = portfolio.filter((w) => {
     const host = hostOf(w.link);
@@ -167,6 +163,7 @@ export default async function HomePage() {
     { value: mainCategories, label: "قطاعات نخدمها" },
     { value: clientProjects, label: "مشاريع عملاء" },
   ];
+  const heroStats = [trustStats[0], trustStats[1], trustStats[3]];
 
   /* أسعار وروابط كروت الخدمات من الكتالوج الحقيقي */
   const serviceLink = (slug: string): ServiceLink | null => {
@@ -183,99 +180,77 @@ export default async function HomePage() {
 
   return (
     <div className="overflow-x-clip">
-      {/* الهيرو */}
-      <section className="relative overflow-hidden bg-mist dark:bg-night">
-        {/* توهجات شبكية بنفسجية ناعمة */}
-        <div className="pointer-events-none absolute -top-40 start-1/4 h-[420px] w-[420px] rounded-full bg-primary/15 blur-3xl dark:bg-primary/20" />
-        <div className="pointer-events-none absolute -bottom-48 end-0 h-[380px] w-[380px] rounded-full bg-accent/15 blur-3xl dark:bg-accent/10" />
-        <div className="pointer-events-none absolute top-24 end-1/3 h-56 w-56 rounded-full bg-violet-300/25 blur-3xl dark:bg-violet-500/10" />
-        {/* أشكال هندسية خفيفة */}
-        <div className="pointer-events-none absolute -start-24 top-1/3 h-64 w-64 rounded-full border border-primary/10 dark:border-primary/20" />
-        <div
-          className="pointer-events-none absolute bottom-16 start-10 hidden h-28 w-28 opacity-30 dark:opacity-20 lg:block"
-          style={{
-            backgroundImage: "radial-gradient(circle, rgba(108,77,255,0.5) 1.5px, transparent 1.5px)",
-            backgroundSize: "16px 16px",
-          }}
-        />
+      {/* الهيرو — خفيف ومفتوح، من غير مشهد مرئي */}
+      <section className="relative overflow-hidden bg-white dark:bg-night">
+        <div className="pointer-events-none absolute -top-48 start-1/2 h-[420px] w-[560px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl dark:bg-primary/15" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-14 sm:px-6 sm:pb-28 sm:pt-20 lg:grid-cols-2 lg:gap-10">
-          <div className="text-center lg:text-start">
-            <div className="animate-fade-up">
-              <span className="glass inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/70 px-4 py-2 text-sm font-bold text-primary shadow-sm backdrop-blur-xl dark:border-primary/30 dark:bg-white/5 dark:text-violet-200">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-4 w-4"
-                >
-                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-                </svg>
-                شريكك التقني للنمو
-              </span>
-            </div>
-
-            <h1
-              className="animate-fade-up mt-7 font-heading text-[42px] font-extrabold leading-[1.2] text-ink dark:text-white sm:text-6xl sm:leading-[1.2] lg:text-[68px] lg:leading-[1.15]"
-              style={{ animationDelay: "100ms" }}
-            >
-              من فكرة بسيطة
-              <span className="text-gradient block bg-gradient-to-l from-primary to-[#5135E8] bg-clip-text text-transparent">
-                لبيزنس كبير
-              </span>
-            </h1>
-
-            <p
-              className="animate-fade-up mx-auto mt-6 max-w-xl text-lg leading-relaxed text-secondary dark:text-slate-300 lg:mx-0"
-              style={{ animationDelay: "200ms" }}
-            >
-              مع Pixo، بنصمم ونطوّر كل الحلول الرقمية اللي مشروعك محتاجها، من المواقع والمتاجر
-              لحد أنظمة الذكاء الاصطناعي
-            </p>
-
-            <div
-              className="animate-fade-up mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
-              style={{ animationDelay: "300ms" }}
-            >
-              <WhatsAppButton
-                href={whatsappLink(settings.whatsapp_number, "عايز أبدأ مشروعي مع Pixo")}
-                source="home-hero"
-                className={`${BTN_PRIMARY} w-full sm:w-auto`}
-              >
-                ابدأ مشروعك
-                <ArrowIcon />
-              </WhatsAppButton>
-              <Link href="/works" className={`${BTN_SECONDARY} w-full sm:w-auto`}>
-                استكشف أعمالنا
-              </Link>
-            </div>
+        <div className="relative mx-auto max-w-4xl px-4 py-24 text-center sm:px-6 sm:py-32">
+          <div className="animate-fade-up">
+            <span className="inline-flex items-center rounded-full bg-primary-light px-4 py-1.5 text-sm font-bold text-primary dark:bg-primary/15 dark:text-violet-200">
+              شريكك التقني للنمو
+            </span>
           </div>
 
-          <div className="animate-fade-up" style={{ animationDelay: "250ms" }}>
-            <HeroScene
-              browserImage={heroWork?.image_url ?? null}
-              browserTitle={heroWork?.title ?? "Pixo"}
-              browserHost={hostOf(heroWork?.link ?? null)}
-              phoneImage={storeProduct?.images[0]?.url ?? null}
-              phoneTitle={storeProduct?.name ?? "متجر إلكتروني"}
-              worksCount={portfolio.length}
-              productsCount={products.length}
-              orderProductName={storeProduct?.name ?? null}
-            />
+          <h1
+            className="animate-fade-up mt-7 font-heading text-[40px] font-extrabold leading-[1.25] text-ink dark:text-white sm:text-6xl sm:leading-[1.25]"
+            style={{ animationDelay: "100ms" }}
+          >
+            من فكرة بسيطة
+            <span className="block bg-gradient-to-l from-primary to-[#5135E8] bg-clip-text text-transparent">
+              لبيزنس كبير
+            </span>
+          </h1>
+
+          <p
+            className="animate-fade-up mx-auto mt-6 max-w-xl text-lg leading-relaxed text-secondary dark:text-slate-300"
+            style={{ animationDelay: "200ms" }}
+          >
+            مع Pixo، بنصمم ونطوّر كل الحلول الرقمية اللي مشروعك محتاجها، من المواقع والمتاجر
+            لحد أنظمة الذكاء الاصطناعي
+          </p>
+
+          <div
+            className="animate-fade-up mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+            style={{ animationDelay: "300ms" }}
+          >
+            <WhatsAppButton
+              href={whatsappLink(settings.whatsapp_number, "عايز أبدأ مشروعي مع Pixo")}
+              source="home-hero"
+              className={`${BTN_PRIMARY} w-full sm:w-auto`}
+            >
+              ابدأ مشروعك
+              <ArrowIcon />
+            </WhatsAppButton>
+            <Link href="/works" className={`${BTN_SECONDARY} w-full sm:w-auto`}>
+              استكشف أعمالنا
+            </Link>
+          </div>
+
+          <div
+            className="animate-fade-up mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm"
+            style={{ animationDelay: "400ms" }}
+          >
+            {heroStats.map((stat, i) => (
+              <span key={stat.label} className="inline-flex items-center gap-5">
+                <span className="text-secondary dark:text-slate-400">
+                  <span className="font-heading text-base font-extrabold text-ink dark:text-white">
+                    {stat.value.toLocaleString("ar-EG")}
+                  </span>{" "}
+                  {stat.label}
+                </span>
+                {i < heroStats.length - 1 && (
+                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-primary/40" />
+                )}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* شريط الثقة */}
+      {/* شريط الثقة الهادئ */}
       <TrustStrip titles={portfolio.map((w) => w.title)} stats={trustStats} />
 
-      {/* خدماتنا — بينتو */}
+      {/* خدماتنا */}
       <ServicesBento
         ai={{ price: aiPrice, href: "/ai-workforce" }}
         store={serviceLink("متجر-إلكتروني-بطلب-على-واتساب")}
@@ -295,6 +270,30 @@ export default async function HomePage() {
       {/* أعمالنا */}
       <PortfolioSection portfolio={portfolio} whatsappNumber={settings.whatsapp_number} />
 
+      {/* منتجات مختارة */}
+      <section className="bg-mist py-24 dark:bg-white/[0.02] sm:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionHeader
+            eyebrow="خدماتنا"
+            title="منتجات وخدمات مختارة"
+            subtitle="أكتر الحلول اللي عملاؤنا بيطلبوها — أسعار ثابتة وتسليم في معاد محدد"
+          />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredShown.map((p, i) => (
+              <Reveal key={p.id} delay={(i % 3) * 60} className="h-full">
+                <ProductCard product={p} />
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mt-10 text-center">
+            <Link href="/products" className={BTN_SECONDARY}>
+              شوف كل المنتجات
+              <ArrowIcon />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
       {/* مخطط الميزانية */}
       <BudgetPlanner
         products={products.map((p) => ({
@@ -309,81 +308,55 @@ export default async function HomePage() {
         whatsappNumber={settings.whatsapp_number}
       />
 
-      {/* منتجات مختارة */}
-      <section className="bg-white py-20 dark:bg-night sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeader
-            eyebrow="خدماتنا"
-            title="منتجات وخدمات مختارة"
-            subtitle="أكتر الحلول اللي عملاؤنا بيطلبوها — أسعار ثابتة وتسليم في معاد محدد"
-          />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredShown.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 3) * 80} className="h-full">
-                <ProductCard product={p} />
-              </Reveal>
-            ))}
-          </div>
-          <Reveal className="mt-12 text-center">
-            <Link href="/products" className={BTN_SECONDARY}>
-              شوف كل المنتجات
-              <ArrowIcon />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
+      {/* التسويق بالعمولة */}
+      <AffiliateSection storePrice={storeProduct?.price ?? null} />
+
+      {/* التحليلات */}
+      <AnalyticsSection />
 
       {/* إزاي بنشتغل */}
-      <section className="relative overflow-hidden bg-mist py-20 dark:bg-white/[0.02] sm:py-28">
-        <div className="pointer-events-none absolute -top-32 start-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl dark:bg-primary/15" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+      <section className="bg-mist py-24 dark:bg-white/[0.02] sm:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
             eyebrow="خطوات بسيطة"
             title="من أول خطوة لحد الاستلام"
             subtitle="أربع خطوات واضحة، وانت متابع معانا في كل خطوة"
           />
 
-          <div className="relative mt-16">
-            {/* خط التوصيل */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-16 top-8 hidden h-0.5 bg-gradient-to-l from-primary/50 via-accent/40 to-primary/50 md:block"
-            />
-            <div className="grid gap-10 md:grid-cols-4 md:gap-6">
-              {STEPS.map((step, i) => (
-                <Reveal key={step.title} delay={i * 120}>
-                  <div className="relative text-center">
-                    <div className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-[22px] border border-line bg-white text-primary shadow-lg shadow-primary/10 dark:border-white/10 dark:bg-white/5 dark:text-violet-200">
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-7 w-7"
-                      >
-                        <path d={step.icon} />
-                      </svg>
-                      <span className="font-latin absolute -end-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-extrabold text-white shadow-md shadow-primary/40">
-                        {i + 1}
-                      </span>
-                    </div>
-                    <h3 className="mt-5 font-heading text-lg font-bold text-ink dark:text-white">
-                      {step.title}
-                    </h3>
-                    <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-secondary dark:text-slate-400">
-                      {step.text}
-                    </p>
+          <div className="mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
+            {STEPS.map((step, i) => (
+              <Reveal key={step.title} delay={i * 80}>
+                <div className="text-center">
+                  <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-light text-primary dark:bg-primary/15 dark:text-violet-200">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-6 w-6"
+                    >
+                      <path d={step.icon} />
+                    </svg>
+                    <span className="font-latin absolute -end-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[11px] font-extrabold text-white">
+                      {i + 1}
+                    </span>
                   </div>
-                </Reveal>
-              ))}
-            </div>
+                  <h3 className="mt-5 font-heading text-lg font-bold text-ink dark:text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-secondary dark:text-slate-400">
+                    {step.text}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
           </div>
 
-          <Reveal delay={150}>
-            <p className="mx-auto mt-14 max-w-2xl rounded-full border border-line bg-white px-6 py-3.5 text-center text-sm font-semibold text-secondary dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+          <Reveal delay={120}>
+            <p className="mx-auto mt-12 max-w-2xl text-center text-sm font-semibold text-secondary dark:text-slate-400">
               الدفع بإنستاباي أو فودافون كاش حسب الخدمة، وتأكيد الطلب بيتم على واتساب
             </p>
           </Reveal>
@@ -391,7 +364,7 @@ export default async function HomePage() {
       </section>
 
       {/* أسئلة شائعة */}
-      <section className="bg-white py-20 dark:bg-night sm:py-28">
+      <section className="bg-white py-24 dark:bg-night sm:py-32">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <SectionHeader
             eyebrow="عندك سؤال؟"
@@ -401,7 +374,7 @@ export default async function HomePage() {
           <div className="mt-12 space-y-3">
             {FAQ.map((item, i) => (
               <Reveal key={item.q} delay={i * 60}>
-                <details className="group rounded-[24px] border border-line bg-mist/60 px-6 py-5 transition-colors duration-300 open:bg-white open:shadow-[0_16px_40px_-24px_rgba(81,53,232,0.35)] dark:border-white/10 dark:bg-white/[0.03] dark:open:bg-white/[0.05]">
+                <details className="group rounded-3xl border border-line bg-mist/50 px-6 py-5 transition-colors duration-300 open:bg-white dark:border-white/10 dark:bg-white/[0.03] dark:open:bg-white/[0.05]">
                   <summary className="cursor-pointer list-none font-heading font-bold text-ink marker:hidden dark:text-white">
                     <span className="flex items-center justify-between gap-3">
                       {item.q}
@@ -418,42 +391,33 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* دعوة أخيرة */}
-      <section className="bg-mist pb-20 pt-4 dark:bg-white/[0.02] sm:pb-28">
+      {/* دعوة أخيرة — لوحة فاتحة خفيفة */}
+      <section className="bg-white pb-24 dark:bg-night sm:pb-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-l from-[#5135E8] via-primary to-[#7B5CFF] px-6 py-16 text-center text-white shadow-[0_40px_80px_-32px_rgba(81,53,232,0.65)] sm:px-12 sm:py-20">
-              {/* أشكال زجاجية هندسية */}
-              <div className="pointer-events-none absolute -top-24 -start-24 h-64 w-64 rounded-full border border-white/20" />
-              <div className="pointer-events-none absolute -bottom-32 -end-16 h-72 w-72 rounded-full border border-white/15" />
-              <div className="glass pointer-events-none absolute end-10 top-10 hidden h-16 w-16 rotate-12 rounded-3xl border border-white/25 bg-white/10 backdrop-blur-md sm:block" />
-              <div className="glass pointer-events-none absolute bottom-12 start-12 hidden h-12 w-12 -rotate-12 rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md sm:block" />
-              <div className="pointer-events-none absolute start-1/3 top-0 h-40 w-40 rounded-full bg-accent/30 blur-3xl" />
-
-              <div className="relative">
-                <h2 className="mx-auto max-w-2xl font-heading text-3xl font-extrabold leading-snug sm:text-5xl sm:leading-snug">
-                  جاهز ننقل بيزنسك للمستوى اللي بعده؟
-                </h2>
-                <p className="mx-auto mt-4 max-w-xl leading-relaxed text-violet-100">
-                  قولنا فكرتك على واتساب، وهنرد عليك بخطة واضحة وسعر محدد من أول مرة.
-                </p>
-                <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                  <WhatsAppButton
-                    href={whatsappLink(settings.whatsapp_number, "عايز أبدأ مشروعي مع Pixo دلوقتي")}
-                    source="home-final"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-8 py-4 font-bold text-[#5135E8] shadow-xl shadow-black/15 transition-all duration-300 hover:-translate-y-0.5 sm:w-auto"
-                  >
-                    ابدأ مشروعك الآن
-                    <ArrowIcon />
-                  </WhatsAppButton>
-                  <WhatsAppButton
-                    href={whatsappLink(settings.whatsapp_number, "أهلاً Pixo، عايز أستفسر عن خدماتكم")}
-                    source="home-final-wa"
-                    className="inline-flex w-full items-center justify-center rounded-full border border-white/40 px-8 py-4 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/10 sm:w-auto"
-                  >
-                    كلمنا واتساب
-                  </WhatsAppButton>
-                </div>
+            <div className="rounded-[28px] border border-primary/20 bg-primary-light/50 px-6 py-14 text-center dark:border-white/10 dark:bg-white/[0.04] sm:px-12 sm:py-16">
+              <h2 className="mx-auto max-w-2xl font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white sm:text-4xl sm:leading-snug">
+                جاهز ننقل بيزنسك للمستوى اللي بعده؟
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl leading-relaxed text-secondary dark:text-slate-400">
+                قولنا فكرتك على واتساب، وهنرد عليك بخطة واضحة وسعر محدد من أول مرة.
+              </p>
+              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <WhatsAppButton
+                  href={whatsappLink(settings.whatsapp_number, "عايز أبدأ مشروعي مع Pixo دلوقتي")}
+                  source="home-final"
+                  className={`${BTN_PRIMARY} w-full sm:w-auto`}
+                >
+                  ابدأ مشروعك الآن
+                  <ArrowIcon />
+                </WhatsAppButton>
+                <WhatsAppButton
+                  href={whatsappLink(settings.whatsapp_number, "أهلاً Pixo، عايز أستفسر عن خدماتكم")}
+                  source="home-final-wa"
+                  className={`${BTN_SECONDARY} w-full sm:w-auto`}
+                >
+                  كلمنا واتساب
+                </WhatsAppButton>
               </div>
             </div>
           </Reveal>
