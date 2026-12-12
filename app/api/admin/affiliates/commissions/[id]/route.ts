@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminGuard, readJson } from "@/lib/admin-api";
 import { isMissingAffiliateTableError } from "@/lib/affiliate-balance";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 export const dynamic = "force-dynamic";
 
@@ -41,5 +42,8 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     return NextResponse.json({ error: "تعذر تحديث العمولة" }, { status: 500 });
   }
   if (!data) return NextResponse.json({ error: "العمولة مش موجودة" }, { status: 404 });
+  void logAdminActivity(guard.admin, guard.email, "update", "commission", id, {
+    status: body.status,
+  });
   return NextResponse.json({ commission: data });
 }
