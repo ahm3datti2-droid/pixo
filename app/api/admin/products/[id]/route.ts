@@ -34,8 +34,26 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   if (payload.delivery_time === "") payload.delivery_time = null;
   if (payload.download_file_path === "") payload.download_file_path = null;
 
+  // سجل تغيير السعر: بنقرأ السعر الحالي قبل التعديل عشان نسجل القديم والجديد
+  let previous: { price: number; slug: string } | null = null;
+  if ("price" in payload) {
+    const { data } = await guard.admin.from("products").select("price, slug").eq("id", id).maybeSingle();
+    if (data) previous = { price: Number(data.price), slug: String(data.slug) };
+  }
+
   const { error } = await guard.admin.from("products").update(payload).eq("id", id);
   if (error) return NextResponse.json({ error: "تعذر حفظ التعديلات" }, { status: 500 });
+
+  if (previous && Number(payload.price) !== previous.price) {
+    // فشل التسجيل (جدول لسه مش موجود مثلاً) مبيوقفش حفظ المنتج نفسه
+    await guard.admin.from("price_history").insert({
+      product_id: id,
+      product_slug: typeof payload.slug === "string" ? payload.slug : previous.slug,
+      old_price: previous.price,
+      new_price: Number(payload.price),
+      changed_by: guard.email,
+    });
+  }
 
   if ("images" in body || "packages" in body) {
     await guard.admin.from("product_images").delete().eq("product_id", id);
