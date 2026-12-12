@@ -75,6 +75,11 @@ export async function POST(req: Request) {
   if (input.call_time) notesParts.push(`الوقت المناسب للمكالمة: ${input.call_time}`);
   if (input.message) notesParts.push(input.message);
 
+  // مصدر الطلب: استشارة من الفورم أو من مساعد الشات في الموقع.
+  // أي قيمة بره القائمة المسموحة بتتجاهل وبترجع للافتراضي.
+  const rawSource = (body as { source?: unknown } | null)?.source;
+  const source = rawSource === "chat" || rawSource === "consultation" ? rawSource : "consultation";
+
   const leadRow = {
     name: input.name,
     phone: input.phone,
@@ -83,7 +88,7 @@ export async function POST(req: Request) {
     city: input.city || null,
     service: input.service || null,
     budget: input.budget ?? null,
-    source: "consultation",
+    source,
     notes: notesParts.length > 0 ? notesParts.join("\n") : null,
     status: "new",
   };
