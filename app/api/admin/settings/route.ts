@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminGuard, readJson } from "@/lib/admin-api";
 import { DEFAULT_SETTINGS } from "@/lib/settings";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 export const dynamic = "force-dynamic";
 
@@ -32,5 +33,8 @@ export async function PATCH(req: Request) {
     const { error } = await guard.admin.from("settings").insert(payload);
     if (error) return NextResponse.json({ error: "تعذر حفظ الإعدادات" }, { status: 500 });
   }
+  void logAdminActivity(guard.admin, guard.email, "update", "settings", null, {
+    fields: Object.keys(payload),
+  });
   return NextResponse.json({ ok: true });
 }
