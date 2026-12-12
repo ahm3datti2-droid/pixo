@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { adminGuard, readJson } from "@/lib/admin-api";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 export const dynamic = "force-dynamic";
 
@@ -120,5 +121,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     if (isMissingTable(error)) return NextResponse.json({ error: MISSING_TABLES }, { status: 503 });
     return NextResponse.json({ error: "تعذر تسجيل الدفعة" }, { status: 500 });
   }
+  void logAdminActivity(guard.admin, guard.email, "payment", "subscription", id, {
+    amount,
+    method: body.method,
+    payment_id: data.id,
+  });
   return NextResponse.json({ payment: data }, { status: 201 });
 }
