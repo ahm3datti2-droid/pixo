@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { getSettings } from "@/lib/settings";
 import { whatsappLink } from "@/lib/utils";
@@ -37,6 +38,18 @@ export default async function ContactPage() {
             >
               افتح واتساب
             </a>
+          </div>
+          <div className="rounded-[28px] border border-primary/25 bg-primary-light p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-primary/40 dark:bg-primary/15">
+            <h2 className="font-heading font-extrabold text-ink dark:text-white">عايز استشارة مجانية أو مكالمة؟</h2>
+            <p className="mt-2 text-sm leading-relaxed text-secondary dark:text-slate-300">
+              سيب رقمك وهنكلمك في الوقت المناسب ليك، نسمع احتياجك ونرشح لك الحل الأنسب لبيزنسك بدون أي التزام.
+            </p>
+            <Link
+              href="/consultation"
+              className="mt-4 inline-block rounded-full bg-primary px-6 py-3 font-bold text-white shadow-lg shadow-primary/30 transition hover:bg-primary-dark"
+            >
+              اطلب استشارة مجانية
+            </Link>
           </div>
           <div className="rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
             <h2 className="font-heading font-extrabold text-ink dark:text-white">معلومات التواصل</h2>
