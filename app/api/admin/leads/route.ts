@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { adminGuard, readJson } from "@/lib/admin-api";
+import { logAdminActivity } from "@/lib/admin-activity";
 
 export const dynamic = "force-dynamic";
 
@@ -82,5 +83,6 @@ export async function POST(req: Request) {
     .select("*")
     .single();
   if (error) return NextResponse.json({ error: "تعذر إضافة العميل المحتمل" }, { status: 500 });
+  void logAdminActivity(guard.admin, guard.email, "create", "lead", String(data.id), { name, status });
   return NextResponse.json({ lead: data }, { status: 201 });
 }
