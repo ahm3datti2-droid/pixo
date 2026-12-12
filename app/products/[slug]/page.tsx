@@ -96,7 +96,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   // مسافة سفلية للموبايل (pb) عشان المحتوى ما يتغطاش بشريط الطلب الثابت + شريط التنقل
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6 md:pb-10">
+    <div className="mx-auto max-w-7xl px-4 pt-12 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-14 md:pb-14">
       <PixelEvent
         event="ViewContent"
         params={{ content_ids: [product.slug], content_name: product.name, content_type: "product", value: product.price, currency: "EGP" }}
