@@ -17,6 +17,7 @@ const NAV = [
   { href: "/admin/portfolio", label: "🖼️ الأعمال" },
   { href: "/admin/testimonials", label: "⭐ آراء العملاء" },
   { href: "/admin/messages", label: "✉️ الرسائل" },
+  { href: "/admin/pricing", label: "💰 إدارة التسعير" },
   { href: "/admin/pricing-check", label: "⚖️ مراجعة الأسعار" },
   { href: "/admin/settings", label: "⚙️ الإعدادات" },
   { href: "/admin/security", label: "🔐 الأمان" },
@@ -55,7 +56,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
         <nav className="mb-6 flex gap-2 overflow-x-auto pb-1" aria-label="أقسام لوحة الأدمن">
           {NAV.map((item) => {
-            const active = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href));
+            // حدّ مقطع كامل عشان /admin/pricing-check ما ينوّرش /admin/pricing
+            const active =
+              pathname === item.href ||
+              (item.href !== "/admin" && pathname.startsWith(`${item.href}/`));
             return (
               <Link
                 key={item.href}
