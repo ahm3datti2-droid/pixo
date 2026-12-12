@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 
 export default function TrackPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="text-center text-3xl font-extrabold text-ink dark:text-white">تتبع طلبك</h1>
-      <p className="mx-auto mt-2 max-w-xl text-center text-slate-500 dark:text-slate-400">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
+      <h1 className="text-center font-heading text-3xl font-extrabold text-ink dark:text-white">تتبع طلبك</h1>
+      <p className="mx-auto mt-2 max-w-xl text-center text-secondary dark:text-slate-400">
         اكتب رقم الطلب ورقم الموبايل اللي طلبت بيه، وهتشوف حالة طلبك لحظة بلحظة.
       </p>
       <div className="mt-8">
