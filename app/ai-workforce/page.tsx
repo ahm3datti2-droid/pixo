@@ -1,7 +1,9 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { pageSeo } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
-import { whatsappLink } from "@/lib/utils";
+import { fetchProductBySlug } from "@/lib/data";
+import { formatPrice, whatsappLink } from "@/lib/utils";
 import Reveal from "@/components/Reveal";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AiWorkforceDemo from "@/components/AiWorkforceDemo";
@@ -9,12 +11,30 @@ import SavingsCalculator from "@/components/SavingsCalculator";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  ...pageSeo("/ai-workforce"),
-  title: "PIXO AI Workforce — خمسة موظفين ذكاء اصطناعي لبيزنسك",
-  description:
-    "خمسة موظفين ذكاء اصطناعي لخدمة العملاء والمبيعات والتسويق والتقارير والعمليات، شغالين 24 ساعة ومتابعين من لوحة تحكم واحدة. رسوم تأسيس 12,000 جنيه ودعم شهري 500 جنيه، والدفع بعد التفعيل.",
-};
+/* السعر والدعم الشهري من منتج الكتالوج pixo-ai-workforce.
+   الأرقام اللي تحت دي fallback بس لو المنتج مش موجود في الكتالوج. */
+const AI_WORKFORCE_SLUG = "pixo-ai-workforce";
+const FALLBACK_AI_PRICE = 12000;
+const FALLBACK_AI_MONTHLY_FEE = 500;
+
+/* cache عشان generateMetadata والصفحة يشاركوا نفس الجلبة في الطلب الواحد */
+const getAiPricing = cache(async (): Promise<{ price: number; monthlyFee: number }> => {
+  const product = await fetchProductBySlug(AI_WORKFORCE_SLUG);
+  const fee = (product?.details as { monthly_fee?: unknown } | null | undefined)?.monthly_fee;
+  return {
+    price: product && product.price > 0 ? product.price : FALLBACK_AI_PRICE,
+    monthlyFee: typeof fee === "number" && fee > 0 ? fee : FALLBACK_AI_MONTHLY_FEE,
+  };
+});
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { price, monthlyFee } = await getAiPricing();
+  return {
+    ...pageSeo("/ai-workforce"),
+    title: "PIXO AI Workforce — خمسة موظفين ذكاء اصطناعي لبيزنسك",
+    description: `خمسة موظفين ذكاء اصطناعي لخدمة العملاء والمبيعات والتسويق والتقارير والعمليات، شغالين 24 ساعة ومتابعين من لوحة تحكم واحدة. رسوم تأسيس ${formatPrice(price)} ودعم شهري ${formatPrice(monthlyFee)}، والدفع بعد التفعيل.`,
+  };
+}
 
 const EMPLOYEES = [
   {
@@ -172,7 +192,7 @@ const BTN_ON_DARK =
   "inline-flex items-center justify-center rounded-full border border-white/25 px-7 py-3.5 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/5";
 
 export default async function AiWorkforcePage() {
-  const settings = await getSettings();
+  const [settings, { price, monthlyFee }] = await Promise.all([getSettings(), getAiPricing()]);
   const waDemo = whatsappLink(settings.whatsapp_number, "عايز أحجز عرض مباشر لـ PIXO AI Workforce");
   const waActivate = whatsappLink(settings.whatsapp_number, "عايز أفعّل PIXO AI Workforce");
 
@@ -214,11 +234,11 @@ export default async function AiWorkforcePage() {
               فريق Pixo بيجهزهم ويظبطهم على طبيعة شغلك قبل التشغيل.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
-              <p className="text-2xl font-extrabold text-white sm:text-3xl">12,000 جنيه رسوم تأسيس</p>
+              <p className="text-2xl font-extrabold text-white sm:text-3xl">{formatPrice(price)} رسوم تأسيس</p>
               <span className="hidden text-slate-500 sm:inline" aria-hidden="true">
                 +
               </span>
-              <p className="text-2xl font-extrabold text-white sm:text-3xl">500 جنيه دعم شهري</p>
+              <p className="text-2xl font-extrabold text-white sm:text-3xl">{formatPrice(monthlyFee)} دعم شهري</p>
             </div>
             <p className="mt-2 text-sm font-bold text-emerald-300">الدفع بعد التفعيل</p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">{ctaButtons("hero")}</div>
@@ -326,7 +346,7 @@ export default async function AiWorkforcePage() {
             subtitle="حرّك المؤشرات على حسب شغلك وشوف قيمة الوقت اللي ممكن يتوفّر كل شهر"
           />
           <Reveal>
-            <SavingsCalculator />
+            <SavingsCalculator monthlySupport={monthlyFee} />
           </Reveal>
         </div>
       </section>
@@ -364,7 +384,7 @@ export default async function AiWorkforcePage() {
             <div className="mt-8 flex flex-col items-center justify-between gap-6 rounded-[28px] border border-line bg-white px-6 py-8 text-center shadow-[0_2px_20px_-6px_rgba(26,26,46,0.08)] dark:border-white/10 dark:bg-white/5 sm:px-10 md:flex-row md:text-start">
               <div>
                 <p className="text-2xl font-extrabold text-ink dark:text-white sm:text-3xl">
-                  12,000 جنيه رسوم تأسيس + 500 جنيه دعم شهري
+                  {formatPrice(price)} رسوم تأسيس + {formatPrice(monthlyFee)} دعم شهري
                 </p>
                 <p className="mt-2 font-bold text-emerald-600 dark:text-emerald-400">الدفع بعد التفعيل</p>
               </div>
