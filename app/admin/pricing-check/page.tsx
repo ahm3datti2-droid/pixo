@@ -4,7 +4,7 @@ import { formatPrice } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-type RowState = "ok" | "review" | "partial" | "missing";
+type RowState = "ok" | "review" | "partial" | "missing" | "inactive";
 
 interface ReportRow {
   title: string;
@@ -20,6 +20,7 @@ const STATE_LABELS: Record<RowState, string> = {
   review: "يحتاج مراجعة",
   partial: "مقارنة جزئية",
   missing: "مش موجود",
+  inactive: "غير مفعّلة",
 };
 
 const STATE_STYLES: Record<RowState, string> = {
@@ -27,6 +28,7 @@ const STATE_STYLES: Record<RowState, string> = {
   review: "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300",
   partial: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
   missing: "bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300",
+  inactive: "bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300",
 };
 
 // ربط الباقات بمكوناتها بالسلاج بس — الأسعار بتتقرأ حية من الكتالوج
@@ -34,9 +36,18 @@ const STORE = "متجر-إلكتروني-بطلب-على-واتساب";
 const MENU = "منيو-ديجيتال-qr-للمطاعم-والكافيهات";
 const LOGO = "لوجو-وهوية-بصرية";
 const MOTION = "فيديو-موشن-جرافيك-لافتتاح-محل";
+const SOCIAL_DESIGNS = "تصميمات-سوشيال-ميديا";
+const REELS = "مونتاج-ريلز";
 const MARKETING_BASIC = "باقة-تسويق-basic";
 const MARKETING_PRO = "باقة-تسويق-professional";
 const MARKETING_PREMIUM = "باقة-تسويق-premium";
+
+/** مكوّن باقة: منتج، ولو الباقة واخدة باقة داخلية معينة منه بنحددها برقم في اسمها */
+interface ComponentSpec {
+  slug: string;
+  /** رقم بيتفتش عليه في اسم الباقة الداخلية، زي «20» تصميم أو «4» ريلز */
+  packageNeedle?: string;
+}
 
 export default async function AdminPricingCheckPage() {
   const products = await fetchProducts(false);
@@ -46,11 +57,32 @@ export default async function AdminPricingCheckPage() {
 
   const rows: ReportRow[] = [];
 
+  /**
+   * قيمة مكوّن واحد من الكتالوج: سعر المنتج، أو سعر باقته الداخلية اللي
+   * اسمها فيه الرقم المطلوب (زي «20 تصميمًا»)، ولو مش موجودة بناخد أغلى
+   * باقة داخلية عنده. مفيش أي سعر مكتوب هنا — كله من الكتالوج الحي.
+   */
+  function componentValue(spec: ComponentSpec): { label: string; value: number } | null {
+    const product = bySlug.get(spec.slug);
+    if (!product) return null;
+    if (spec.packageNeedle && product.packages.length > 0) {
+      const needle = spec.packageNeedle;
+      const pkg =
+        product.packages.find((p) => p.name.includes(needle)) ??
+        [...product.packages].sort((a, b) => b.price - a.price)[0];
+      return {
+        label: `${product.name} — باقة «${pkg.name}» (${formatPrice(pkg.price)})`,
+        value: pkg.price,
+      };
+    }
+    return { label: `${product.name} (${formatPrice(product.price)})`, value: product.price };
+  }
+
   function bundleRow(
     bundleSlug: string,
     bundleFallbackName: string,
-    componentSlugs: string[],
-    options: { partial?: boolean; note: string; flagWhenCheaperThanComponents?: boolean }
+    components: ComponentSpec[],
+    options: { partial?: boolean; note: string }
   ) {
     const bundle = bySlug.get(bundleSlug);
     if (!bundle) {
@@ -64,54 +96,98 @@ export default async function AdminPricingCheckPage() {
       });
       return;
     }
-    const missingComponents = componentSlugs.filter((slug) => !bySlug.has(slug));
+    const values = components.map((spec) => ({ spec, resolved: componentValue(spec) }));
+    const missingComponents = values.filter((v) => v.resolved === null).map((v) => v.spec.slug);
     if (missingComponents.length > 0) {
       rows.push({
         title: bundle.name,
         bundlePrice: bundle.price,
         componentsSum: null,
         componentsLabel: "—",
-        state: "missing",
+        state: bundle.is_active ? "missing" : "inactive",
         note: `مكونات مش موجودة في الكتالوج الحالي: ${missingComponents.join("، ")}`,
       });
       return;
     }
-    const sum = componentSlugs.reduce((total, slug) => total + (priceOf(slug) ?? 0), 0);
-    const label = componentSlugs
-      .map((slug) => `${nameOf(slug, slug)} (${formatPrice(priceOf(slug) ?? 0)})`)
-      .join(" + ");
+    const resolved = values.map((v) => v.resolved as { label: string; value: number });
+    const sum = resolved.reduce((total, c) => total + c.value, 0);
+    const label = resolved.map((c) => c.label).join(" + ");
+
+    // قواعد التعارض: الباقة أرخص من أغلى مكوّن لوحده بتاكل سعر المكوّن،
+    // وباقة مش أرخص من مجموع مكوناتها وسعرها قبل الخصم بيوحي بتوفير
+    // يبقى التوفير المعروض مش حقيقي.
+    const flags: string[] = [];
+    const priciest = [...resolved].sort((a, b) => b.value - a.value)[0];
+    if (priciest && bundle.price < priciest.value) {
+      flags.push(
+        `سعر الباقة أقل من أغلى مكوّن لوحده (${priciest.label}) — ده بياكل سعر المكوّن الأساسي`
+      );
+    }
+    const claimsSaving =
+      bundle.old_price !== null && bundle.old_price !== undefined && bundle.old_price > bundle.price;
+    if (bundle.price >= sum && claimsSaving) {
+      flags.push(
+        "سعر الباقة مش أقل من مجموع المكونات رغم إن السعر قبل الخصم بيوحي بتوفير — التوفير المعروض مش حقيقي"
+      );
+    }
+
     let state: RowState = "ok";
     if (options.partial) state = "partial";
-    if (bundle.price >= sum) state = "review";
-    if (options.flagWhenCheaperThanComponents && bundle.price < sum) state = "review";
+    if (flags.length > 0) state = "review";
+    let note = options.note;
+    if (flags.length > 0) note = `${note} تنبيه: ${flags.join("؛ ")}.`;
+    if (!bundle.is_active) {
+      state = "inactive";
+      note = `${note} الباقة دي متعطلة حالياً ومش معروضة للعملاء، والسطر ده للمتابعة بس.`;
+    }
     rows.push({
       title: bundle.name,
       bundlePrice: bundle.price,
       componentsSum: sum,
       componentsLabel: label,
       state,
-      note: options.note,
+      note,
     });
   }
 
-  bundleRow("باقة-البداية-الكاملة-متجر-تسويق", "باقة البداية الكاملة", [STORE, MARKETING_BASIC], {
-    note: "متجر إلكتروني + باقة تسويق Basic. المفروض الباقة تكون أرخص من مجموع المكونات.",
+  bundleRow(
+    "باقة-البداية-الكاملة-متجر-تسويق",
+    "باقة البداية الكاملة",
+    [{ slug: STORE }, { slug: MARKETING_BASIC }],
+    {
+      note: "متجر إلكتروني + باقة تسويق Basic. المفروض الباقة تكون أرخص من مجموع المكونات.",
+    }
+  );
+
+  bundleRow(
+    "باقة-الانطلاقة",
+    "باقة الانطلاقة",
+    [{ slug: STORE }, { slug: SOCIAL_DESIGNS, packageNeedle: "20" }, { slug: REELS, packageNeedle: "4" }],
+    {
+      note: "متجر إلكتروني + باقة 20 تصميم سوشيال ميديا + باقة 4 ريلز، والمكونات منتجات حقيقية في الكتالوج — المقارنة كاملة. المفروض الباقة تكون أرخص من مجموع المكونات وأغلى من أغلى مكوّن لوحده.",
+    }
+  );
+
+  bundleRow("باقة-النمو", "باقة النمو", [{ slug: STORE }, { slug: MARKETING_PRO }], {
+    note: "متجر إلكتروني + أول شهر تسويق Professional. تجديد التسويق بعد الشهر الأول بالسعر الشهري للباقة، فالمقارنة هنا على الشهر الأول بس.",
   });
 
-  bundleRow("باقة-الانطلاقة", "باقة الانطلاقة", [STORE], {
-    partial: true,
-    flagWhenCheaperThanComponents: true,
-    note: "الباقة فيها متجر + 20 تصميم + 4 ريلز، والتصميمات والريلز مش منتجات منفصلة في الكتالوج — المقارنة جزئية. الباقة أرخص من المتجر لوحده، وده مقصود كعرض انطلاقة بقرار أحمد، بس ظاهر هنا للمراجعة.",
+  bundleRow("باقة-التوسع", "باقة التوسع", [{ slug: STORE }, { slug: MARKETING_PREMIUM }], {
+    note: "متجر إلكتروني + أول شهر تسويق Premium. تجديد التسويق بعد الشهر الأول بالسعر الشهري للباقة، فالمقارنة هنا على الشهر الأول بس.",
   });
 
-  bundleRow("عرض-البلاك-فرايدي", "عرض البلاك فرايدي", [STORE, MENU, LOGO, MOTION], {
-    partial: true,
-    note: "المقارنة تقريبية: العرض فيه 5 فيديوهات موشن و10 تصميمات، والمقارنة هنا حاسبة فيديو موشن واحد بس من غير التصميمات — الكميات مختلفة.",
-  });
+  bundleRow(
+    "عرض-البلاك-فرايدي",
+    "عرض البلاك فرايدي",
+    [{ slug: STORE }, { slug: MENU }, { slug: LOGO }, { slug: MOTION }],
+    {
+      partial: true,
+      note: "المقارنة تقريبية: العرض فيه 5 فيديوهات موشن و10 تصميمات، والمقارنة هنا حاسبة فيديو موشن واحد بس من غير التصميمات — الكميات مختلفة.",
+    }
+  );
 
-  bundleRow("بيزنسك-أونلاين-في-48-ساعة", "بيزنسك أونلاين في 48 ساعة", [STORE, MENU], {
-    flagWhenCheaperThanComponents: true,
-    note: "باقة سريعة بتتقارن بالمتجر والمنيو منفصلين — لو أرخص من مجموعهم بكتير راجع إنها مش بتاكل سعر المتجر الأساسي.",
+  bundleRow("بيزنسك-أونلاين-في-48-ساعة", "بيزنسك أونلاين في 48 ساعة", [{ slug: STORE }, { slug: MENU }], {
+    note: "باقة سريعة بتتقارن بالمتجر والمنيو منفصلين — لو أرخص من أغلى مكوّن لوحده راجع إنها مش بتاكل سعر المتجر الأساسي.",
   });
 
   // سلم باقات التسويق الشهرية: كل مستوى أعلى لازم يكون أغلى من اللي قبله
@@ -143,8 +219,11 @@ export default async function AdminPricingCheckPage() {
     });
   }
 
-  // خصومات مكسورة أو أسعار صفرية في أي منتج
-  const broken = products.filter(
+  // خصومات مكسورة أو أسعار صفرية — على المنتجات المفعّلة بس، لأن
+  // المتعطلة مش معروضة للعملاء (الجلب هنا شامل الكل عشان الباقات
+  // المتعطلة تظهر بعلامتها بدل ما تختفي)
+  const activeProducts = products.filter((p) => p.is_active);
+  const broken = activeProducts.filter(
     (p) => p.price <= 0 || (p.old_price !== null && p.old_price !== undefined && p.price >= p.old_price)
   );
   if (broken.length === 0) {
@@ -152,7 +231,7 @@ export default async function AdminPricingCheckPage() {
       title: "خصومات المنتجات كلها",
       bundlePrice: null,
       componentsSum: null,
-      componentsLabel: `اتفحص ${products.length} منتج`,
+      componentsLabel: `اتفحص ${activeProducts.length} منتج مفعّل`,
       state: "ok",
       note: "مفيش منتج سعره صفر أو أكبر من سعره قبل الخصم.",
     });
@@ -181,7 +260,8 @@ export default async function AdminPricingCheckPage() {
     <div>
       <h1 className="font-heading text-2xl font-extrabold text-ink dark:text-white">مراجعة الأسعار</h1>
       <p className="mt-2 text-secondary dark:text-slate-400">
-        مقارنة حية بين أسعار الباقات ومجموع مكوناتها من الكتالوج الحالي ({products.length} منتج).
+        مقارنة حية بين أسعار الباقات ومجموع مكوناتها من الكتالوج الحالي ({products.length} منتج
+        منهم {products.filter((p) => p.is_active).length} مفعّل، والمتعطلة ظاهرة بعلامتها).
         {reviewCount > 0 ? ` فيه ${reviewCount} بند محتاج مراجعة.` : " مفيش بنود محتاجة مراجعة دلوقتي."}
       </p>
       <p className="mt-4 rounded-2xl bg-amber-50 p-4 text-sm font-semibold text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
