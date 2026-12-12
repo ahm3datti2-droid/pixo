@@ -168,12 +168,11 @@ export default function BudgetPlanner({
       : `أهلاً Pixo، ميزانيتي ${formatPrice(budget)} وعايز أعرف أنسب حل لبيزنسي`;
 
   return (
-    <section className="relative overflow-hidden bg-mist py-20 dark:bg-white/[0.02] sm:py-28">
-      <div className="pointer-events-none absolute -bottom-32 start-0 h-80 w-80 rounded-full bg-accent/10 blur-3xl dark:bg-accent/10" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+    <section className="bg-white py-24 dark:bg-night sm:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold text-primary dark:text-violet-300">مخطط الميزانية</p>
-          <h2 className="mt-3 font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white sm:text-5xl sm:leading-snug">
+          <h2 className="mt-3 font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white sm:text-4xl sm:leading-snug">
             ميزانيتك كام؟ خلينا نرشحلك الحل المناسب
           </h2>
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-secondary dark:text-slate-400">
@@ -183,7 +182,7 @@ export default function BudgetPlanner({
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="mx-auto mt-12 grid max-w-5xl gap-8 rounded-[32px] border border-line bg-white p-6 shadow-[0_24px_64px_-32px_rgba(81,53,232,0.35)] dark:border-white/10 dark:bg-white/[0.04] sm:p-10 lg:grid-cols-[1fr_1.1fr]">
+          <div className="mx-auto mt-12 grid max-w-5xl gap-8 rounded-[28px] border border-line bg-mist/60 p-6 dark:border-white/10 dark:bg-white/[0.03] sm:p-8 lg:grid-cols-[1fr_1.1fr]">
             {/* السلايدر */}
             <div>
               <p className="text-sm font-bold text-secondary dark:text-slate-400">ميزانيتك</p>
@@ -198,7 +197,7 @@ export default function BudgetPlanner({
                 value={budget}
                 onChange={(e) => setBudget(Number(e.target.value))}
                 aria-label="حدد ميزانيتك بالجنيه"
-                className="mt-8 h-2.5 w-full cursor-pointer appearance-none rounded-full outline-none [&::-moz-range-thumb]:h-7 [&::-moz-range-thumb]:w-7 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-4 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-primary [&::-moz-range-thumb]:shadow-lg [&::-moz-range-thumb]:shadow-primary/40 [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:shadow-primary/40"
+                className="mt-8 h-2.5 w-full cursor-pointer appearance-none rounded-full outline-none [&::-moz-range-thumb]:h-7 [&::-moz-range-thumb]:w-7 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-4 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-primary [&::-moz-range-thumb]:shadow-md [&::-moz-range-thumb]:shadow-primary/20 [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:shadow-md [&::-webkit-slider-thumb]:shadow-primary/20"
                 style={{
                   background: `linear-gradient(to left, #6C4DFF ${fillPercent}%, rgba(108,77,255,0.15) ${fillPercent}%)`,
                 }}
@@ -209,13 +208,13 @@ export default function BudgetPlanner({
               </div>
 
               <div className="mt-8 grid grid-cols-2 gap-3">
-                <div className="rounded-3xl bg-primary-light/70 p-4 dark:bg-primary/15">
+                <div className="rounded-2xl bg-white p-4 ring-1 ring-line dark:bg-white/5 dark:ring-white/10">
                   <p className="text-xs font-bold text-secondary dark:text-slate-300">إجمالي التركيبة</p>
                   <p className="mt-1 font-heading text-xl font-extrabold text-primary dark:text-violet-200">
                     {formatPrice(total)}
                   </p>
                 </div>
-                <div className="rounded-3xl bg-mist p-4 ring-1 ring-line dark:bg-white/5 dark:ring-white/10">
+                <div className="rounded-2xl bg-white p-4 ring-1 ring-line dark:bg-white/5 dark:ring-white/10">
                   <p className="text-xs font-bold text-secondary dark:text-slate-300">المتبقي من ميزانيتك</p>
                   <p className="mt-1 font-heading text-xl font-extrabold text-ink dark:text-white">
                     {formatPrice(remaining)}
@@ -226,14 +225,14 @@ export default function BudgetPlanner({
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/bundle"
-                  className="inline-flex flex-1 items-center justify-center rounded-full bg-primary px-6 py-3.5 font-bold text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#5135E8]"
+                  className="inline-flex flex-1 items-center justify-center rounded-full bg-primary px-6 py-3.5 font-bold text-white shadow-md shadow-primary/20 transition-colors duration-300 hover:bg-[#5135E8]"
                 >
                   كوّن باقتك
                 </Link>
                 <WhatsAppButton
                   href={whatsappLink(whatsappNumber, waMessage)}
                   source="home-budget"
-                  className="inline-flex flex-1 items-center justify-center rounded-full bg-[#25D366] px-6 py-3.5 font-bold text-white shadow-lg shadow-green-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-95"
+                  className="inline-flex flex-1 items-center justify-center rounded-full bg-[#25D366] px-6 py-3.5 font-bold text-white transition-colors duration-300 hover:brightness-95"
                 >
                   ابعت التركيبة واتساب
                 </WhatsAppButton>
@@ -241,7 +240,7 @@ export default function BudgetPlanner({
             </div>
 
             {/* التركيبة المقترحة */}
-            <div className="rounded-[28px] bg-mist p-5 ring-1 ring-line dark:bg-white/[0.03] dark:ring-white/10 sm:p-6">
+            <div className="rounded-3xl bg-white p-5 ring-1 ring-line dark:bg-white/[0.03] dark:ring-white/10 sm:p-6">
               <p className="font-heading text-lg font-bold text-ink dark:text-white">
                 التركيبة المقترحة لميزانيتك
               </p>
@@ -251,7 +250,7 @@ export default function BudgetPlanner({
                     <li key={option.href + option.name} className="animate-fade-up">
                       <Link
                         href={option.href}
-                        className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5 ring-1 ring-line transition-all duration-300 hover:-translate-y-0.5 hover:ring-primary/40 dark:bg-white/5 dark:ring-white/10 dark:hover:ring-violet-300/40"
+                        className="flex items-center justify-between gap-3 rounded-2xl bg-mist/70 px-4 py-3.5 ring-1 ring-line transition-colors duration-300 hover:ring-primary/40 dark:bg-white/5 dark:ring-white/10 dark:hover:ring-violet-300/40"
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-bold text-ink dark:text-white">
@@ -274,7 +273,7 @@ export default function BudgetPlanner({
                   ))}
                 </ul>
               ) : (
-                <div className="mt-4 rounded-2xl bg-white p-5 ring-1 ring-line dark:bg-white/5 dark:ring-white/10">
+                <div className="mt-4 rounded-2xl bg-mist/70 p-5 ring-1 ring-line dark:bg-white/5 dark:ring-white/10">
                   <p className="leading-relaxed text-secondary dark:text-slate-300">
                     الميزانية دي أقل من أرخص خدمة عندنا دلوقتي
                     {cheapest

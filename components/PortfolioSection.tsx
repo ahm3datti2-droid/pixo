@@ -31,16 +31,6 @@ const FILTERS: { id: FilterId; label: string }[] = [
   { id: "own", label: "مشاريع Pixo" },
 ];
 
-/** تدرجات زخرفية لخلفية الكارت حسب الترتيب — ديكور بس، مش بيانات */
-const TINTS = [
-  "from-violet-100 via-mist to-white dark:from-primary/20 dark:via-white/5 dark:to-white/5",
-  "from-sky-100 via-mist to-white dark:from-accent/15 dark:via-white/5 dark:to-white/5",
-  "from-rose-100 via-mist to-white dark:from-rose-400/15 dark:via-white/5 dark:to-white/5",
-  "from-emerald-100 via-mist to-white dark:from-emerald-400/15 dark:via-white/5 dark:to-white/5",
-  "from-amber-100 via-mist to-white dark:from-amber-400/15 dark:via-white/5 dark:to-white/5",
-  "from-indigo-100 via-mist to-white dark:from-indigo-400/20 dark:via-white/5 dark:to-white/5",
-];
-
 function hostOf(link: string | null): string | null {
   if (!link) return null;
   try {
@@ -74,11 +64,9 @@ function matches(item: PortfolioItem, filter: FilterId): boolean {
 
 function WorkCard({
   item,
-  index,
   whatsappNumber,
 }: {
   item: PortfolioItem;
-  index: number;
   whatsappNumber: string;
 }) {
   // مشروع متوقف (دراسة حالته url: null زي EL FASL) رابطه ميت:
@@ -89,45 +77,26 @@ function WorkCard({
   const own = host !== null && OWN_HOSTS.has(host);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_4px_32px_-16px_rgba(20,20,25,0.12)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-24px_rgba(81,53,232,0.35)] dark:border-white/10 dark:bg-white/[0.04]">
-      <div className={`bg-gradient-to-br p-4 pb-0 ${TINTS[index % TINTS.length]}`}>
-        {/* إطار متصفح */}
-        <div className="overflow-hidden rounded-t-2xl border border-line bg-white shadow-lg shadow-primary/10 dark:border-white/10 dark:bg-night">
-          <div className="flex items-center gap-2 border-b border-line bg-mist px-3 py-2 dark:border-white/10 dark:bg-white/5">
-            <span className="flex gap-1">
-              <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
-              <span className="h-2 w-2 rounded-full bg-[#FEBC2E]" />
-              <span className="h-2 w-2 rounded-full bg-[#28C840]" />
-            </span>
-            <span
-              dir="ltr"
-              className="font-latin mx-auto max-w-[180px] flex-1 truncate rounded-full bg-white px-2.5 py-0.5 text-center text-[10px] font-semibold text-secondary dark:bg-white/10 dark:text-slate-300"
-            >
-              {host ?? "pixoeg.store"}
-            </span>
-            <span className="w-8" />
+    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-colors duration-300 hover:border-primary/40 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-violet-300/40">
+      <div className="relative overflow-hidden">
+        {item.image_url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={item.image_url}
+            alt={item.title}
+            loading="lazy"
+            className="aspect-[16/10] w-full object-cover"
+          />
+        ) : (
+          <div className="flex aspect-[16/10] w-full items-center justify-center bg-primary-light font-heading text-5xl font-extrabold text-primary dark:bg-primary/15 dark:text-violet-200">
+            {item.title.trim().charAt(0)}
           </div>
-          <div className="relative overflow-hidden">
-            {item.image_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={item.image_url}
-                alt={item.title}
-                loading="lazy"
-                className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-              />
-            ) : (
-              <div className="flex aspect-[16/10] w-full items-center justify-center bg-gradient-to-br from-primary to-[#5135E8] font-heading text-5xl font-extrabold text-white">
-                {item.title.trim().charAt(0)}
-              </div>
-            )}
-            {own && (
-              <span className="absolute start-3 top-3 rounded-full bg-ink/70 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur">
-                مشروع خاص بـ Pixo
-              </span>
-            )}
-          </div>
-        </div>
+        )}
+        {own && (
+          <span className="absolute start-3 top-3 rounded-full bg-ink/60 px-2.5 py-1 text-[11px] font-bold text-white">
+            مشروع خاص بـ Pixo
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-6">
@@ -141,7 +110,7 @@ function WorkCard({
               href={item.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#5135E8]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white transition-colors duration-300 hover:bg-[#5135E8]"
             >
               زيارة المشروع
               <svg
@@ -161,7 +130,7 @@ function WorkCard({
           ) : study ? (
             <Link
               href={`/works/${study.slug}`}
-              className="inline-flex items-center rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#5135E8]"
+              className="inline-flex items-center rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white transition-colors duration-300 hover:bg-[#5135E8]"
             >
               شوف التفاصيل
             </Link>
@@ -169,7 +138,7 @@ function WorkCard({
           <WhatsAppButton
             href={whatsappLink(whatsappNumber, `عايز مشروع زي ${item.title}`)}
             source="home-works"
-            className="inline-flex items-center rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-green-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-95"
+            className="inline-flex items-center rounded-full border border-line px-4 py-2.5 text-sm font-bold text-ink transition-colors duration-300 hover:border-[#25D366] hover:text-[#128C4B] dark:border-white/15 dark:text-white dark:hover:border-[#25D366] dark:hover:text-[#25D366]"
           >
             عايز مشروع زيه
           </WhatsAppButton>
@@ -208,12 +177,11 @@ export default function PortfolioSection({
   if (portfolio.length === 0) return null;
 
   return (
-    <section className="relative overflow-hidden bg-white py-20 dark:bg-night sm:py-28">
-      <div className="pointer-events-none absolute -top-32 end-0 h-80 w-80 rounded-full bg-primary/10 blur-3xl dark:bg-primary/15" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+    <section className="bg-white py-24 dark:bg-night sm:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold text-primary dark:text-violet-300">سابقة أعمالنا</p>
-          <h2 className="mt-3 font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white sm:text-5xl sm:leading-snug">
+          <h2 className="mt-3 font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white sm:text-4xl sm:leading-snug">
             شغلنا بيتكلم عننا
           </h2>
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-secondary dark:text-slate-400">
@@ -236,9 +204,9 @@ export default function PortfolioSection({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActive(filter.id)}
-                  className={`rounded-full border px-4 py-2.5 text-sm font-bold transition-all duration-300 ${
+                  className={`rounded-full border px-4 py-2.5 text-sm font-bold transition-colors duration-300 ${
                     selected
-                      ? "border-primary bg-primary text-white shadow-lg shadow-primary/25"
+                      ? "border-primary bg-primary text-white"
                       : "border-line bg-white text-ink hover:border-primary/50 hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-200"
                   }`}
                 >
@@ -263,7 +231,7 @@ export default function PortfolioSection({
             <button
               type="button"
               onClick={() => setActive("all")}
-              className="mt-5 inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#5135E8]"
+              className="mt-5 inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white transition-colors duration-300 hover:bg-[#5135E8]"
             >
               شوف كل المشاريع
             </button>
@@ -276,7 +244,7 @@ export default function PortfolioSection({
                 className="animate-fade-up h-full"
                 style={{ animationDelay: `${(i % 3) * 80}ms` }}
               >
-                <WorkCard item={item} index={i} whatsappNumber={whatsappNumber} />
+                <WorkCard item={item} whatsappNumber={whatsappNumber} />
               </div>
             ))}
           </div>
@@ -285,7 +253,7 @@ export default function PortfolioSection({
         <Reveal className="mt-12 text-center">
           <Link
             href="/works"
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-8 py-3.5 font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-200"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-8 py-3.5 font-bold text-ink transition-colors duration-300 hover:border-primary/50 hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-200"
           >
             شوف كل الأعمال
             <svg
