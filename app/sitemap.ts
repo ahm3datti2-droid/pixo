@@ -6,7 +6,7 @@ import { CASE_STUDIES } from "@/lib/case-studies";
 const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://pixo.vercel.app";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticPages = ["", "/products", "/ai-workforce", "/bundle", "/demo", "/demo/menu", "/works", "/blog", "/about", "/contact", "/consultation", "/track", "/terms", "/privacy", "/refund"];
+  const staticPages = ["", "/products", "/ai-workforce", "/bundle", "/demo", "/demo/menu", "/works", "/blog", "/about", "/contact", "/consultation", "/affiliate", "/track", "/terms", "/privacy", "/refund"];
   const entries: MetadataRoute.Sitemap = staticPages.map((p) => ({
     url: `${BASE}${p}`,
     lastModified: new Date(),

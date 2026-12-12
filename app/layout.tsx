@@ -8,6 +8,7 @@ import MobileBottomNav from "@/components/MobileBottomNav";
 import SiteChat from "@/components/SiteChat";
 import MetaPixel from "@/components/MetaPixel";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import AttributionTracker from "@/components/AttributionTracker";
 import { getSettings } from "@/lib/settings";
 import { fetchProducts } from "@/lib/data";
 
@@ -78,6 +79,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <MetaPixel />
         <ServiceWorkerRegister />
+        <AttributionTracker />
         <Header whatsappNumber={settings.whatsapp_number} announcementText={settings.announcement_text} />
         <div className="flex flex-1 flex-col pb-20 md:pb-0">
           <main className="flex-1">{children}</main>
