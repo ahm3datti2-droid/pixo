@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { adminGuard, readJson } from "@/lib/admin-api";
 import { logAdminActivity } from "@/lib/admin-activity";
+import { sendCapiEvent } from "@/lib/capi";
+import { clientIp } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -60,8 +62,51 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   if (typeof body.status === "string" && validStatuses.includes(body.status)) payload.status = body.status;
   if (typeof body.admin_notes === "string") payload.admin_notes = body.admin_notes;
 
+  // الحالة قبل التحديث — عشان نعرف هل ده انتقال فعلي لـ paid ولا حفظ متكرر
+  let previousOrder: {
+    status: string;
+    order_number: string;
+    total: number | string;
+    phone: string | null;
+    whatsapp: string | null;
+    email: string | null;
+    product_name: string | null;
+  } | null = null;
+  if (payload.status === "paid") {
+    const { data } = await guard.admin
+      .from("orders")
+      .select("status, order_number, total, phone, whatsapp, email, product_name")
+      .eq("id", id)
+      .maybeSingle();
+    previousOrder = data ?? null;
+  }
+
   const { error } = await guard.admin.from("orders").update(payload).eq("id", id);
   if (error) return NextResponse.json({ error: "تعذر حفظ التعديلات" }, { status: 500 });
+
+  // حدث Purchase لميتا (Conversions API) — بيتبعت بس عند الانتقال الفعلي
+  // لحالة paid (تأكيد الدفع اليدوي)، مش عند إنشاء الطلب ولا عند أي حفظ
+  // متكرر وهو paid أصلاً. نفس event_id بتاع حدث OrderSubmitted.
+  // لو META_CAPI_TOKEN مش مضبوط، sendCapiEvent بترجع false من غير خطأ.
+  if (payload.status === "paid" && previousOrder && previousOrder.status !== "paid") {
+    const order = previousOrder;
+    await Promise.race([
+      sendCapiEvent({
+        eventName: "Purchase",
+        eventId: `order_${order.order_number}`,
+        eventTime: Math.floor(Date.now() / 1000),
+        phone: order.phone ?? order.whatsapp,
+        email: order.email,
+        clientIp: clientIp(req),
+        userAgent: req.headers.get("user-agent"),
+        value: Number(order.total),
+        currency: "EGP",
+        contentName: order.product_name ?? undefined,
+        orderNumber: order.order_number,
+      }),
+      new Promise((resolve) => setTimeout(resolve, 2500)),
+    ]).catch(() => undefined);
+  }
 
   // إلغاء الطلب بيلغي عمولات الشريك اللي لسه «قيد الانتظار» عليه —
   // العمولات المتاحة أو المدفوعة مبتتلمسش. ده أفضل جهد: لو فشل
