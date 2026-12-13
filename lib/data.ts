@@ -226,7 +226,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-store-pro",
-    images: [{ id: "img-prod-store-pro", product_id: "prod-store-pro", url: "/images/products/store-whatsapp.jpg?v=2", sort_order: 1 }],
+    images: [{ id: "img-prod-store-pro", product_id: "prod-store-pro", url: "/images/works/mekkawy.jpg", sort_order: 1 }],
     name: "متجر إلكتروني احترافي",
     slug: "متجر-إلكتروني-احترافي",
     category_id: "cat-systems",
@@ -254,6 +254,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-company-website",
+    images: [{ id: "img-prod-company-website", product_id: "prod-company-website", url: "/images/works/heba-ramadan.jpg", sort_order: 1 }],
     name: "تصميم مواقع الشركات",
     slug: "تصميم-مواقع-الشركات",
     category_id: "cat-systems",
@@ -861,18 +862,17 @@ export const FALLBACK_PRODUCTS: Product[] = [
 ];
 
 export const FALLBACK_PORTFOLIO: PortfolioItem[] = [
-  { id: "work-ismailia-hub", title: "دليل خدمات الإسماعيلية", image_url: "/images/works/ismailia-hub.svg", link: "https://www.ismailiahub.com", category: "دليل خدمات — 341 خدمة موثقة", sort_order: 1, created_at: "2026-11-26T00:00:00.000Z" },
-  { id: "work-urbano", title: "أوربانو", image_url: "/images/works/urbano.svg", link: "https://urbano1.app", category: "دليل خدمات — 148 مكان موثق", sort_order: 2, created_at: "2026-11-26T00:00:00.000Z" },
-  { id: "work-telkebir", title: "خدمات التل الكبير", image_url: "/images/works/telkebir.svg", link: "https://www.telkebir.com", category: "دليل خدمات + مواعيد قطارات", sort_order: 3, created_at: "2026-11-26T00:00:00.000Z" },
-  { id: "work-ezz-gallery", title: "Ezz Gallery", image_url: "/images/works/ezz-gallery.svg", link: "https://ezzgallery.com", category: "متجر إلكتروني — ديكور وهدايا", sort_order: 4, created_at: "2026-11-26T00:00:00.000Z" },
-  { id: "work-el-fasl", title: "EL FASL — الفصل", image_url: "/images/works/el-fasl.svg", link: "https://el-fasl.vercel.app", category: "منصة تفاعلية للمعلمين", sort_order: 5, created_at: "2026-11-26T00:00:00.000Z" },
-  { id: "work-darsak-ar", title: "درسك AR", image_url: "/images/works/darsak-ar.svg", link: "https://www.drsak.online", category: "دروس واقع معزز للمعلمين", sort_order: 6, created_at: "2026-11-26T00:00:00.000Z" },
-  { id: "work-ebnely", title: "ابنيلي", image_url: "/images/works/ebnely.svg", link: "https://ebnely.vercel.app", category: "دليل أسعار التشطيب في مصر", sort_order: 7, created_at: "2026-11-26T00:00:00.000Z" },
-  { id: "work-nexora-bi", title: "NEXORA BI", image_url: "/images/works/nexora-bi.svg", link: "https://nexora-business-intelligence.vercel.app", category: "منصة ذكاء أعمال", sort_order: 8, created_at: "2026-11-26T00:00:00.000Z" },
-  { id: "work-ims", title: "نظام الإدارة المتكامل", image_url: "/images/works/ims.svg", link: "https://integrated-management-system-flame.vercel.app", category: "نظام إدارة مؤسسة تعليمية", sort_order: 9, created_at: "2026-11-26T00:00:00.000Z" },
-  { id: "work-al-hakamdar", title: "AL-HAKAMDAR STORE", image_url: "/images/works/al-hakamdar.svg", link: "https://www.alhakamdar.store", category: "متجر موبايلات — جديد ومستعمل وإكسسوارات وصيانة", sort_order: 10, created_at: "2026-12-04T00:00:00.000Z" },
-  { id: "work-mekkawy", title: "مكاوي للمفروشات", image_url: "/images/works/mekkawy.svg", link: "https://www.mekkawy-ismalia.store", category: "متجر مفروشات — بطاطين وملايات ومفارش عرايس", sort_order: 11, created_at: "2026-12-04T00:00:00.000Z" },
-  { id: "work-heba-ramadan", title: "هبة رمضان", image_url: "/images/works/heba-ramadan.svg", link: "https://www.hebaramadan.com", category: "أتيليه فساتين زفاف وميكب — حجز موعد أونلاين", sort_order: 12, created_at: "2026-12-08T00:00:00.000Z" },
+  { id: "work-ismailia-hub", title: "دليل خدمات الإسماعيلية", image_url: "/images/works/ismailia-hub.jpg", link: "https://www.ismailiahub.com", category: "دليل خدمات — 341 خدمة موثقة", sort_order: 1, created_at: "2026-11-26T00:00:00.000Z" },
+  { id: "work-urbano", title: "أوربانو", image_url: "/images/works/urbano.jpg", link: "https://urbano1.app", category: "دليل خدمات — 148 مكان موثق", sort_order: 2, created_at: "2026-11-26T00:00:00.000Z" },
+  { id: "work-telkebir", title: "خدمات التل الكبير", image_url: "/images/works/telkebir.jpg", link: "https://www.telkebir.com", category: "دليل خدمات + مواعيد قطارات", sort_order: 3, created_at: "2026-11-26T00:00:00.000Z" },
+  { id: "work-ezz-gallery", title: "Ezz Gallery", image_url: "/images/works/ezz-gallery.jpg", link: "https://ezzgallery.com", category: "متجر إلكتروني — ديكور وهدايا", sort_order: 4, created_at: "2026-11-26T00:00:00.000Z" },
+  { id: "work-darsak-ar", title: "درسك AR", image_url: "/images/works/darsak-ar.jpg", link: "https://www.drsak.online", category: "دروس واقع معزز للمعلمين", sort_order: 6, created_at: "2026-11-26T00:00:00.000Z" },
+  { id: "work-ebnely", title: "ابنيلي", image_url: "/images/works/ebnely.jpg", link: "https://ebnely.vercel.app", category: "دليل أسعار التشطيب في مصر", sort_order: 7, created_at: "2026-11-26T00:00:00.000Z" },
+  { id: "work-nexora-bi", title: "NEXORA BI", image_url: "/images/works/nexora-bi.jpg", link: "https://nexora-business-intelligence.vercel.app", category: "منصة ذكاء أعمال", sort_order: 8, created_at: "2026-11-26T00:00:00.000Z" },
+  { id: "work-ims", title: "نظام الإدارة المتكامل", image_url: "/images/works/ims.jpg", link: "https://integrated-management-system-flame.vercel.app", category: "نظام إدارة مؤسسة تعليمية", sort_order: 9, created_at: "2026-11-26T00:00:00.000Z" },
+  { id: "work-al-hakamdar", title: "AL-HAKAMDAR STORE", image_url: "/images/works/al-hakamdar.jpg", link: "https://www.alhakamdar.store", category: "متجر موبايلات — جديد ومستعمل وإكسسوارات وصيانة", sort_order: 10, created_at: "2026-12-04T00:00:00.000Z" },
+  { id: "work-mekkawy", title: "مكاوي للمفروشات", image_url: "/images/works/mekkawy.jpg", link: "https://www.mekkawy-ismalia.store", category: "متجر مفروشات — بطاطين وملايات ومفارش عرايس", sort_order: 11, created_at: "2026-12-04T00:00:00.000Z" },
+  { id: "work-heba-ramadan", title: "هبة رمضان", image_url: "/images/works/heba-ramadan.jpg", link: "https://www.hebaramadan.com", category: "أتيليه فساتين زفاف وميكب — حجز موعد أونلاين", sort_order: 12, created_at: "2026-12-08T00:00:00.000Z" },
 ];
 
 /* ------------------------------------------------------------------ */

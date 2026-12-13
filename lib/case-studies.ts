@@ -53,14 +53,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     built: ["متجر دروبشيبينج للديكور والهدايا", "244 منتج"],
   },
   {
-    slug: "el-fasl",
-    title: "EL FASL — الفصل",
-    category: "نظام إدارة تعليمي",
-    url: null,
-    built: ["نظام إدارة تعليمي"],
-    statusNote: "المشروع توقف بطلب المالك، والموقع مش شغال دلوقتي.",
-  },
-  {
     slug: "darsak-ar",
     title: "درسك AR",
     category: "دروس واقع معزز للمعلمين",
