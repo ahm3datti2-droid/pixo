@@ -1,8 +1,8 @@
 import type { DeliveryType, OrderStatus } from "./types";
 
-/** تنسيق السعر بالجنيه المصري */
+/** تنسيق السعر بالجنيه المصري — أرقام إنجليزية بفواصل آلاف: 4,500 ج.م */
 export function formatPrice(n: number): string {
-  return `${new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 0 }).format(n)} ج.م`;
+  return `${new Intl.NumberFormat("ar-EG-u-nu-latn", { maximumFractionDigits: 0 }).format(n)} ج.م`;
 }
 
 /** سلاج يدعم العربي: بيحافظ على الحروف العربية والأرقام، والمسافات تبقى - */
