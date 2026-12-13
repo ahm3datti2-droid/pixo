@@ -31,7 +31,12 @@ const WORK_SLUGS_BY_PRODUCT: Record<string, string[]> = {
   "نظام-حجز-للعيادات-والصالونات": ["heba-ramadan"],
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  const products = await fetchProducts();
+  return products.map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({
   params,
