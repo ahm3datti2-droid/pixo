@@ -3,7 +3,6 @@ import Link from "next/link";
 import DemoStore from "@/components/DemoStore";
 import { pageSeo } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   ...pageSeo("/demo"),
