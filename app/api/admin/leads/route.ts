@@ -9,10 +9,24 @@ const LEAD_STATUSES = [
   "contacted",
   "interested",
   "quote_sent",
-  "negotiating",
+  "awaiting_payment",
   "won",
-  "not_interested",
+  "in_progress",
+  "delivered",
+  "not_agreed",
 ] as const;
+
+// حالات قديمة قبل تحديث مراحل CRM — بتتقبل وتتطبع للحالة الجديدة المقابلة
+const LEGACY_LEAD_STATUSES: Record<string, string> = {
+  negotiating: "interested",
+  not_interested: "not_agreed",
+};
+
+function normalizeLeadStatus(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  if ((LEAD_STATUSES as readonly string[]).includes(value)) return value;
+  return LEGACY_LEAD_STATUSES[value] ?? null;
+}
 
 function cleanText(value: unknown): string | null {
   if (typeof value !== "string") return null;
@@ -60,10 +74,7 @@ export async function POST(req: Request) {
   const nextFollowup = cleanDate(body.next_followup);
   if (nextFollowup === "invalid") return NextResponse.json({ error: "تاريخ المتابعة غير صحيح" }, { status: 400 });
 
-  const status =
-    typeof body.status === "string" && (LEAD_STATUSES as readonly string[]).includes(body.status)
-      ? body.status
-      : "new";
+  const status = normalizeLeadStatus(body.status) ?? "new";
 
   const { data, error } = await guard.admin
     .from("leads")
