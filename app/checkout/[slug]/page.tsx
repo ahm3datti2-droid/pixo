@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { fetchProductBySlug } from "@/lib/data";
-import { getSettings } from "@/lib/settings";
+import { fetchProductBySlugFresh } from "@/lib/data";
+import { getSettingsFresh } from "@/lib/settings";
 import CheckoutForm from "@/components/CheckoutForm";
 import PixelEvent from "@/components/PixelEvent";
 import { formatPrice } from "@/lib/utils";
@@ -22,9 +22,9 @@ export default async function CheckoutPage({
 }) {
   const { slug } = await params;
   const sp = await searchParams;
-  const product = await fetchProductBySlug(decodeURIComponent(slug));
+  const product = await fetchProductBySlugFresh(decodeURIComponent(slug));
   if (!product) notFound();
-  const settings = await getSettings();
+  const settings = await getSettingsFresh();
   const initialPackageId = sp.package ?? null;
   const validPackage = product.packages.some((p) => p.id === initialPackageId) ? initialPackageId : null;
 
