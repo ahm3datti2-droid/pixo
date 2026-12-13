@@ -56,6 +56,8 @@ export default async function ProductsPage() {
     is_new: p.is_new,
     is_featured: p.is_featured,
     highlighted: p.highlighted,
+    features: p.features,
+    details: p.details?.monthly_fee != null ? { monthly_fee: p.details.monthly_fee } : null,
     images: p.images.slice(0, 1),
   })) as typeof allProducts;
 
@@ -93,8 +95,8 @@ export default async function ProductsPage() {
             </span>
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
-            حلول ديجيتال جاهزة وخدمات بأسعار ثابتة — اختار اللي يناسب بيزنسك واطلب في دقايق،
-            من غير مفاوضات ومن غير أسعار مخفية.
+            حلول ديجيتال جاهزة وخدمات بأسعار واضحة — اختار اللي يناسب بيزنسك واطلب في دقايق،
+            والخدمات اللي سعرها حسب النطاق بنرجع لك فيها بعرض سعر واضح قبل أي التزام.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
             <Link
