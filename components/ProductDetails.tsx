@@ -6,7 +6,6 @@ import type { Product } from "@/lib/types";
 import type { CaseStudy } from "@/lib/case-studies";
 import { DELIVERY_TYPE_LABELS, formatPrice, whatsappLink } from "@/lib/utils";
 import ProductVisual from "./ProductVisual";
-import { PRODUCT_ILLUSTRATIONS } from "@/lib/product-illustrations";
 import ProductCard from "./ProductCard";
 import WhatsAppButton from "./WhatsAppButton";
 
@@ -121,16 +120,9 @@ export default function ProductDetails({
   const pkg = product.packages.find((p) => p.id === selectedPackage) ?? null;
   const price = pkg ? pkg.price : product.price;
   const hasPackages = product.packages.length > 0;
-  // الرسمة الموحدة هي أول صورة في المعرض (بتحل محل بانر قاعدة البيانات الأول)،
-  // وأي صور إضافية من قاعدة البيانات بتفضل بعدها زي ما هي.
-  const illustration = PRODUCT_ILLUSTRATIONS[product.slug];
-  const dbImages = product.images ?? [];
-  const images = illustration
-    ? [
-        { id: `illus-${product.slug}`, product_id: product.id, url: illustration, sort_order: 0 },
-        ...dbImages.slice(1),
-      ]
-    : dbImages;
+  // المعرض بيعرض كل صور البانر الحقيقية بتاعة المنتج من قاعدة البيانات
+  // أو الـfallback زي ما هي، من غير أي رسومات بديلة.
+  const images = product.images ?? [];
   const checkoutHref = pkg
     ? `/checkout/${encodeURIComponent(product.slug)}?package=${encodeURIComponent(pkg.id)}`
     : `/checkout/${encodeURIComponent(product.slug)}`;
@@ -167,7 +159,7 @@ export default function ProductDetails({
       <div className="grid gap-8 lg:grid-cols-2">
         {/* Gallery */}
         <div>
-          <div className="overflow-hidden rounded-[28px] border border-line shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10">
+          <div className="relative overflow-hidden rounded-[28px] border border-white/70 bg-white/60 shadow-[0_24px_56px_-28px_rgba(108,77,255,0.55)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
             {images.length > 0 ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={images[activeImage]?.url} alt={product.name} width={800} height={600} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-[#F6F2FF] object-contain" />
@@ -182,7 +174,7 @@ export default function ProductDetails({
                   key={im.id}
                   type="button"
                   onClick={() => setActiveImage(i)}
-                  className={`h-20 w-28 shrink-0 overflow-hidden rounded-[20px] border-2 ${i === activeImage ? "border-primary" : "border-transparent opacity-70"}`}
+                  className={`h-20 w-28 shrink-0 overflow-hidden rounded-[20px] border-2 shadow-sm transition duration-300 ${i === activeImage ? "border-primary shadow-primary/30" : "border-white/60 opacity-70 hover:opacity-100 dark:border-white/10"}`}
                   aria-label={`صورة ${i + 1}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -196,7 +188,7 @@ export default function ProductDetails({
         {/* Info */}
         <div>
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full bg-primary-light px-3 py-1 font-bold text-primary dark:bg-primary/20 dark:text-violet-300">
+            <span className="glass-icon rounded-full px-3 py-1 font-bold text-primary dark:text-violet-200">
               {product.category_name ?? "عام"}
             </span>
             {product.is_new && (
@@ -205,11 +197,11 @@ export default function ProductDetails({
             {product.badge && (
               <span className="rounded-full bg-amber-500 px-3 py-1 font-bold text-white">{product.badge}</span>
             )}
-            <span className="rounded-full bg-mist px-3 py-1 font-bold text-slate-600 dark:bg-white/10 dark:text-slate-300">
+            <span className="glass-icon rounded-full px-3 py-1 font-bold text-slate-600 dark:text-slate-200">
               {DELIVERY_TYPE_LABELS[product.delivery_type]}
             </span>
             {product.delivery_time && (
-              <span className="rounded-full bg-mist px-3 py-1 font-bold text-slate-600 dark:bg-white/10 dark:text-slate-300">
+              <span className="glass-icon rounded-full px-3 py-1 font-bold text-slate-600 dark:text-slate-200">
                 التسليم: {product.delivery_time}
               </span>
             )}
@@ -218,7 +210,7 @@ export default function ProductDetails({
           <h1 className="mt-4 font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white">{product.name}</h1>
           <p className="mt-3 text-lg leading-relaxed text-secondary dark:text-slate-400">{product.short_description}</p>
 
-          <div className="mt-5 flex items-end gap-3">
+          <div className="glass-icon mt-5 inline-flex items-end gap-3 rounded-[20px] px-5 py-3.5">
             <span className="font-heading text-4xl font-extrabold text-primary dark:text-accent">{formatPrice(price)}</span>
             {product.old_price && product.old_price > product.price && !pkg && (
               <span className="pb-1 text-lg text-slate-400 line-through">{formatPrice(product.old_price)}</span>
@@ -238,7 +230,7 @@ export default function ProductDetails({
                       type="button"
                       onClick={() => setSelectedPackage(p.id)}
                       className={`w-full rounded-[20px] border-2 p-4 text-right transition ${
-                        chosen ? "border-primary bg-primary-light/60 dark:bg-primary/15" : "border-line bg-white hover:border-primary/50 dark:border-white/15 dark:bg-white/5"
+                        chosen ? "border-primary bg-primary-light/60 dark:bg-primary/15" : "border-white/70 bg-white/60 backdrop-blur hover:border-primary/50 dark:border-white/15 dark:bg-white/[0.05]"
                       }`}
                     >
                       <span className="flex items-center justify-between">
@@ -255,7 +247,7 @@ export default function ProductDetails({
                   type="button"
                   onClick={() => setSelectedPackage(null)}
                   className={`w-full rounded-[20px] border-2 p-4 text-right transition ${
-                    !pkg ? "border-primary bg-primary-light/60 dark:bg-primary/15" : "border-line bg-white hover:border-primary/50 dark:border-white/15 dark:bg-white/5"
+                    !pkg ? "border-primary bg-primary-light/60 dark:bg-primary/15" : "border-white/70 bg-white/60 backdrop-blur hover:border-primary/50 dark:border-white/15 dark:bg-white/[0.05]"
                   }`}
                 >
                   <span className="flex items-center justify-between">
@@ -274,7 +266,7 @@ export default function ProductDetails({
             <a
               href={demoHref}
               {...(demoHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-primary px-5 py-2.5 font-bold text-primary transition hover:bg-primary-light dark:text-accent dark:hover:bg-white/10"
+              className="glass-icon mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-bold text-primary transition duration-300 hover:text-primary-dark dark:text-accent dark:hover:text-white"
             >
               ▶ تجربة مباشرة
             </a>
@@ -283,7 +275,7 @@ export default function ProductDetails({
           <div className="mt-6 space-y-3">
             <Link
               href={checkoutHref}
-              className="block rounded-full bg-primary py-4 text-center text-lg font-extrabold text-white shadow-lg shadow-primary/25 transition hover:bg-primary-dark"
+              className="block rounded-full bg-gradient-to-l from-primary to-primary-dark py-4 text-center text-lg font-extrabold text-white shadow-xl shadow-primary/35 transition duration-300 hover:brightness-110"
             >
               اطلب دلوقتي — {formatPrice(price)}
             </Link>
@@ -302,7 +294,7 @@ export default function ProductDetails({
 
       {/* المشكلة اللي بيحلها — من وصف المنتج نفسه، وبيختفي لو مفيش نص مناسب */}
       {problem && (
-        <div className="mt-12 rounded-[28px] border border-primary/20 bg-primary-light/50 p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-primary/30 dark:bg-primary/10">
+        <div className="mt-12 rounded-[28px] border border-primary/25 bg-gradient-to-bl from-primary-light/80 via-white/60 to-[#dff6fc]/70 p-6 shadow-[0_16px_40px_-24px_rgba(108,77,255,0.55)] backdrop-blur-xl dark:border-primary/30 dark:from-primary/15 dark:via-white/[0.04] dark:to-[#00CFF0]/10">
           <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">المشكلة اللي بيحلها</h2>
           <p className="mt-3 leading-relaxed text-secondary dark:text-slate-300">{problem}</p>
         </div>
@@ -311,7 +303,7 @@ export default function ProductDetails({
       {/* Features + description — لو المنتج فيه «الباقة فيها إيه؟» بيحل محل كارت المميزات */}
       <div className="mt-12 grid gap-8 lg:grid-cols-2">
         {product.details?.included ? (
-          <div className="rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-[28px] border border-white/70 bg-white/70 p-6 shadow-[0_16px_40px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
             <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">{product.details.included.title}</h2>
             <ul className="mt-4 space-y-4">
               {product.details.included.items.map((item) => (
@@ -331,7 +323,7 @@ export default function ProductDetails({
             )}
           </div>
         ) : (
-          <div className="rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-[28px] border border-white/70 bg-white/70 p-6 shadow-[0_16px_40px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
             <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">هتاخد إيه بالظبط؟</h2>
             <ul className="mt-4 space-y-3">
               {product.features.map((f) => (
@@ -343,7 +335,7 @@ export default function ProductDetails({
             </ul>
           </div>
         )}
-        <div className="rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+        <div className="rounded-[28px] border border-white/70 bg-white/70 p-6 shadow-[0_16px_40px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
           <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">تفاصيل المنتج</h2>
           {product.description.split("\n").map((para, i) => (
             <p key={i} className="mt-3 leading-relaxed text-secondary dark:text-slate-300">
@@ -363,7 +355,7 @@ export default function ProductDetails({
 
       {/* مميزات إضافية — بتظهر بس لو فيه included ومميزات مش مكررة فيه */}
       {extraFeatures.length > 0 && (
-        <div className="mt-8 rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+        <div className="mt-8 rounded-[28px] border border-white/70 bg-white/70 p-6 shadow-[0_16px_40px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
           <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">المميزات</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {extraFeatures.map((f) => (
@@ -384,9 +376,9 @@ export default function ProductDetails({
             {product.details.steps.items.map((step, i) => (
               <div
                 key={step}
-                className="relative rounded-[28px] border border-line bg-mist p-6 text-center shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5"
+                className="relative rounded-[28px] border border-white/70 bg-white/70 p-6 text-center shadow-[0_16px_40px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]"
               >
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary text-2xl font-extrabold text-white shadow-lg shadow-primary/25">
+                <div className="glass-icon-dark mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[#00CFF0] font-heading text-2xl font-extrabold text-white">
                   {i + 1}
                 </div>
                 <p className="mt-4 font-bold leading-relaxed text-ink dark:text-white">{step}</p>
@@ -397,7 +389,7 @@ export default function ProductDetails({
       )}
 
       {product.details?.tips && (
-        <div className="mt-8 rounded-[28px] border border-amber-200 bg-amber-50 p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-amber-500/30 dark:bg-amber-500/10">
+        <div className="mt-8 rounded-[28px] border border-amber-200/80 bg-amber-50/70 p-6 shadow-[0_16px_40px_-24px_rgba(245,158,11,0.5)] backdrop-blur-xl dark:border-amber-500/30 dark:bg-amber-500/10">
           <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">{product.details.tips.title}</h2>
           <ul className="mt-4 space-y-3">
             {product.details.tips.items.map((tip) => (
@@ -411,7 +403,7 @@ export default function ProductDetails({
       )}
 
       {/* أمثلة حقيقية من سابقة الأعمال — روابط /works بس، من غير أمثلة مخترعة */}
-      <div className="mt-12 rounded-[28px] border border-line bg-white p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+      <div className="mt-12 rounded-[28px] border border-white/70 bg-white/70 p-6 shadow-[0_16px_40px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
         <h2 className="font-heading text-xl font-extrabold text-ink dark:text-white">أمثلة من شغلنا الحقيقي</h2>
         {works.length > 0 ? (
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -419,7 +411,7 @@ export default function ProductDetails({
               <Link
                 key={work.slug}
                 href={`/works/${work.slug}`}
-                className="group rounded-[20px] border border-line bg-mist p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-white/10 dark:bg-white/5"
+                className="group rounded-[20px] border border-white/70 bg-white/60 p-5 backdrop-blur transition duration-300 motion-safe:hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_16px_36px_-20px_rgba(108,77,255,0.55)] dark:border-white/10 dark:bg-white/[0.04]"
               >
                 <span className="text-xs font-bold text-primary dark:text-violet-300">{work.category}</span>
                 <span className="mt-1.5 block font-extrabold text-ink group-hover:text-primary dark:text-white dark:group-hover:text-accent">
@@ -436,7 +428,7 @@ export default function ProductDetails({
         )}
         <Link
           href="/works"
-          className="mt-5 inline-flex items-center gap-2 rounded-full border border-primary px-5 py-2.5 font-bold text-primary transition hover:bg-primary-light dark:text-accent dark:hover:bg-white/10"
+          className="glass-icon mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-bold text-primary transition duration-300 hover:text-primary-dark dark:text-accent dark:hover:text-white"
         >
           شوف سابقة أعمالنا
         </Link>
@@ -444,21 +436,21 @@ export default function ProductDetails({
 
       {/* Product FAQ */}
       <div className="mx-auto mt-12 max-w-3xl">
-        <h2 className="text-center text-xl font-extrabold text-ink dark:text-white">أسئلة عن المنتج ده</h2>
+        <h2 className="text-center font-heading text-2xl font-extrabold text-ink dark:text-white">أسئلة عن المنتج ده</h2>
         <div className="mt-5 space-y-3">
           {product.details?.faq?.map((item) => (
-            <details key={item.q} className="rounded-[20px] border border-line bg-white p-5 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+            <details key={item.q} className="rounded-[20px] border border-white/70 bg-white/70 p-5 shadow-[0_14px_36px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
               <summary className="cursor-pointer list-none font-bold text-ink dark:text-white">{item.q}</summary>
               <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">{item.a}</p>
             </details>
           ))}
-          <details className="rounded-[20px] border border-line bg-white p-5 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+          <details className="rounded-[20px] border border-white/70 bg-white/70 p-5 shadow-[0_14px_36px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
             <summary className="cursor-pointer list-none font-bold text-ink dark:text-white">إزاي أطلب المنتج ده؟</summary>
             <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">
               اضغط على زر «اطلب دلوقتي»، املى بياناتك، وادفع بإنستاباي أو فودافون كاش، وارفع سكرين شوت التحويل. هنأكد طلبك ونبدأ التنفيذ أو نبعت لك رابط التحميل. ولو عندك سؤال قبل ما تطلب، زر «استفسر واتساب» بيفتح رسالة جاهزة فيها اسم المنتج.
             </p>
           </details>
-          <details className="rounded-[20px] border border-line bg-white p-5 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+          <details className="rounded-[20px] border border-white/70 bg-white/70 p-5 shadow-[0_14px_36px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
             <summary className="cursor-pointer list-none font-bold text-ink dark:text-white">هستلم إمتى؟</summary>
             <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">
               {product.delivery_type === "instant_download"
@@ -468,7 +460,7 @@ export default function ProductDetails({
                   : "هنبلغك بمعاد التسليم على واتساب بعد تأكيد الدفع، وهنبلغك بكل خطوة لحد ما تستلم."}
             </p>
           </details>
-          <details className="rounded-[20px] border border-line bg-white p-5 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10 dark:bg-white/5">
+          <details className="rounded-[20px] border border-white/70 bg-white/70 p-5 shadow-[0_14px_36px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
             <summary className="cursor-pointer list-none font-bold text-ink dark:text-white">أقدر أتابع طلبي؟</summary>
             <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">
               أيوه، من صفحة «تتبع طلبك» برقم الطلب ورقم موبايلك هتشوف حالة الطلب لحظة بلحظة.
@@ -491,7 +483,7 @@ export default function ProductDetails({
 
       {/* شريط طلب ثابت للموبايل — فوق شريط التنقل السفلي (ارتفاعه حوالي 65px
           + safe-area) من غير ما يغطيه، وارتفاع الشريط نفسه 56px بس */}
-      <div className="fixed inset-x-0 bottom-[calc(4.0625rem+env(safe-area-inset-bottom))] z-40 border-t border-line bg-white/95 backdrop-blur dark:border-white/10 dark:bg-night/95 md:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(4.0625rem+env(safe-area-inset-bottom))] z-40 border-t border-white/60 bg-white/80 shadow-[0_-12px_36px_-18px_rgba(108,77,255,0.5)] backdrop-blur-xl dark:border-white/10 dark:bg-night/85 md:hidden">
         <div className="flex h-14 items-center gap-2 px-3">
           <div className="shrink-0 leading-tight">
             <span className="block text-[11px] font-bold text-slate-400">السعر</span>
@@ -499,7 +491,7 @@ export default function ProductDetails({
           </div>
           <Link
             href={checkoutHref}
-            className="flex h-11 flex-1 items-center justify-center rounded-full bg-primary text-base font-extrabold text-white shadow-lg shadow-primary/25"
+            className="flex h-11 flex-1 items-center justify-center rounded-full bg-gradient-to-l from-primary to-primary-dark text-base font-extrabold text-white shadow-lg shadow-primary/35"
           >
             اطلب الآن
           </Link>

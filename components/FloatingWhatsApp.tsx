@@ -37,7 +37,7 @@ export default function FloatingWhatsApp({ whatsappNumber }: { whatsappNumber: s
   };
 
   const itemClass =
-    "flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-start transition-colors duration-200 hover:bg-primary-light/70 dark:hover:bg-white/10";
+    "flex w-full items-center gap-3 rounded-[20px] px-3 py-2.5 text-start transition-colors duration-200 hover:bg-primary-light/80 dark:hover:bg-white/10";
 
   return (
     <div ref={rootRef} className="fixed bottom-24 right-4 z-50 md:bottom-6 md:right-6">
@@ -45,7 +45,7 @@ export default function FloatingWhatsApp({ whatsappNumber }: { whatsappNumber: s
         <div
           role="menu"
           aria-label="طرق التواصل"
-          className="animate-fade-up absolute bottom-full right-0 mb-3 w-60 rounded-3xl border border-line bg-white p-2 shadow-[0_12px_36px_-12px_rgba(16,16,24,0.18)] dark:border-white/10 dark:bg-night"
+          className="glass-nav animate-fade-up absolute bottom-full right-0 mb-3 w-64 rounded-[26px] p-2"
         >
           <WhatsAppButton
             href={whatsappLink(whatsappNumber, "أهلاً Pixo، عايز أستفسر عن منتجاتكم")}
@@ -87,7 +87,7 @@ export default function FloatingWhatsApp({ whatsappNumber }: { whatsappNumber: s
         aria-label={open ? "إغلاق قائمة التواصل" : "تواصل معنا"}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex h-14 w-14 items-center justify-center glass-icon-dark rounded-full bg-primary/80 text-white transition-all duration-200 hover:bg-primary-dark/85"
+        className="glass-icon-dark flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-bl from-primary/90 to-royal/90 text-white shadow-[0_18px_40px_-14px_rgba(108,77,255,0.8)] transition-all duration-200 hover:-translate-y-0.5"
       >
         {open ? (
           <svg

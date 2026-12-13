@@ -139,7 +139,7 @@ const SECONDARY_LINKS = [
 const MAIN_LINKS = [
   { href: "/", label: "الرئيسية" },
   { href: "/works", label: "أعمالنا" },
-  { href: "/products", label: "الأسعار" },
+  { href: "/products", label: "المنتجات" },
   { href: "/about", label: "من نحن" },
 ];
 
@@ -149,9 +149,9 @@ function isActive(pathname: string, href: string) {
 }
 
 function navLinkClass(active: boolean) {
-  return `rounded-full px-3 py-1.5 text-sm font-semibold transition-colors duration-200 ${
+  return `rounded-full px-3.5 py-2 text-sm font-bold transition-colors duration-200 ${
     active
-      ? "bg-primary-light text-primary dark:bg-primary/20 dark:text-violet-200"
+      ? "bg-primary text-white shadow-md shadow-primary/30 dark:bg-primary dark:text-white"
       : "text-secondary hover:bg-primary-light/60 hover:text-ink dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
   }`;
 }
@@ -207,15 +207,15 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
     <header ref={headerRef} className="sticky top-3 z-50 mt-3 px-3 sm:px-6">
       <div className="relative mx-auto max-w-6xl" onMouseLeave={() => setServicesOpen(false)}>
         <div
-          className={`flex items-center justify-between gap-2 rounded-full border border-line bg-white/85 px-3 backdrop-blur-xl transition-shadow duration-200 sm:rounded-3xl sm:px-4 dark:border-white/10 dark:bg-night/85 ${
+          className={`glass-nav flex items-center justify-between gap-2 rounded-full px-3 transition-shadow duration-200 sm:rounded-full sm:px-4 ${
             scrolled
-              ? "py-1.5 shadow-[0_8px_28px_-12px_rgba(16,16,24,0.16)]"
-              : "py-2 shadow-[0_4px_20px_-10px_rgba(16,16,24,0.1)]"
+              ? "py-1.5 shadow-[0_22px_48px_-20px_rgba(42,22,96,0.55)]"
+              : "py-2 shadow-[0_14px_36px_-18px_rgba(42,22,96,0.4)]"
           }`}
         >
           <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Pixo — الرئيسية">
-            <Logo className="h-9 w-9" />
-            <span className="font-latin text-lg font-bold tracking-tight text-ink dark:text-white">
+            <Logo className="h-10 w-10" />
+            <span className="text-gradient font-latin text-xl font-extrabold tracking-tight">
               Pixo
             </span>
           </Link>
@@ -261,7 +261,7 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
             <WhatsAppButton
               href={ctaHref}
               source="header-cta"
-              className="hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition-colors duration-200 hover:bg-primary-dark sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-gradient-to-l from-primary to-royal px-5 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-primary/35 transition-all duration-200 hover:shadow-primary/50 sm:inline-flex"
             >
               ابدأ مشروعك
               <svg {...iconProps} className="h-4 w-4">
@@ -286,7 +286,7 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
         {/* Services dropdown — pt-2 wrapper bridges the hover gap under the bar */}
         {servicesOpen ? (
           <div className="absolute inset-x-0 top-full z-50 hidden pt-2 lg:block">
-            <div className="animate-fade-up mx-auto max-w-2xl overflow-hidden rounded-3xl border border-line bg-white/95 shadow-[0_16px_44px_-16px_rgba(16,16,24,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-night/95">
+            <div className="glass-nav animate-fade-up mx-auto max-w-2xl overflow-hidden rounded-[28px]">
               <nav className="grid grid-cols-2 gap-1 p-3" aria-label="خدماتنا">
                 {SERVICES.map((service) => (
                   <Link
@@ -295,7 +295,7 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
                     onClick={() => setServicesOpen(false)}
                     className="group flex items-start gap-3 rounded-2xl p-2.5 transition-colors duration-200 hover:bg-primary-light/70 dark:hover:bg-white/5"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center glass-icon rounded-xl text-primary dark:text-violet-200">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center glass-icon rounded-2xl text-primary dark:text-violet-200">
                       {service.icon}
                     </span>
                     <span className="min-w-0">
@@ -309,6 +309,28 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
                   </Link>
                 ))}
               </nav>
+              <Link
+                href="/ai-workforce"
+                onClick={() => setServicesOpen(false)}
+                className="group mx-3 mb-3 flex items-center gap-4 overflow-hidden rounded-3xl bg-gradient-to-l from-royal to-abyss p-3 pe-5 text-white"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/pixo-dashboard-wide.png"
+                  alt="لوحة تحكم PIXO AI Workforce"
+                  loading="lazy"
+                  className="h-16 w-28 shrink-0 rounded-2xl object-cover ring-1 ring-white/25"
+                />
+                <span className="min-w-0">
+                  <span dir="ltr" className="block text-start font-latin text-sm font-extrabold tracking-wide text-accent">
+                    PIXO AI Workforce
+                  </span>
+                  <span className="mt-0.5 block text-sm font-bold">فريقك الجديد مش بشر</span>
+                  <span className="block text-[13px] text-violet-200/85">
+                    خمسة موظفين ذكاء اصطناعي والدفع بعد التفعيل
+                  </span>
+                </span>
+              </Link>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line bg-mist/70 px-5 py-3 dark:border-white/10 dark:bg-white/5">
                 {SECONDARY_LINKS.map((link) => (
                   <Link
@@ -328,7 +350,7 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
 
       {/* Mobile panel */}
       {mobileOpen ? (
-        <div className="animate-fade-up mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-6xl overflow-x-hidden overflow-y-auto rounded-3xl border border-line bg-white/95 p-3 shadow-[0_16px_44px_-16px_rgba(16,16,24,0.18)] backdrop-blur-xl lg:hidden dark:border-white/10 dark:bg-night/95">
+        <div className="glass-nav animate-fade-up mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-6xl overflow-x-hidden overflow-y-auto rounded-[28px] p-3 lg:hidden">
           <nav className="flex flex-col" aria-label="قائمة الموبايل">
             {MAIN_LINKS.slice(0, 1).map((item) => (
               <Link
@@ -338,7 +360,7 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 className={`rounded-2xl px-3 py-2.5 text-[15px] font-bold transition-colors duration-200 ${
                   isActive(pathname, item.href)
-                    ? "bg-primary-light text-primary dark:bg-primary/20 dark:text-violet-200"
+                    ? "bg-primary text-white shadow-md shadow-primary/30 dark:bg-primary dark:text-white"
                     : "text-ink hover:bg-primary-light/60 dark:text-slate-100 dark:hover:bg-white/10"
                 }`}
               >
@@ -380,7 +402,7 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 className={`rounded-2xl px-3 py-2.5 text-[15px] font-bold transition-colors duration-200 ${
                   isActive(pathname, item.href)
-                    ? "bg-primary-light text-primary dark:bg-primary/20 dark:text-violet-200"
+                    ? "bg-primary text-white shadow-md shadow-primary/30 dark:bg-primary dark:text-white"
                     : "text-ink hover:bg-primary-light/60 dark:text-slate-100 dark:hover:bg-white/10"
                 }`}
               >
@@ -404,7 +426,7 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
             <WhatsAppButton
               href={ctaHref}
               source="header-cta"
-              className="mt-3 flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[15px] font-bold text-white transition-colors duration-200 hover:bg-primary-dark"
+              className="mt-3 flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-primary to-royal px-5 py-3.5 text-[15px] font-extrabold text-white shadow-lg shadow-primary/35"
             >
               ابدأ مشروعك
               <svg {...iconProps} className="h-4 w-4">
