@@ -365,9 +365,11 @@ export async function POST(req: Request) {
     }
   }
 
-  // Conversions API — إرسال أحداث OrderSubmitted + Purchase من السيرفر
-  // بنفس event_id بتاع المتصفح، فميتا بتلغي التكرار تلقائياً. لو التوكن
-  // مش مضبوط أو ميتا مردّتش في 2.5 ثانية، الطلب بيكمل عادي من غير تأخير.
+  // Conversions API — إرسال حدث OrderSubmitted بس من السيرفر بنفس
+  // event_id بتاع المتصفح، فميتا بتلغي التكرار تلقائياً. حدث Purchase
+  // مش بيتبعت هنا: الدفع يدوي، وبيتبعت من السيرفر لما الأدمن يؤكد الدفع
+  // ويحوّل حالة الطلب لـ paid (شوف app/api/admin/orders/[id]/route.ts).
+  // لو التوكن مش مضبوط أو ميتا مردّتش في 2.5 ثانية، الطلب بيكمل عادي.
   const eventTime = Math.floor(Date.now() / 1000);
   const eventId = `order_${order.order_number}`;
   const cookieHeader = req.headers.get("cookie") ?? "";
@@ -392,7 +394,6 @@ export async function POST(req: Request) {
   await Promise.race([
     (async () => {
       await sendCapiEvent({ ...capiBase, eventName: "OrderSubmitted" });
-      await sendCapiEvent({ ...capiBase, eventName: "Purchase" });
     })(),
     new Promise((resolve) => setTimeout(resolve, 2500)),
   ]).catch(() => undefined);
