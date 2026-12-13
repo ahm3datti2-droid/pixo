@@ -18,26 +18,26 @@ export default function ProductCard({ product }: { product: Product }) {
   const checkoutHref = `/checkout/${encodeURIComponent(product.slug)}`;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-white/70 bg-white/75 shadow-[0_10px_36px_-18px_rgba(16,16,24,0.28)] backdrop-blur-xl transition duration-300 motion-safe:hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_24px_48px_-20px_rgba(108,77,255,0.45)] dark:border-white/10 dark:bg-white/[0.06] dark:shadow-[0_10px_36px_-18px_rgba(0,0,0,0.8)] dark:hover:border-primary/50">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/70 bg-gradient-to-b from-white to-[#FBF9FF] shadow-sm transition duration-300 motion-safe:hover:-translate-y-1 hover:border-primary/35 dark:border-white/10 dark:from-white/[0.07] dark:to-white/[0.04] dark:hover:border-primary/50 sm:rounded-[24px] sm:shadow-[0_10px_36px_-18px_rgba(16,16,24,0.28)] sm:hover:shadow-[0_24px_48px_-20px_rgba(108,77,255,0.45)] sm:dark:shadow-[0_10px_36px_-18px_rgba(0,0,0,0.8)]">
       <div className="relative bg-[#F6F2FF]">
         <Link href={productHref} aria-label={product.name} className="block">
           <ProductVisual product={product} className="aspect-[4/3] w-full" />
         </Link>
         {discount > 0 && (
-          <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-gradient-to-l from-primary to-[#00CFF0] px-3 py-1 text-xs font-extrabold text-white shadow-lg shadow-primary/30">
+          <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full bg-gradient-to-l from-primary to-[#00CFF0] px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-md shadow-primary/25 sm:right-3 sm:top-3 sm:px-3 sm:py-1 sm:text-xs sm:shadow-lg sm:shadow-primary/30">
             خصم {discount}%
           </span>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         <p>
-          <span className="glass-icon inline-block rounded-full px-3 py-1 text-xs font-bold text-primary dark:text-violet-200">
+          <span className="border border-white/80 bg-gradient-to-br from-white/90 via-[#EFE9FF]/70 to-primary/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-white/20 dark:from-white/15 dark:via-primary/20 dark:to-accent/10 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold text-primary dark:text-violet-200 sm:px-3 sm:py-1 sm:text-xs">
             {product.category_name ?? "عام"}
           </span>
         </p>
 
-        <h3 className="mt-3 font-heading text-lg font-bold leading-snug text-ink dark:text-white">
+        <h3 className="mt-2.5 font-heading text-base font-bold leading-snug text-ink dark:text-white sm:mt-3 sm:text-lg">
           <Link
             href={productHref}
             className="transition-colors duration-300 hover:text-primary dark:hover:text-violet-300"
@@ -45,12 +45,12 @@ export default function ProductCard({ product }: { product: Product }) {
             {product.name}
           </Link>
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-secondary dark:text-slate-400">
+        <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-secondary dark:text-slate-400 sm:text-sm">
           {product.short_description}
         </p>
 
         <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-secondary dark:text-slate-400">
-          <span className="glass-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-primary dark:text-violet-200">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-[#EFE9FF] text-primary dark:border-white/15 dark:bg-white/10 dark:text-violet-200">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -70,9 +70,9 @@ export default function ProductCard({ product }: { product: Product }) {
             : DELIVERY_TYPE_LABELS[product.delivery_type]}
         </p>
 
-        <div className="mt-auto pt-5">
-          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 border-t border-line/80 pt-4 dark:border-white/10">
-            <span className="font-heading text-2xl font-extrabold text-ink dark:text-white">
+        <div className="mt-auto pt-4 sm:pt-5">
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 border-t border-line/80 pt-3 dark:border-white/10 sm:pt-4">
+            <span className="font-heading text-xl font-extrabold text-ink dark:text-white sm:text-2xl">
               {formatPrice(product.price)}
               {product.delivery_type === "subscription" && (
                 <span className="text-xs font-medium text-secondary dark:text-slate-400"> / شهرياً</span>
@@ -85,16 +85,16 @@ export default function ProductCard({ product }: { product: Product }) {
             )}
           </div>
 
-          <div className="mt-4 flex items-stretch gap-2.5">
+          <div className="mt-3 flex items-stretch gap-2 sm:mt-4 sm:gap-2.5">
             <Link
               href={checkoutHref}
-              className="flex flex-1 items-center justify-center rounded-full bg-gradient-to-l from-primary to-primary-dark px-4 py-3 text-center text-sm font-extrabold text-white shadow-lg shadow-primary/30 transition duration-300 hover:shadow-primary/45 hover:brightness-110"
+              className="flex flex-1 items-center justify-center rounded-full bg-gradient-to-l from-primary to-primary-dark px-3 py-2.5 text-center text-sm font-extrabold text-white shadow-md shadow-primary/25 transition duration-300 hover:shadow-primary/45 hover:brightness-110 sm:px-4 sm:py-3 sm:shadow-lg sm:shadow-primary/30"
             >
               اطلب الآن
             </Link>
             <Link
               href={productHref}
-              className="glass-icon flex items-center justify-center rounded-full px-4 py-3 text-center text-sm font-extrabold text-primary transition duration-300 hover:text-primary-dark dark:text-violet-200 dark:hover:text-white"
+              className="border border-white/80 bg-gradient-to-br from-white/90 via-[#EFE9FF]/70 to-primary/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-white/20 dark:from-white/15 dark:via-primary/20 dark:to-accent/10 flex items-center justify-center rounded-full px-3 py-2.5 text-center text-sm font-extrabold text-primary transition duration-300 hover:text-primary-dark dark:text-violet-200 dark:hover:text-white sm:px-4 sm:py-3"
             >
               التفاصيل
             </Link>

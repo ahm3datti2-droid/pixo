@@ -39,11 +39,11 @@ export default function HeroScene({
       {/* توهجات خلفية */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-6 top-6 h-72 rounded-full bg-primary/35 blur-3xl"
+        className="pointer-events-none absolute -inset-x-6 top-6 h-72 rounded-full bg-primary/35 blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 start-0 h-48 w-48 rounded-full bg-accent/25 blur-3xl"
+        className="pointer-events-none absolute -bottom-10 start-0 h-48 w-48 rounded-full bg-accent/25 blur-2xl"
       />
       <PixelCluster className="absolute -top-8 start-1 z-20 sm:-start-4" />
       <PixelCluster className="absolute -bottom-6 end-2 z-0 hidden opacity-70 sm:grid" />
@@ -66,7 +66,7 @@ export default function HeroScene({
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/pixo-dashboard-wide.png"
+          src="/images/pixo-dashboard-wide.jpg"
           alt="لوحة تحكم PIXO AI Workforce وفريق الموظفين الأذكياء"
           width={1920}
           height={1080}

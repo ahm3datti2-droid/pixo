@@ -17,7 +17,7 @@ const iconProps = {
   strokeWidth: 2,
   strokeLinecap: "round",
   strokeLinejoin: "round",
-  className: "h-6 w-6",
+  className: "h-5 w-5",
   "aria-hidden": true,
 } as const;
 
@@ -79,24 +79,24 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="التنقل السريع"
-      className="fixed inset-x-3 bottom-3 z-40 pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 md:hidden"
     >
-      <div className="glass-nav mx-auto flex max-w-md items-stretch overflow-hidden rounded-full px-1.5 py-1">
+      <div className="glass-nav mx-auto flex max-w-md items-stretch overflow-hidden rounded-full px-1 py-1">
         {ITEMS.map((item) => {
           const active = !item.external && isActive(pathname, item.href);
-          const classes = `flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-bold transition-all duration-200 ${
+          const classes = `flex min-w-0 flex-1 flex-col items-center gap-0.5 py-1.5 text-[11px] font-bold leading-none transition-all duration-200 ${
             active ? "text-white" : "text-secondary dark:text-slate-300"
           }`;
           const inner = (
             <>
               <span
-                className={`rounded-full px-4 py-1 transition-all duration-200 ${
+                className={`rounded-full px-3.5 py-1 transition-all duration-200 ${
                   active ? "bg-gradient-to-l from-primary to-royal shadow-md shadow-primary/40" : ""
                 }`}
               >
                 {item.icon}
               </span>
-              <span className={active ? "text-primary dark:text-violet-200" : ""}>{item.label}</span>
+              <span className={`max-w-full truncate ${active ? "text-primary dark:text-violet-200" : ""}`}>{item.label}</span>
             </>
           );
           return item.external ? (

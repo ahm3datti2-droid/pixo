@@ -83,25 +83,25 @@ const EXAMPLE_ROWS = [
 
 export default function AnalyticsSection() {
   return (
-    <section className="bg-white py-24 dark:bg-night sm:py-32">
+    <section className="bg-white py-16 dark:bg-night sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-bold text-primary dark:text-violet-300">متابعة وتقارير</p>
           <h2 className="mt-3 font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white sm:text-5xl sm:leading-snug">
             شوف شغلك بالأرقام
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-secondary dark:text-slate-400">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-secondary dark:text-slate-400 sm:text-lg">
             بنتابع معاك أداء شغلك خطوة بخطوة، عشان تبقى عارف كل حاجة ماشية إزاي.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="mt-10 grid items-center gap-8 sm:mt-14 sm:gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal className="order-2 lg:order-1">
             <ul className="grid gap-4 sm:grid-cols-2">
               {FEATURES.map((feature) => (
                 <li
                   key={feature.title}
-                  className="rounded-3xl border border-line bg-mist/60 p-6 dark:border-white/10 dark:bg-white/[0.03]"
+                  className="rounded-3xl border border-line bg-mist/60 p-5 dark:border-white/10 dark:bg-white/[0.03] sm:p-6"
                 >
                   <span className="flex h-11 w-11 items-center justify-center glass-icon rounded-2xl text-primary dark:text-violet-200">
                     {feature.icon}
@@ -114,16 +114,16 @@ export default function AnalyticsSection() {
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3">
               <Link
                 href="/consultation"
-                className="inline-flex items-center rounded-full bg-primary px-8 py-4 font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-[#5135E8]"
+                className="inline-flex items-center rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-primary/20 transition hover:bg-[#5135E8] sm:px-8 sm:py-4 sm:text-base"
               >
                 احصل على استشارة مجانية
               </Link>
               <Link
                 href={`/products/${encodeURIComponent("باقة-تسويق-professional")}`}
-                className="inline-flex items-center rounded-full border border-line bg-white px-8 py-4 font-bold text-ink transition hover:border-primary/50 hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-200"
+                className="inline-flex items-center rounded-full border border-line bg-white px-6 py-3.5 text-sm font-bold text-ink transition hover:border-primary/50 hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-200 sm:px-8 sm:py-4 sm:text-base"
               >
                 شوف باقات التسويق
               </Link>
@@ -134,29 +134,30 @@ export default function AnalyticsSection() {
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-16 end-[-6%] h-64 w-64 rounded-full bg-primary-light/80 blur-3xl dark:bg-primary/10"
+                className="pointer-events-none absolute -top-10 end-0 h-44 w-44 rounded-full bg-primary-light/80 blur-2xl dark:bg-primary/10 sm:-top-16 sm:end-[-6%] sm:h-64 sm:w-64"
               />
-              <div className="relative rounded-[28px] border border-line bg-white p-2 shadow-xl shadow-primary/10 dark:border-white/10 dark:bg-white/5">
+              <div className="relative rounded-[24px] border border-line bg-white p-1.5 shadow-lg shadow-primary/10 dark:border-white/10 dark:bg-white/5 sm:rounded-[28px] sm:p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/pixo-dashboard-wide.png"
+                  src="/images/pixo-dashboard-wide.jpg"
                   alt="لوحة تحكم Pixo لمتابعة الأداء والتقارير"
-                  width={1920}
-                  height={1080}
+                  width={1600}
+                  height={900}
                   loading="lazy"
-                  className="aspect-video w-full rounded-[20px] bg-mist object-cover"
+                  decoding="async"
+                  className="aspect-video w-full rounded-[18px] bg-mist object-cover sm:rounded-[20px]"
                 />
               </div>
 
-              <div className="relative z-10 mx-4 -mt-12 rounded-[24px] border border-line bg-white p-6 shadow-xl shadow-primary/10 dark:border-white/10 dark:bg-night sm:mx-8 sm:p-7">
+              <div className="relative z-10 mx-3 -mt-10 rounded-[22px] border border-line bg-white p-5 shadow-lg shadow-primary/10 dark:border-white/10 dark:bg-night sm:mx-8 sm:-mt-12 sm:rounded-[24px] sm:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="font-heading text-lg font-bold text-ink dark:text-white">نظرة على الأداء</h3>
-                  <span className="rounded-full bg-primary-light px-3 py-1 text-xs font-bold text-primary dark:bg-primary/15 dark:text-violet-200">
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-primary-light px-2.5 py-0.5 text-[11px] font-bold text-primary dark:bg-primary/15 dark:text-violet-200 sm:px-3 sm:py-1 sm:text-xs">
                     مثال توضيحي
                   </span>
                 </div>
 
-                <div className="mt-7 space-y-6">
+                <div className="mt-5 space-y-5 sm:mt-7 sm:space-y-6">
                   {EXAMPLE_ROWS.map((row) => (
                     <div key={row.label}>
                       <p className="text-sm font-bold text-secondary dark:text-slate-300">{row.label}</p>
@@ -170,7 +171,7 @@ export default function AnalyticsSection() {
                   ))}
                 </div>
 
-                <p className="mt-7 border-t border-line pt-5 text-sm leading-relaxed text-secondary dark:border-white/10 dark:text-slate-400">
+                <p className="mt-5 border-t border-line pt-4 sm:mt-7 sm:pt-5 text-sm leading-relaxed text-secondary dark:border-white/10 dark:text-slate-400">
                   الشكل ده توضيحي بس، وأرقام شغلك الحقيقية بتوصلك في تقاريرك.
                 </p>
               </div>

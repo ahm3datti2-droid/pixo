@@ -19,7 +19,7 @@ const OWN_HOSTS = new Set(["telkebir.com", "ismailiahub.com", "urbano1.app", "pi
 const PIXO_OWN_ENTRY: PortfolioItem = {
   id: "work-pixo-own",
   title: "Pixo — متجر الحلول الرقمية",
-  image_url: "/images/pixo-dashboard-wide.png",
+  image_url: "/images/pixo-dashboard-wide.jpg",
   link: "https://www.pixoeg.store",
   category: "منصة بيع خدمات رقمية وحلول ذكاء اصطناعي",
   sort_order: 0,
@@ -89,23 +89,23 @@ function SectionHeader({
   onDark?: boolean;
 }) {
   return (
-    <div className="mb-12 text-center">
+    <div className="mb-8 text-center sm:mb-12">
       <p
-        className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold ${
-          onDark ? "glass-icon-dark text-violet-100" : "glass-icon text-primary dark:text-violet-200"
-        }`}
+        className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold sm:px-4 sm:py-1.5 sm:text-sm ${
+          onDark ? "border border-white/25 bg-gradient-to-br from-white/20 via-primary/25 to-accent/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] text-violet-100" : "border border-white/80 bg-gradient-to-br from-white/90 via-[#EFE9FF]/70 to-primary/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-white/20 dark:from-white/15 dark:via-primary/20 dark:to-accent/10 text-primary dark:text-violet-200"
+        }}`}
       >
         <span aria-hidden="true" className="h-2 w-2 rounded-[2px] bg-accent" />
         {eyebrow}
       </p>
       <h2
-        className={`mt-5 font-heading text-4xl font-extrabold leading-tight sm:text-5xl ${
+        className={`mt-4 font-heading text-[28px] font-extrabold leading-[1.3] text-balance sm:mt-5 sm:text-5xl sm:leading-tight ${
           onDark ? "text-white" : "text-ink dark:text-white"
         }`}
       >
         {title}
         <span
-          className={`ms-3 align-middle font-sans text-base font-bold ${
+          className={`ms-2 align-middle font-sans text-sm font-bold sm:ms-3 sm:text-base ${
             onDark ? "text-accent" : "text-primary dark:text-accent"
           }`}
         >
@@ -114,7 +114,7 @@ function SectionHeader({
       </h2>
       {subtitle ? (
         <p
-          className={`mx-auto mt-4 max-w-2xl leading-relaxed ${
+          className={`mx-auto mt-3 max-w-2xl text-sm leading-relaxed sm:mt-4 sm:text-base ${
             onDark ? "text-slate-300" : "text-secondary dark:text-slate-400"
           }`}
         >
@@ -126,11 +126,11 @@ function SectionHeader({
 }
 
 const BTN_BASE =
-  "inline-flex items-center justify-center gap-1.5 rounded-2xl px-5 py-3 text-sm font-bold transition-all duration-300 motion-safe:hover:-translate-y-0.5";
-const BTN_VISIT = `${BTN_BASE} bg-gradient-to-l from-primary to-primary-dark text-white shadow-lg shadow-primary/30 hover:shadow-primary/45`;
+  "inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold transition-all duration-300 motion-safe:hover:-translate-y-0.5 sm:rounded-2xl sm:px-5 sm:py-3";
+const BTN_VISIT = `${BTN_BASE} bg-gradient-to-l from-primary to-primary-dark text-white shadow-md shadow-primary/25 sm:shadow-lg sm:shadow-primary/30 hover:shadow-primary/45`;
 const BTN_DETAILS_LIGHT = `${BTN_BASE} border border-line bg-white text-ink hover:border-primary hover:text-primary dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-200`;
-const BTN_DETAILS_DARK = `${BTN_BASE} border border-white/25 bg-white/5 text-white backdrop-blur hover:border-accent hover:text-accent`;
-const BTN_WHATSAPP = `${BTN_BASE} bg-[#25D366] text-white shadow-lg shadow-green-500/25 hover:brightness-95`;
+const BTN_DETAILS_DARK = `${BTN_BASE} border border-white/25 bg-gradient-to-br from-white/15 to-white/5 text-white hover:border-accent hover:text-accent`;
+const BTN_WHATSAPP = `${BTN_BASE} bg-[#25D366] text-white shadow-md shadow-green-500/20 sm:shadow-lg sm:shadow-green-500/25 hover:brightness-95`;
 
 function ExternalIcon() {
   return (
@@ -169,16 +169,16 @@ function WorkCard({
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-[28px] border transition-all duration-300 motion-safe:hover:-translate-y-1.5 ${
+      className={`group flex h-full flex-col overflow-hidden rounded-3xl border transition-all duration-300 motion-safe:hover:-translate-y-1.5 ${
         onDark
-          ? "border-white/12 bg-white/[0.06] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur hover:border-accent/40 hover:shadow-[0_30px_70px_-28px_rgba(108,77,255,0.65)]"
-          : "border-line bg-white shadow-[0_4px_30px_-10px_rgba(26,26,46,0.10)] hover:border-primary/35 hover:shadow-[0_28px_60px_-24px_rgba(108,77,255,0.45)] dark:border-white/10 dark:bg-white/5 dark:hover:border-violet-300/40"
+          ? "border-white/12 bg-gradient-to-b from-white/[0.09] to-white/[0.04] shadow-md shadow-black/30 hover:border-accent/40 sm:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)] sm:hover:shadow-[0_30px_70px_-28px_rgba(108,77,255,0.65)]"
+          : "border-line bg-white shadow-sm hover:border-primary/35 dark:border-white/10 dark:bg-white/5 dark:hover:border-violet-300/40 sm:shadow-[0_4px_30px_-10px_rgba(26,26,46,0.10)] sm:hover:shadow-[0_28px_60px_-24px_rgba(108,77,255,0.45)]"
       }`}
     >
       {/* إطار متصفح حوالين الغلاف الحقيقي — الصورة هي البطل */}
       <div className={onDark ? "bg-night/60" : "bg-mist dark:bg-white/5"}>
         <div
-          className={`flex items-center gap-3 border-b px-4 py-3 ${
+          className={`flex items-center gap-2 border-b px-3 py-2 sm:gap-3 sm:px-4 sm:py-3 ${
             onDark ? "border-white/10" : "border-line dark:border-white/10"
           }`}
         >
@@ -190,7 +190,7 @@ function WorkCard({
           {host ? (
             <span
               dir="ltr"
-              className={`mx-auto max-w-full truncate rounded-full px-4 py-1 text-xs font-semibold ${
+              className={`mx-auto max-w-full truncate rounded-full px-3 py-0.5 text-[11px] sm:px-4 sm:py-1 sm:text-xs font-semibold ${
                 onDark
                   ? "bg-white/10 text-slate-200"
                   : "bg-white text-secondary shadow-sm dark:bg-white/10 dark:text-slate-300"
@@ -199,13 +199,13 @@ function WorkCard({
               {host}
             </span>
           ) : stoppedStudy ? (
-            <span className="mx-auto rounded-full bg-amber-100 px-4 py-1 text-xs font-bold text-amber-800 dark:bg-amber-500/15 dark:text-amber-200">
+            <span className="mx-auto rounded-full bg-amber-100 px-3 py-0.5 text-[11px] sm:px-4 sm:py-1 sm:text-xs font-bold text-amber-800 dark:bg-amber-500/15 dark:text-amber-200">
               مشروع متوقف حالياً
             </span>
           ) : (
             <span className="mx-auto" />
           )}
-          <span aria-hidden="true" className="w-10 shrink-0" />
+          <span aria-hidden="true" className="w-8 shrink-0 sm:w-10" />
         </div>
 
         <div className="relative overflow-hidden">
@@ -215,41 +215,44 @@ function WorkCard({
               src={item.image_url}
               alt={item.title}
               loading="lazy"
+              decoding="async"
+              width={960}
+              height={600}
               className="aspect-[16/10] w-full object-contain transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="flex aspect-[16/10] w-full items-center justify-center bg-gradient-to-br from-primary to-accent font-heading text-6xl font-extrabold text-white">
+            <div className="flex aspect-[16/10] w-full items-center justify-center bg-gradient-to-br from-primary to-accent font-heading text-5xl font-extrabold sm:text-6xl text-white">
               {item.title.trim().charAt(0)}
             </div>
           )}
           {ownBadge && (
-            <span className="glass-icon-dark absolute start-4 top-4 rounded-full px-3 py-1.5 text-xs font-bold text-white">
+            <span className="absolute start-3 top-3 rounded-full border border-white/25 bg-[#17102e]/85 px-2.5 py-1 text-[11px] font-bold text-white sm:start-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-xs">
               مشروع خاص بـ Pixo
             </span>
           )}
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex flex-1 flex-col p-4 sm:p-6">
         {item.category && (
           <p
-            className={`inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ${
-              onDark ? "glass-icon-dark text-violet-100" : "glass-icon text-primary dark:text-violet-200"
-            }`}
+            className={`inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold sm:gap-2 sm:px-3 sm:py-1 sm:text-xs ${
+              onDark ? "border border-white/25 bg-gradient-to-br from-white/20 via-primary/25 to-accent/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] text-violet-100" : "border border-white/80 bg-gradient-to-br from-white/90 via-[#EFE9FF]/70 to-primary/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-white/20 dark:from-white/15 dark:via-primary/20 dark:to-accent/10 text-primary dark:text-violet-200"
+            }}`}
           >
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
             {item.category}
           </p>
         )}
         <h3
-          className={`mt-3.5 font-heading text-2xl font-extrabold leading-snug ${
+          className={`mt-3 font-heading text-xl font-extrabold leading-snug sm:text-2xl ${
             onDark ? "text-white" : "text-ink dark:text-white"
           }`}
         >
           {item.title}
         </h3>
 
-        <div className="mt-auto flex flex-wrap gap-2.5 pt-6">
+        <div className="mt-auto flex flex-wrap gap-2 pt-4 sm:gap-2.5 sm:pt-6">
           {item.link && !stoppedStudy && (
             <a href={item.link} target="_blank" rel="noopener noreferrer" className={BTN_VISIT}>
               زيارة المشروع
@@ -326,30 +329,30 @@ export default function WorksExplorer({
       {/* هيرو داكن جريء */}
       <section className="relative overflow-hidden bg-night">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-40 start-1/4 h-96 w-96 rounded-full bg-primary/35 blur-[120px]" />
-          <div className="absolute -bottom-48 end-0 h-96 w-96 rounded-full bg-accent/20 blur-[130px]" />
+          <div className="absolute -top-24 start-1/4 h-56 w-56 rounded-full bg-primary/35 blur-[70px] sm:-top-40 sm:h-96 sm:w-96 sm:blur-[120px]" />
+          <div className="absolute -bottom-28 end-0 h-56 w-56 rounded-full bg-accent/20 blur-[80px] sm:-bottom-48 sm:h-96 sm:w-96 sm:blur-[130px]" />
           <div className="absolute inset-0 bg-gradient-to-b from-primary/15 via-transparent to-night" />
         </div>
         <PixelMotif className="absolute end-6 top-10 hidden opacity-80 sm:grid lg:end-16" />
         <PixelMotif className="absolute bottom-12 start-6 hidden rotate-180 opacity-50 lg:grid lg:start-16" />
 
-        <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pb-20 sm:pt-24">
-          <p className="glass-icon-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-violet-100">
+        <div className="relative mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 sm:pb-20 sm:pt-24">
+          <p className="border border-white/25 bg-gradient-to-br from-white/20 via-primary/25 to-accent/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold text-violet-100 sm:px-4 sm:py-1.5 sm:text-sm">
             <span aria-hidden="true" className="h-2 w-2 rounded-[2px] bg-accent" />
             سابقة أعمالنا
           </p>
-          <h1 className="mx-auto mt-6 max-w-3xl font-heading text-5xl font-extrabold leading-[1.15] text-white sm:text-6xl lg:text-7xl">
+          <h1 className="mx-auto mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-[1.3] text-balance text-white sm:mt-6 sm:text-6xl sm:leading-[1.15] lg:text-7xl">
             شغلنا{" "}
-            <span className="bg-gradient-to-l from-accent via-violet-300 to-primary bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-l from-accent via-violet-300 to-primary bg-clip-text text-transparent sm:inline">
               بيتكلم عننا
             </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-300 sm:mt-6 sm:text-lg">
             {total} مشروع منشور تقدر تشوفه بنفسك دلوقتي: {clientProjects.length} مشروع سلّمناه
             لعملائنا، و{ownProjects.length} مشروع خاص بينا بنشغّله كل يوم.
           </p>
 
-          <div className="mx-auto mt-10 flex max-w-2xl flex-wrap items-stretch justify-center gap-3">
+          <div className="mx-auto mt-7 grid max-w-xl grid-cols-3 items-stretch gap-2 sm:mt-10 sm:flex sm:max-w-2xl sm:justify-center sm:gap-3">
             {[
               { value: total, label: "مشروع منشور" },
               { value: clientProjects.length, label: "مشروع عملاء" },
@@ -357,10 +360,10 @@ export default function WorksExplorer({
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="glass-icon-dark min-w-36 flex-1 rounded-3xl px-5 py-4 sm:flex-none sm:px-8"
+                className="border border-white/25 bg-gradient-to-br from-white/20 via-primary/25 to-accent/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] rounded-2xl px-2 py-3 sm:flex-none sm:rounded-3xl sm:px-8 sm:py-4"
               >
-                <p className="font-heading text-3xl font-extrabold text-white">{stat.value}</p>
-                <p className="mt-1 text-sm font-semibold text-slate-300">{stat.label}</p>
+                <p className="font-heading text-xl font-extrabold leading-none text-white sm:text-3xl">{stat.value}</p>
+                <p className="mt-1.5 text-[11px] font-semibold leading-tight text-slate-300 sm:mt-1 sm:text-sm">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -369,7 +372,7 @@ export default function WorksExplorer({
 
       {/* مشاريع العملاء + الفلاتر */}
       {showClients && (
-        <section className="bg-mist py-16 dark:bg-night sm:py-24">
+        <section className="bg-mist py-14 dark:bg-night sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <SectionHeader
               eyebrow="شغل سلّمناه"
@@ -379,7 +382,7 @@ export default function WorksExplorer({
             />
 
             <div
-              className="mb-12 flex flex-wrap items-center justify-center gap-2"
+              className="-mx-4 mb-8 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mb-12 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0"
               role="group"
               aria-label="فلترة المشاريع حسب التصنيف"
             >
@@ -391,10 +394,10 @@ export default function WorksExplorer({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setActiveFilter(key)}
-                    className={`rounded-full px-5 py-2.5 text-sm font-bold transition-all duration-300 motion-safe:hover:-translate-y-0.5 ${
+                    className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-bold transition-all duration-300 motion-safe:hover:-translate-y-0.5 sm:px-5 sm:py-2.5 sm:text-sm ${
                       active
-                        ? "border border-transparent bg-gradient-to-l from-primary to-primary-dark text-white shadow-lg shadow-primary/35"
-                        : "glass-icon text-ink hover:text-primary dark:text-white dark:hover:text-violet-200"
+                        ? "border border-transparent bg-gradient-to-l from-primary to-primary-dark text-white shadow-md shadow-primary/30 sm:shadow-lg sm:shadow-primary/35"
+                        : "border border-white/80 bg-gradient-to-br from-white/90 via-[#EFE9FF]/70 to-primary/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-white/20 dark:from-white/15 dark:via-primary/20 dark:to-accent/10 text-ink hover:text-primary dark:text-white dark:hover:text-violet-200"
                     }`}
                   >
                     {label}
@@ -407,8 +410,8 @@ export default function WorksExplorer({
             </div>
 
             {visibleClients.length === 0 ? (
-              <div className="rounded-[28px] border border-dashed border-line bg-white p-10 text-center dark:border-white/15 dark:bg-white/5">
-                <p className="font-heading text-xl font-extrabold text-ink dark:text-white">
+              <div className="rounded-3xl border border-dashed border-line bg-white p-6 text-center dark:border-white/15 dark:bg-white/5 sm:p-10">
+                <p className="font-heading text-lg font-extrabold text-ink dark:text-white sm:text-xl">
                   مفيش مشاريع في التصنيف ده لسه
                 </p>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-secondary dark:text-slate-400">
@@ -429,7 +432,7 @@ export default function WorksExplorer({
                 </div>
               </div>
             ) : (
-              <div className="grid gap-7 md:grid-cols-2">
+              <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:gap-7">
                 {visibleClients.map((item, i) => (
                   <div
                     key={`${activeFilter}-${item.id}`}
@@ -446,16 +449,16 @@ export default function WorksExplorer({
       )}
 
       {/* مشاريع Pixo الخاصة — شريط داكن، ودايماً ظاهرة */}
-      <section className="relative overflow-hidden bg-night py-16 sm:py-24">
+      <section className="relative overflow-hidden bg-night py-14 sm:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-32 end-1/4 h-80 w-80 rounded-full bg-primary/30 blur-[110px]" />
-          <div className="absolute -bottom-40 start-0 h-80 w-80 rounded-full bg-accent/15 blur-[120px]" />
+          <div className="absolute -top-20 end-1/4 h-52 w-52 rounded-full bg-primary/30 blur-[70px] sm:-top-32 sm:h-80 sm:w-80 sm:blur-[110px]" />
+          <div className="absolute -bottom-24 start-0 h-52 w-52 rounded-full bg-accent/15 blur-[80px] sm:-bottom-40 sm:h-80 sm:w-80 sm:blur-[120px]" />
         </div>
         <PixelMotif className="absolute start-6 top-10 hidden opacity-60 lg:grid lg:start-16" />
 
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           {activeFilter === "own" && (
-            <div className="mb-12 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="فلترة المشاريع حسب التصنيف">
+            <div className="-mx-4 mb-8 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mb-12 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label="فلترة المشاريع حسب التصنيف">
               {filters.map(({ key, label, count }) => {
                 const active = activeFilter === key;
                 return (
@@ -464,10 +467,10 @@ export default function WorksExplorer({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setActiveFilter(key)}
-                    className={`rounded-full px-5 py-2.5 text-sm font-bold transition-all duration-300 motion-safe:hover:-translate-y-0.5 ${
+                    className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-bold transition-all duration-300 motion-safe:hover:-translate-y-0.5 sm:px-5 sm:py-2.5 sm:text-sm ${
                       active
-                        ? "border border-transparent bg-gradient-to-l from-primary to-primary-dark text-white shadow-lg shadow-primary/35"
-                        : "glass-icon-dark text-white hover:text-accent"
+                        ? "border border-transparent bg-gradient-to-l from-primary to-primary-dark text-white shadow-md shadow-primary/30 sm:shadow-lg sm:shadow-primary/35"
+                        : "border border-white/25 bg-gradient-to-br from-white/20 via-primary/25 to-accent/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] text-white hover:text-accent"
                     }`}
                   >
                     {label}
@@ -487,7 +490,7 @@ export default function WorksExplorer({
             count={ownProjects.length}
             subtitle="منصات وخدمات بنملكها وبنشغّلها بنفسنا كل يوم، بنفس الأدوات والجودة اللي بنسلّمها لعملائنا"
           />
-          <div className="grid gap-7 md:grid-cols-2">
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:gap-7">
             {ownProjects.map((item, i) => (
               <Reveal key={item.id} delay={(i % 2) * 80} className="h-full">
                 <WorkCard item={item} whatsappNumber={whatsappNumber} ownBadge onDark />
@@ -496,19 +499,19 @@ export default function WorksExplorer({
           </div>
 
           {/* دعوة أخيرة */}
-          <Reveal className="mt-16">
-            <div className="glass-icon-dark relative overflow-hidden rounded-[32px] px-6 py-10 text-center sm:px-10">
+          <Reveal className="mt-10 sm:mt-16">
+            <div className="border border-white/25 bg-gradient-to-br from-white/20 via-primary/25 to-accent/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] relative overflow-hidden rounded-3xl px-5 py-8 text-center sm:rounded-[32px] sm:px-10 sm:py-10">
               <PixelMotif className="absolute end-6 top-6 hidden opacity-70 sm:grid" />
-              <h2 className="font-heading text-3xl font-extrabold leading-snug text-white sm:text-4xl">
+              <h2 className="font-heading text-2xl font-extrabold leading-snug text-balance text-white sm:text-4xl">
                 عايز مشروعك يكون اللي جاي؟
               </h2>
-              <p className="mx-auto mt-3 max-w-xl leading-relaxed text-slate-300">
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
                 قولنا فكرتك على واتساب، وهنقولك أنسب حل ليها وسعره بوضوح قبل ما تبدأ.
               </p>
               <WhatsAppButton
                 href={whatsappLink(whatsappNumber, "أهلاً Pixo، عايز أعمل مشروع جديد")}
                 source="works-cta"
-                className={`${BTN_WHATSAPP} mt-7 px-8 py-3.5 text-base`}
+                className={`${BTN_WHATSAPP} mt-6 px-6 py-3 text-sm sm:mt-7 sm:px-8 sm:py-3.5 sm:text-base`}
               >
                 كلمنا واتساب
               </WhatsAppButton>
