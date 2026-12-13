@@ -35,7 +35,7 @@ const ITEMS: NavItem[] = [
   },
   {
     href: "/products",
-    label: "المنتجات",
+    label: "خدماتنا",
     icon: (
       <svg {...iconProps}>
         <path d="M4 4h7v7H4z" />
@@ -57,12 +57,12 @@ const ITEMS: NavItem[] = [
     ),
   },
   {
-    href: "https://wa.me/201117543009",
-    label: "واتساب",
-    external: true,
+    href: "/about",
+    label: "من نحن",
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6 text-[#25D366]" aria-hidden="true">
-        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z" />
+      <svg {...iconProps}>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" />
       </svg>
     ),
   },
@@ -79,19 +79,19 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="التنقل السريع"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_-12px_rgba(20,20,25,0.15)] backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-night/85"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_-12px_rgba(16,16,24,0.12)] backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-night/85"
     >
-      <div className="mx-auto flex max-w-md items-stretch">
+      <div className="mx-auto flex max-w-md items-stretch overflow-hidden">
         {ITEMS.map((item) => {
           const active = !item.external && isActive(pathname, item.href);
-          const classes = `flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-bold transition-all duration-300 ${
+          const classes = `flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-bold transition-all duration-200 ${
             active ? "text-primary dark:text-violet-200" : "text-secondary dark:text-slate-400"
           }`;
           const inner = (
             <>
               <span
-                className={`rounded-full px-4 py-1 transition-all duration-300 ${
-                  active ? "bg-primary-light dark:bg-primary/25" : ""
+                className={`rounded-full px-4 py-1 transition-all duration-200 ${
+                  active ? "glass-icon" : ""
                 }`}
               >
                 {item.icon}

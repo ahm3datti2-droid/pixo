@@ -1,200 +1,140 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { formatPrice } from "@/lib/utils";
 
 /**
- * شبكة خدمات بسيطة وموحّدة: 6 كروت بنفس الشكل، كل كارت بصورة بانر المنتج فوق.
- * الأسعار والروابط والصور جاية من الكتالوج الحقيقي (بتتمرر من الصفحة) —
- * لو منتج مش موجود، السعر بيختفي والرابط بيروح لصفحة المنتجات.
+ * خدماتنا: 6 كروت صغيرة أنيقة، أيقونة في مربع بنفسجي فاتح ووصف سطرين.
+ * من غير صور ولا أسعار — الروابط بتتحسب في الصفحة من الكتالوج الحقيقي
+ * وبتتمرر هنا جاهزة.
  */
-export interface ServiceLink {
-  price: number;
-  href: string;
-  /** صورة بانر المنتج من الكتالوج — لو مش موجودة بيظهر هيدر بالأيقونة بدلها */
-  image?: string | null;
-}
-
 export interface ServicesBentoProps {
-  /** كارت الذكاء الاصطناعي: سعره من منتج الكتالوج pixo-ai-workforce، ورابطه لصفحة /ai-workforce */
-  ai: ServiceLink | null;
-  store: ServiceLink | null;
-  web: ServiceLink | null;
-  marketing: ServiceLink | null;
-  branding: ServiceLink | null;
-  systems: ServiceLink | null;
+  web: string;
+  store: string;
+  ai: string;
+  marketing: string;
+  branding: string;
+  systems: string;
 }
 
-interface ServiceCard {
-  ar: string;
-  en: string;
+interface Service {
+  number: string;
+  title: string;
   desc: string;
   icon: string;
-  service: ServiceLink | null;
-  fallbackHref: string;
+  href: string;
 }
 
-export default function ServicesBento({ ai, store, web, marketing, branding, systems }: ServicesBentoProps) {
-  const cards: ServiceCard[] = [
+function ArrowIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5"
+    >
+      <path d="M19 12H5" />
+      <path d="m12 19-7-7 7-7" />
+    </svg>
+  );
+}
+
+export default function ServicesBento({ web, store, ai, marketing, branding, systems }: ServicesBentoProps) {
+  const services: Service[] = [
     {
-      ar: "حلول ذكاء اصطناعي",
-      en: "AI Solutions",
-      desc: "فريق موظفين بالذكاء الاصطناعي يرد على عملائك ويتابع مبيعاتك على مدار الساعة.",
-      icon: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z",
-      service: ai,
-      fallbackHref: "/ai-workforce",
+      number: "01",
+      title: "تصميم وتطوير المواقع",
+      desc: "موقع احترافي سريع يعرض شغلك بوضوح ويحوّل الزوار لعملاء.",
+      icon: "M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 8h16M7 5.5h.01M10 5.5h.01",
+      href: web,
     },
     {
-      ar: "متاجر إلكترونية",
-      en: "E-commerce",
+      number: "02",
+      title: "المتاجر الإلكترونية",
       desc: "متجر كامل بمنتجاتك وأسعارك، والعميل يطلب بضغطة واحدة على واتساب.",
-      icon: "M5 8h14l-1.2 12H6.2L5 8zM9 10V6a3 3 0 0 1 6 0v4",
-      service: store,
-      fallbackHref: "/products",
+      icon: "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0",
+      href: store,
     },
     {
-      ar: "تطوير مواقع",
-      en: "Web Development",
-      desc: "موقع احترافي سريع يعرض شغلك ويحوّل الزوار لعملاء، جاهز في أيام مش شهور.",
-      icon: "M3 4h18v12H3zM8 20h8M12 16v4",
-      service: web,
-      fallbackHref: "/products",
+      number: "03",
+      title: "أنظمة الذكاء الاصطناعي",
+      desc: "موظفين بالذكاء الاصطناعي يردوا على عملائك ويتابعوا شغلك على مدار الساعة.",
+      icon: "M12 8V4H8M4 8h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM2 14h2M20 14h2M15 13v2M9 13v2",
+      href: ai,
     },
     {
-      ar: "تسويق رقمي",
-      en: "Digital Marketing",
-      desc: "محتوى وحملات إعلانية مدروسة توصّل بيزنسك للعملاء الصح وتزوّد مبيعاتك.",
+      number: "04",
+      title: "التسويق الرقمي",
+      desc: "محتوى وحملات مدروسة توصل لعميلك الصح وتزوّد مبيعاتك بثبات.",
       icon: "m3 11 18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6",
-      service: marketing,
-      fallbackHref: "/products",
+      href: marketing,
     },
     {
-      ar: "هوية بصرية",
-      en: "Branding",
-      desc: "لوجو وهوية كاملة تخلي علامتك مميزة ومحفوظة في ذهن العميل من أول نظرة.",
-      icon: "M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-2s-.6-1.6.4-2.6S16 15 17.6 15A3.4 3.4 0 0 0 21 11.6C20.7 6.9 16.8 3 12 3z",
-      service: branding,
-      fallbackHref: "/products",
+      number: "05",
+      title: "الهوية البصرية",
+      desc: "لوجو وهوية متكاملة تخلي علامتك مميزة وتثبت في ذهن عميلك.",
+      icon: "M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586M11 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+      href: branding,
     },
     {
-      ar: "أنظمة أعمال",
-      en: "Business Systems",
-      desc: "أنظمة حجز وإدارة على مقاس شغلك: مواعيد وعملاء وتقارير في لوحة واحدة سهلة.",
-      icon: "m12 3 9 5-9 5-9-5 9-5zM3 13l9 5 9-5",
-      service: systems,
-      fallbackHref: "/products",
+      number: "06",
+      title: "أنظمة إدارة الأعمال",
+      desc: "أنظمة حجز وإدارة تنظم شغلك اليومي وتوفر وقتك ومجهود فريقك.",
+      icon: "M3 3v18h18M18 17V9M13 17V5M8 17v-3",
+      href: systems,
     },
   ];
 
   return (
-    <section className="bg-mist py-24 dark:bg-white/[0.02] sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <Reveal className="mx-auto max-w-3xl text-center">
+    <section className="bg-white py-20 dark:bg-night sm:py-24">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        <Reveal className="max-w-2xl">
           <p className="text-sm font-bold text-primary dark:text-violet-300">خدماتنا</p>
           <h2 className="mt-3 font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white sm:text-4xl sm:leading-snug">
-            كل اللي محتاجه بيزنسك في مكان واحد
+            كل اللي مشروعك محتاجه في مكان واحد
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-secondary dark:text-slate-400">
-            من أول الهوية والموقع لحد المتجر والتسويق وأنظمة الذكاء الاصطناعي، فريق واحد بيبنيلك
-            المنظومة كلها بأسعار واضحة من الأول.
+          <p className="mt-4 leading-relaxed text-secondary dark:text-slate-400">
+            من أول فكرة لحد التشغيل والنمو، بنبني لك الحل المناسب لمرحلة بيزنسك.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map((card, i) => (
-            <Reveal key={card.ar} delay={(i % 3) * 60} className="h-full">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, i) => (
+            <Reveal key={service.number} delay={(i % 3) * 60} className="h-full">
               <Link
-                href={card.service?.href ?? card.fallbackHref}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-colors duration-300 hover:border-primary/40 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-violet-300/40"
+                href={service.href}
+                className="group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_45px_-24px_rgba(108,77,255,0.45)] dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-violet-300/40"
               >
-                {card.service?.image ? (
-                  <span className="block aspect-[4/3] w-full overflow-hidden bg-mist dark:bg-white/[0.04]">
-                    {/* بانرات المنتجات 4/3 بالظبط، فالقص هنا صفر والنص والسعر اللي عليها بيظهروا كاملين */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={card.service.image}
-                      alt={card.ar}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
+                <span className="flex items-start justify-between">
+                  <span className="flex h-12 w-12 items-center justify-center glass-icon rounded-2xl text-primary dark:text-violet-200">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-6 w-6"
+                    >
+                      <path d={service.icon} />
+                    </svg>
                   </span>
-                ) : (
-                  <span className="flex aspect-[4/3] w-full items-center justify-center bg-primary-light/60 dark:bg-primary/10">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-primary dark:bg-white/10 dark:text-violet-200">
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-7 w-7"
-                      >
-                        <path d={card.icon} />
-                      </svg>
-                    </span>
+                  <span dir="ltr" className="font-latin text-sm font-bold text-primary/40 dark:text-violet-300/50">
+                    {service.number}
                   </span>
-                )}
-                <span className="flex flex-1 flex-col p-6 sm:p-7">
-                  <span className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary dark:bg-primary/15 dark:text-violet-200">
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-5 w-5"
-                      >
-                        <path d={card.icon} />
-                      </svg>
-                    </span>
-                    <span>
-                      <h3 className="font-heading text-xl font-extrabold text-ink dark:text-white">
-                        {card.ar}
-                      </h3>
-                      <span
-                        dir="ltr"
-                        className="font-latin mt-0.5 block text-start text-[11px] font-bold uppercase tracking-[0.16em] text-primary/70 dark:text-violet-300/80"
-                      >
-                        {card.en}
-                      </span>
-                    </span>
-                  </span>
-                  <span className="mt-3 block leading-relaxed text-secondary dark:text-slate-400">
-                    {card.desc}
-                  </span>
-                  <span className="mt-auto flex items-center justify-between gap-3 pt-6">
-                    {card.service ? (
-                      <span className="text-sm font-semibold text-secondary dark:text-slate-400">
-                        يبدأ من{" "}
-                        <span className="font-heading text-base font-extrabold text-ink dark:text-white">
-                          {formatPrice(card.service.price)}
-                        </span>
-                      </span>
-                    ) : (
-                      <span className="text-sm font-bold text-primary dark:text-violet-300">
-                        شوف التفاصيل
-                      </span>
-                    )}
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white dark:bg-primary/15 dark:text-violet-200 dark:group-hover:bg-primary dark:group-hover:text-white">
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-4 w-4"
-                      >
-                        <path d="M19 12H5" />
-                        <path d="m12 19-7-7 7-7" />
-                      </svg>
-                    </span>
-                  </span>
+                </span>
+                <h3 className="mt-5 font-heading text-lg font-bold text-ink dark:text-white">
+                  {service.title}
+                </h3>
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-secondary dark:text-slate-400">
+                  {service.desc}
+                </p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-primary dark:text-violet-300">
+                  استكشف الخدمة
+                  <ArrowIcon />
                 </span>
               </Link>
             </Reveal>

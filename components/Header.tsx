@@ -28,6 +28,21 @@ type Service = {
 
 const SERVICES: Service[] = [
   {
+    href: "/ai-workforce",
+    name: "PIXO AI Workforce",
+    description: "فريق موظفين ذكاء اصطناعي لبيزنسك",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M12 8V4H8" />
+        <rect width="16" height="12" x="4" y="8" rx="2" />
+        <path d="M2 14h2" />
+        <path d="M20 14h2" />
+        <path d="M15 13v2" />
+        <path d="M9 13v2" />
+      </svg>
+    ),
+  },
+  {
     href: `/products/${encodeURIComponent("متجر-إلكتروني-بطلب-على-واتساب")}`,
     name: "متجر إلكتروني",
     description: "متجر كامل بطلبات واتساب ودفع محلي",
@@ -38,6 +53,18 @@ const SERVICES: Service[] = [
         <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
         <path d="M2 7h20" />
         <path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" />
+      </svg>
+    ),
+  },
+  {
+    href: "/products",
+    name: "تطوير مواقع إلكترونية",
+    description: "موقع سريع يعرض خدماتك ويجيب عملاء",
+    icon: (
+      <svg {...iconProps}>
+        <rect width="18" height="14" x="3" y="4" rx="2" />
+        <path d="M3 9h18" />
+        <path d="m9 21 3-3 3 3" />
       </svg>
     ),
   },
@@ -77,17 +104,15 @@ const SERVICES: Service[] = [
     ),
   },
   {
-    href: "/ai-workforce",
-    name: "PIXO AI Workforce",
-    description: "فريق موظفين ذكاء اصطناعي لبيزنسك",
+    href: `/products/${encodeURIComponent("لوجو-وهوية-بصرية")}`,
+    name: "لوجو وهوية بصرية",
+    description: "هوية كاملة تعكس قوة براندك",
     icon: (
       <svg {...iconProps}>
-        <path d="M12 8V4H8" />
-        <rect width="16" height="12" x="4" y="8" rx="2" />
-        <path d="M2 14h2" />
-        <path d="M20 14h2" />
-        <path d="M15 13v2" />
-        <path d="M9 13v2" />
+        <path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 4-4 4h-2a2 2 0 0 0-1.4 3.4c.3.3.4.7.4 1.1 0 1.4-1.1 2.5-2.5 2.5Z" />
+        <circle cx="7.5" cy="10.5" r="1" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none" />
+        <circle cx="16.5" cy="10.5" r="1" fill="currentColor" stroke="none" />
       </svg>
     ),
   },
@@ -102,19 +127,6 @@ const SERVICES: Service[] = [
       </svg>
     ),
   },
-  {
-    href: `/products/${encodeURIComponent("لوجو-وهوية-بصرية")}`,
-    name: "لوجو وهوية بصرية",
-    description: "هوية كاملة تعكس قوة براندك",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 4-4 4h-2a2 2 0 0 0-1.4 3.4c.3.3.4.7.4 1.1 0 1.4-1.1 2.5-2.5 2.5Z" />
-        <circle cx="7.5" cy="10.5" r="1" fill="currentColor" stroke="none" />
-        <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none" />
-        <circle cx="16.5" cy="10.5" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
 ];
 
 const SECONDARY_LINKS = [
@@ -124,28 +136,29 @@ const SECONDARY_LINKS = [
   { href: "/contact", label: "تواصل معنا" },
 ];
 
+const MAIN_LINKS = [
+  { href: "/", label: "الرئيسية" },
+  { href: "/works", label: "أعمالنا" },
+  { href: "/products", label: "الأسعار" },
+  { href: "/about", label: "من نحن" },
+];
+
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
+  if (href === "/" || href === "/products") return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 function navLinkClass(active: boolean) {
-  return `rounded-full px-3.5 py-2 text-[15px] font-semibold transition-colors duration-300 ${
+  return `rounded-full px-3 py-1.5 text-sm font-semibold transition-colors duration-200 ${
     active
       ? "bg-primary-light text-primary dark:bg-primary/20 dark:text-violet-200"
       : "text-secondary hover:bg-primary-light/60 hover:text-ink dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
   }`;
 }
 
-export default function Header({
-  whatsappNumber,
-  announcementText,
-}: {
-  whatsappNumber: string;
-  announcementText: string;
-}) {
+export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname() ?? "/";
   const headerRef = useRef<HTMLElement>(null);
@@ -160,21 +173,21 @@ export default function Header({
   // Close every menu on route change.
   useEffect(() => {
     setMobileOpen(false);
-    setMegaOpen(false);
+    setServicesOpen(false);
   }, [pathname]);
 
   // Close on Escape and on outside click.
   useEffect(() => {
-    if (!megaOpen && !mobileOpen) return;
+    if (!servicesOpen && !mobileOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMegaOpen(false);
+        setServicesOpen(false);
         setMobileOpen(false);
       }
     };
     const onPointerDown = (event: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
-        setMegaOpen(false);
+        setServicesOpen(false);
         setMobileOpen(false);
       }
     };
@@ -184,231 +197,224 @@ export default function Header({
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onPointerDown);
     };
-  }, [megaOpen, mobileOpen]);
+  }, [servicesOpen, mobileOpen]);
 
-  const solutionsActive = isActive(pathname, "/products") || isActive(pathname, "/ai-workforce");
+  const servicesActive =
+    pathname.startsWith("/products/") || isActive(pathname, "/ai-workforce");
   const ctaHref = whatsappLink(whatsappNumber, "عايز أبدأ مشروعي مع Pixo");
 
   return (
-    <>
-      {announcementText ? (
-        <div className="bg-gradient-to-l from-primary to-deep px-4 py-2 text-center text-xs font-semibold text-white sm:text-sm">
-          {announcementText}
-        </div>
-      ) : null}
+    <header ref={headerRef} className="sticky top-3 z-50 mt-3 px-3 sm:px-6">
+      <div className="relative mx-auto max-w-6xl" onMouseLeave={() => setServicesOpen(false)}>
+        <div
+          className={`flex items-center justify-between gap-2 rounded-full border border-line bg-white/85 px-3 backdrop-blur-xl transition-shadow duration-200 sm:rounded-3xl sm:px-4 dark:border-white/10 dark:bg-night/85 ${
+            scrolled
+              ? "py-1.5 shadow-[0_8px_28px_-12px_rgba(16,16,24,0.16)]"
+              : "py-2 shadow-[0_4px_20px_-10px_rgba(16,16,24,0.1)]"
+          }`}
+        >
+          <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Pixo — الرئيسية">
+            <Logo className="h-9 w-9" />
+            <span className="font-latin text-lg font-bold tracking-tight text-ink dark:text-white">
+              Pixo
+            </span>
+          </Link>
 
-      <header ref={headerRef} className="sticky top-3 z-50 mt-3 px-3 sm:px-6">
-        <div className="relative mx-auto max-w-6xl" onMouseLeave={() => setMegaOpen(false)}>
-          <div
-            className={`flex items-center justify-between gap-2 rounded-full border border-line/70 bg-white/75 px-3 backdrop-blur-xl transition-all duration-300 sm:rounded-[28px] sm:px-5 dark:border-white/10 dark:bg-night/75 ${
-              scrolled
-                ? "py-2 shadow-[0_18px_48px_-12px_rgba(20,20,25,0.28)]"
-                : "py-3 shadow-[0_12px_40px_-12px_rgba(20,20,25,0.18)] sm:py-3.5"
-            }`}
-          >
-            <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Pixo — الرئيسية">
-              <Logo className="h-10 w-10" />
-              <span className="font-latin text-xl font-extrabold tracking-tight text-ink dark:text-white">
-                Pixo
-              </span>
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="التنقل الرئيسي">
+            <Link
+              href="/"
+              aria-current={pathname === "/" ? "page" : undefined}
+              className={navLinkClass(pathname === "/")}
+            >
+              الرئيسية
             </Link>
+            <button
+              type="button"
+              onMouseEnter={() => setServicesOpen(true)}
+              onClick={() => setServicesOpen((value) => !value)}
+              aria-expanded={servicesOpen}
+              aria-haspopup="true"
+              className={`flex items-center gap-1 ${navLinkClass(servicesActive || servicesOpen)}`}
+            >
+              خدماتنا
+              <svg
+                {...iconProps}
+                className={`h-4 w-4 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            {MAIN_LINKS.slice(1).map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive(pathname, link.href) ? "page" : undefined}
+                className={navLinkClass(isActive(pathname, link.href))}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="التنقل الرئيسي">
-              <Link
-                href="/"
-                aria-current={pathname === "/" ? "page" : undefined}
-                className={navLinkClass(pathname === "/")}
-              >
-                الرئيسية
-              </Link>
-              <button
-                type="button"
-                onMouseEnter={() => setMegaOpen(true)}
-                onClick={() => setMegaOpen((value) => !value)}
-                aria-expanded={megaOpen}
-                aria-haspopup="true"
-                className={`flex items-center gap-1.5 ${navLinkClass(solutionsActive || megaOpen)}`}
-              >
-                حلولنا
-                <svg
-                  {...iconProps}
-                  className={`h-4 w-4 transition-transform duration-300 ${megaOpen ? "rotate-180" : ""}`}
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
-              <Link
-                href="/works"
-                aria-current={isActive(pathname, "/works") ? "page" : undefined}
-                className={navLinkClass(isActive(pathname, "/works"))}
-              >
-                أعمالنا
-              </Link>
-              <Link
-                href="/bundle"
-                aria-current={isActive(pathname, "/bundle") ? "page" : undefined}
-                className={navLinkClass(isActive(pathname, "/bundle"))}
-              >
-                الباقات
-              </Link>
-              <Link
-                href="/about"
-                aria-current={isActive(pathname, "/about") ? "page" : undefined}
-                className={navLinkClass(isActive(pathname, "/about"))}
-              >
-                من نحن
-              </Link>
-            </nav>
-
-            <div className="flex shrink-0 items-center gap-2">
-              <ThemeToggle />
-              <WhatsAppButton
-                href={ctaHref}
-                source="header-cta"
-                className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-dark sm:inline-flex"
-              >
-                ابدأ مشروعك
-                <svg {...iconProps} className="h-4 w-4">
-                  <path d="M17 7H7v10" />
-                  <path d="M17 17 7 7" />
-                </svg>
-              </WhatsAppButton>
-              <button
-                type="button"
-                onClick={() => setMobileOpen((value) => !value)}
-                aria-label={mobileOpen ? "إغلاق القائمة" : "فتح القائمة"}
-                aria-expanded={mobileOpen}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors duration-300 hover:border-primary hover:text-primary dark:border-white/15 dark:text-slate-200 dark:hover:border-violet-300 dark:hover:text-violet-300 lg:hidden"
-              >
-                <svg {...iconProps}>
-                  {mobileOpen ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
-                </svg>
-              </button>
-            </div>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <ThemeToggle />
+            <WhatsAppButton
+              href={ctaHref}
+              source="header-cta"
+              className="hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition-colors duration-200 hover:bg-primary-dark sm:inline-flex"
+            >
+              ابدأ مشروعك
+              <svg {...iconProps} className="h-4 w-4">
+                <path d="M17 7H7v10" />
+                <path d="M17 17 7 7" />
+              </svg>
+            </WhatsAppButton>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((value) => !value)}
+              aria-label={mobileOpen ? "إغلاق القائمة" : "فتح القائمة"}
+              aria-expanded={mobileOpen}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-primary hover:text-primary dark:border-white/15 dark:text-slate-200 dark:hover:border-violet-300 dark:hover:text-violet-300 lg:hidden"
+            >
+              <svg {...iconProps}>
+                {mobileOpen ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
+              </svg>
+            </button>
           </div>
-
-          {/* Mega menu — pt-3 wrapper bridges the hover gap under the pill */}
-          {megaOpen ? (
-            <div className="absolute inset-x-0 top-full z-50 hidden pt-3 lg:block">
-              <div className="animate-fade-up overflow-hidden rounded-[28px] border border-line/70 bg-white/90 shadow-[0_24px_64px_-16px_rgba(20,20,25,0.28)] backdrop-blur-xl dark:border-white/10 dark:bg-night/90">
-                <nav className="grid grid-cols-3 gap-1.5 p-4" aria-label="حلولنا">
-                  {SERVICES.map((service) => (
-                    <Link
-                      key={service.href}
-                      href={service.href}
-                      onClick={() => setMegaOpen(false)}
-                      className="group flex items-start gap-3 rounded-2xl p-3 transition-colors duration-300 hover:bg-primary-light/70 dark:hover:bg-white/5"
-                    >
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary-light text-primary transition-transform duration-300 group-hover:scale-105 dark:bg-primary/20 dark:text-violet-300">
-                        {service.icon}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-[15px] font-bold text-ink dark:text-white">
-                          {service.name}
-                        </span>
-                        <span className="mt-0.5 block text-[13px] leading-relaxed text-secondary dark:text-slate-400">
-                          {service.description}
-                        </span>
-                      </span>
-                    </Link>
-                  ))}
-                </nav>
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line bg-mist/70 px-7 py-3.5 dark:border-white/10 dark:bg-white/5">
-                  {SECONDARY_LINKS.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMegaOpen(false)}
-                      className="text-sm font-semibold text-secondary transition-colors duration-300 hover:text-primary dark:text-slate-300 dark:hover:text-violet-300"
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ) : null}
         </div>
 
-        {/* Mobile panel */}
-        {mobileOpen ? (
-          <div className="animate-fade-up mx-auto mt-3 max-h-[calc(100dvh-7rem)] max-w-6xl overflow-y-auto rounded-[28px] border border-line/70 bg-white/90 p-4 shadow-[0_24px_64px_-16px_rgba(20,20,25,0.28)] backdrop-blur-xl lg:hidden dark:border-white/10 dark:bg-night/90">
-            <nav className="flex flex-col" aria-label="قائمة الموبايل">
-              {[
-                { href: "/", label: "الرئيسية" },
-                { href: "/works", label: "أعمالنا" },
-                { href: "/bundle", label: "الباقات" },
-                { href: "/about", label: "من نحن" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                  className={`rounded-2xl px-3 py-2.5 text-[15px] font-bold transition-colors duration-300 ${
-                    isActive(pathname, item.href)
-                      ? "bg-primary-light text-primary dark:bg-primary/20 dark:text-violet-200"
-                      : "text-ink hover:bg-primary-light/60 dark:text-slate-100 dark:hover:bg-white/10"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-
-              <p className="mt-4 px-3 text-xs font-bold tracking-wide text-secondary dark:text-slate-400">
-                حلولنا
-              </p>
-              <div className="mt-1.5 flex flex-col">
+        {/* Services dropdown — pt-2 wrapper bridges the hover gap under the bar */}
+        {servicesOpen ? (
+          <div className="absolute inset-x-0 top-full z-50 hidden pt-2 lg:block">
+            <div className="animate-fade-up mx-auto max-w-2xl overflow-hidden rounded-3xl border border-line bg-white/95 shadow-[0_16px_44px_-16px_rgba(16,16,24,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-night/95">
+              <nav className="grid grid-cols-2 gap-1 p-3" aria-label="خدماتنا">
                 {SERVICES.map((service) => (
                   <Link
-                    key={service.href}
+                    key={service.href + service.name}
                     href={service.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors duration-300 hover:bg-primary-light/60 dark:hover:bg-white/10"
+                    onClick={() => setServicesOpen(false)}
+                    className="group flex items-start gap-3 rounded-2xl p-2.5 transition-colors duration-200 hover:bg-primary-light/70 dark:hover:bg-white/5"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary dark:bg-primary/20 dark:text-violet-300">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center glass-icon rounded-xl text-primary dark:text-violet-200">
                       {service.icon}
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[15px] font-bold text-ink dark:text-white">
+                      <span className="block text-sm font-bold text-ink dark:text-white">
                         {service.name}
                       </span>
-                      <span className="block text-[13px] text-secondary dark:text-slate-400">
+                      <span className="mt-0.5 block text-[13px] leading-relaxed text-secondary dark:text-slate-400">
                         {service.description}
                       </span>
                     </span>
                   </Link>
                 ))}
-              </div>
-
-              <div className="mt-4 grid grid-cols-2 gap-1.5 border-t border-line pt-4 dark:border-white/10">
+              </nav>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line bg-mist/70 px-5 py-3 dark:border-white/10 dark:bg-white/5">
                 {SECONDARY_LINKS.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-2xl px-3 py-2.5 text-sm font-semibold text-secondary transition-colors duration-300 hover:bg-primary-light/60 hover:text-ink dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                    onClick={() => setServicesOpen(false)}
+                    className="text-sm font-semibold text-secondary transition-colors duration-200 hover:text-primary dark:text-slate-300 dark:hover:text-violet-300"
                   >
                     {link.label}
                   </Link>
                 ))}
               </div>
-
-              <WhatsAppButton
-                href={ctaHref}
-                source="header-cta"
-                className="mt-4 flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3.5 text-[15px] font-bold text-white shadow-lg shadow-primary/25 transition-colors duration-300 hover:bg-primary-dark"
-              >
-                ابدأ مشروعك
-                <svg {...iconProps} className="h-4 w-4">
-                  <path d="M17 7H7v10" />
-                  <path d="M17 17 7 7" />
-                </svg>
-              </WhatsAppButton>
-            </nav>
+            </div>
           </div>
         ) : null}
-      </header>
-    </>
+      </div>
+
+      {/* Mobile panel */}
+      {mobileOpen ? (
+        <div className="animate-fade-up mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-6xl overflow-x-hidden overflow-y-auto rounded-3xl border border-line bg-white/95 p-3 shadow-[0_16px_44px_-16px_rgba(16,16,24,0.18)] backdrop-blur-xl lg:hidden dark:border-white/10 dark:bg-night/95">
+          <nav className="flex flex-col" aria-label="قائمة الموبايل">
+            {MAIN_LINKS.slice(0, 1).map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                className={`rounded-2xl px-3 py-2.5 text-[15px] font-bold transition-colors duration-200 ${
+                  isActive(pathname, item.href)
+                    ? "bg-primary-light text-primary dark:bg-primary/20 dark:text-violet-200"
+                    : "text-ink hover:bg-primary-light/60 dark:text-slate-100 dark:hover:bg-white/10"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            <p className="mt-3 px-3 text-xs font-bold tracking-wide text-secondary dark:text-slate-400">
+              خدماتنا
+            </p>
+            <div className="mt-1 flex flex-col">
+              {SERVICES.map((service) => (
+                <Link
+                  key={service.href + service.name}
+                  href={service.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 rounded-2xl px-3 py-2 transition-colors duration-200 hover:bg-primary-light/60 dark:hover:bg-white/10"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center glass-icon rounded-xl text-primary dark:text-violet-200">
+                    {service.icon}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-bold text-ink dark:text-white">
+                      {service.name}
+                    </span>
+                    <span className="block text-[13px] text-secondary dark:text-slate-400">
+                      {service.description}
+                    </span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            {MAIN_LINKS.slice(1).map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                className={`rounded-2xl px-3 py-2.5 text-[15px] font-bold transition-colors duration-200 ${
+                  isActive(pathname, item.href)
+                    ? "bg-primary-light text-primary dark:bg-primary/20 dark:text-violet-200"
+                    : "text-ink hover:bg-primary-light/60 dark:text-slate-100 dark:hover:bg-white/10"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            <div className="mt-3 grid grid-cols-2 gap-1 border-t border-line pt-3 dark:border-white/10">
+              {SECONDARY_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-2xl px-3 py-2 text-sm font-semibold text-secondary transition-colors duration-200 hover:bg-primary-light/60 hover:text-ink dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            <WhatsAppButton
+              href={ctaHref}
+              source="header-cta"
+              className="mt-3 flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[15px] font-bold text-white transition-colors duration-200 hover:bg-primary-dark"
+            >
+              ابدأ مشروعك
+              <svg {...iconProps} className="h-4 w-4">
+                <path d="M17 7H7v10" />
+                <path d="M17 17 7 7" />
+              </svg>
+            </WhatsAppButton>
+          </nav>
+        </div>
+      ) : null}
+    </header>
   );
 }

@@ -103,7 +103,7 @@ export default function AnalyticsSection() {
                   key={feature.title}
                   className="rounded-3xl border border-line bg-mist/60 p-6 dark:border-white/10 dark:bg-white/[0.03]"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-light text-primary dark:bg-primary/15 dark:text-violet-300">
+                  <span className="flex h-11 w-11 items-center justify-center glass-icon rounded-2xl text-primary dark:text-violet-200">
                     {feature.icon}
                   </span>
                   <h3 className="mt-4 font-heading text-lg font-bold leading-snug text-ink dark:text-white">

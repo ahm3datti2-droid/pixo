@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * ظهور تدريجي ناعم عند دخول العنصر مجال الرؤية — مرة واحدة فقط.
+ * المحتوى ظاهر افتراضيا في ترميز الخادم، فلا يختفي من غير جافاسكريبت.
+ * الإخفاء المؤقت يحصل بعد التركيب فقط وللعناصر اللي لسه تحت الشاشة.
  * يحترم إعداد تقليل الحركة في نظام المستخدم.
  */
 export default function Reveal({
@@ -16,7 +18,7 @@ export default function Reveal({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [state, setState] = useState<"idle" | "armed" | "shown">("idle");
 
   useEffect(() => {
     const el = ref.current;
@@ -25,13 +27,17 @@ export default function Reveal({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       typeof IntersectionObserver === "undefined"
     ) {
-      setVisible(true);
       return;
     }
+    // Already in (or near) view on mount: keep it visible, no hide-then-show flash.
+    if (el.getBoundingClientRect().top <= window.innerHeight * 0.92) {
+      return;
+    }
+    setState("armed");
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
+          setState("shown");
           observer.disconnect();
         }
       },
@@ -44,9 +50,13 @@ export default function Reveal({
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`${className} transition-all duration-[600ms] ease-out ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+      style={{ transitionDelay: state === "shown" ? `${delay}ms` : undefined }}
+      className={`${className} ${
+        state === "armed"
+          ? "translate-y-2 opacity-0"
+          : state === "shown"
+            ? "translate-y-0 opacity-100 transition-all duration-300 ease-out"
+            : ""
       }`}
     >
       {children}

@@ -6,6 +6,7 @@ import type { Product } from "@/lib/types";
 import type { CaseStudy } from "@/lib/case-studies";
 import { DELIVERY_TYPE_LABELS, formatPrice, whatsappLink } from "@/lib/utils";
 import ProductVisual from "./ProductVisual";
+import { PRODUCT_ILLUSTRATIONS } from "@/lib/product-illustrations";
 import ProductCard from "./ProductCard";
 import WhatsAppButton from "./WhatsAppButton";
 
@@ -120,7 +121,16 @@ export default function ProductDetails({
   const pkg = product.packages.find((p) => p.id === selectedPackage) ?? null;
   const price = pkg ? pkg.price : product.price;
   const hasPackages = product.packages.length > 0;
-  const images = product.images ?? [];
+  // الرسمة الموحدة هي أول صورة في المعرض (بتحل محل بانر قاعدة البيانات الأول)،
+  // وأي صور إضافية من قاعدة البيانات بتفضل بعدها زي ما هي.
+  const illustration = PRODUCT_ILLUSTRATIONS[product.slug];
+  const dbImages = product.images ?? [];
+  const images = illustration
+    ? [
+        { id: `illus-${product.slug}`, product_id: product.id, url: illustration, sort_order: 0 },
+        ...dbImages.slice(1),
+      ]
+    : dbImages;
   const checkoutHref = pkg
     ? `/checkout/${encodeURIComponent(product.slug)}?package=${encodeURIComponent(pkg.id)}`
     : `/checkout/${encodeURIComponent(product.slug)}`;
@@ -160,7 +170,7 @@ export default function ProductDetails({
           <div className="overflow-hidden rounded-[28px] border border-line shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-white/10">
             {images.length > 0 ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={images[activeImage]?.url} alt={product.name} className="aspect-[4/3] w-full bg-mist object-contain dark:bg-white/5" />
+              <img src={images[activeImage]?.url} alt={product.name} width={800} height={600} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-[#F6F2FF] object-contain" />
             ) : (
               <ProductVisual product={product} className="aspect-[4/3] w-full" big />
             )}
@@ -176,7 +186,7 @@ export default function ProductDetails({
                   aria-label={`صورة ${i + 1}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={im.url} alt="" className="h-full w-full object-contain" />
+                  <img src={im.url} alt="" width={800} height={600} loading="lazy" decoding="async" className="h-full w-full bg-[#F6F2FF] object-contain" />
                 </button>
               ))}
             </div>

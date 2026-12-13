@@ -137,6 +137,13 @@ export default function SiteChat({
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, cartSlugs, open, stage]);
 
+  // الزر العائم الموحد بيفتح الشات بالحدث ده بدل زر الشات المنفصل.
+  useEffect(() => {
+    const onOpenChat = () => setOpen(true);
+    window.addEventListener("pixo:open-chat", onOpenChat);
+    return () => window.removeEventListener("pixo:open-chat", onOpenChat);
+  }, []);
+
   function nextId(): number {
     idRef.current += 1;
     return idRef.current;
@@ -865,27 +872,6 @@ export default function SiteChat({
 
   return (
     <>
-      {/* زر فتح الشات — يمين الشاشة، عكس زر الواتساب اللي على الشمال */}
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "إغلاق المساعد" : "فتح المساعد"}
-        className="fixed bottom-24 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-xl shadow-primary/25 transition-all duration-300 hover:bg-primary-dark motion-safe:hover:scale-105 md:bottom-5"
-      >
-        {open ? (
-          <span className="text-2xl font-bold" aria-hidden="true">✕</span>
-        ) : (
-          <svg viewBox="0 0 24 24" fill="currentColor" className="h-7 w-7" aria-hidden="true">
-            <path d="M12 3C6.5 3 2 6.9 2 11.8c0 2.7 1.4 5.1 3.7 6.7L5 22l3.9-2.1c1 .3 2 .4 3.1.4 5.5 0 10-3.9 10-8.5S17.5 3 12 3zm-2.5 8.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" />
-          </svg>
-        )}
-        {!open && cart.length > 0 && (
-          <span className="absolute -left-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-emerald-600 px-1 text-xs font-extrabold text-white">
-            {cart.length}
-          </span>
-        )}
-      </button>
-
       {open && (
         <div className="fixed bottom-44 right-4 z-50 flex w-[min(92vw,380px)] flex-col overflow-hidden rounded-[28px] border border-line bg-white shadow-2xl dark:border-white/10 dark:bg-night sm:right-5 md:bottom-24">
           <div className="flex items-center justify-between bg-primary px-5 py-4 text-white">

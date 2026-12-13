@@ -1,7 +1,8 @@
 import type { Product } from "@/lib/types";
 import { DELIVERY_TYPE_LABELS } from "@/lib/utils";
+import { productImage } from "@/lib/product-illustrations";
 
-/** ألوان متدرجة ثابتة حسب اسم المنتج — بديل للصورة لما مفيش صورة مرفوعة */
+/** ألوان متدرجة ثابتة حسب اسم المنتج — بديل للصورة لما مفيش صورة ولا رسمة */
 const GRADIENTS = [
   "from-violet-600 via-[#6C4DFF] to-cyan-400",
   "from-[#6C4DFF] to-[#00D1FF]",
@@ -25,10 +26,20 @@ export default function ProductVisual({
   className?: string;
   big?: boolean;
 }) {
-  const firstImage = product.images?.[0]?.url;
-  if (firstImage) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={firstImage} alt={product.name} className={`bg-mist object-contain dark:bg-white/5 ${className}`} loading="lazy" />;
+  const src = productImage(product);
+  if (src) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt={product.name}
+        width={800}
+        height={600}
+        loading="lazy"
+        decoding="async"
+        className={`bg-[#F6F2FF] object-contain ${className}`}
+      />
+    );
   }
   const initial = product.name.trim().charAt(0);
   return (
