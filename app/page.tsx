@@ -440,9 +440,9 @@ export default async function HomePage() {
             <Reveal className="h-full">
               <Link
                 href="/works"
-                className="group relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-[26px] shadow-[0_20px_40px_-24px_rgba(42,22,96,0.55)] ring-1 ring-ink/5 transition-transform duration-300 motion-safe:hover:-translate-y-1.5 dark:ring-white/10 sm:min-h-[420px] sm:rounded-[32px] sm:shadow-[0_32px_64px_-32px_rgba(42,22,96,0.6)]"
+                className="group flex h-full flex-col overflow-hidden rounded-[26px] bg-abyss shadow-[0_20px_40px_-24px_rgba(42,22,96,0.55)] ring-1 ring-ink/5 transition-transform duration-300 motion-safe:hover:-translate-y-1.5 dark:ring-white/10 sm:rounded-[32px]"
               >
-                <span aria-hidden="true" className="absolute inset-0 grid grid-cols-2 grid-rows-2">
+                <span aria-hidden="true" className="relative grid aspect-[16/10] grid-cols-2 grid-rows-2 overflow-hidden">
                   {worksCollage.map((work) => (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -455,11 +455,7 @@ export default async function HomePage() {
                     />
                   ))}
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/45 to-transparent"
-                />
-                <span className="relative block p-5 pt-24 sm:p-9 sm:pt-40">
+                <span className="relative block flex-1 p-5 sm:p-8">
                   <span className="block font-heading text-2xl font-black leading-snug text-white sm:text-4xl">
                     شوف أعمالنا
                   </span>
@@ -477,9 +473,9 @@ export default async function HomePage() {
             <Reveal delay={90} className="h-full">
               <Link
                 href="/products"
-                className="group relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-[26px] shadow-[0_20px_40px_-24px_rgba(42,22,96,0.55)] ring-1 ring-ink/5 transition-transform duration-300 motion-safe:hover:-translate-y-1.5 dark:ring-white/10 sm:min-h-[420px] sm:rounded-[32px] sm:shadow-[0_32px_64px_-32px_rgba(42,22,96,0.6)]"
+                className="group flex h-full flex-col overflow-hidden rounded-[26px] bg-abyss shadow-[0_20px_40px_-24px_rgba(42,22,96,0.55)] ring-1 ring-ink/5 transition-transform duration-300 motion-safe:hover:-translate-y-1.5 dark:ring-white/10 sm:rounded-[32px]"
               >
-                <span aria-hidden="true" className="absolute inset-0 grid grid-cols-2 grid-rows-2">
+                <span aria-hidden="true" className="relative grid aspect-[16/10] grid-cols-2 grid-rows-2 overflow-hidden">
                   {productCollage.map((image) => (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -492,11 +488,7 @@ export default async function HomePage() {
                     />
                   ))}
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/45 to-transparent"
-                />
-                <span className="relative block p-5 pt-24 sm:p-9 sm:pt-40">
+                <span className="relative block flex-1 p-5 sm:p-8">
                   <span className="block font-heading text-2xl font-black leading-snug text-white sm:text-4xl">
                     تصفح المنتجات والباقات
                   </span>
