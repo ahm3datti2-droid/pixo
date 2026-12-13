@@ -84,10 +84,15 @@ function workByHost(portfolio: PortfolioItem[], host: string): PortfolioItem | u
   return portfolio.find((w) => hostOf(w.link) === host && w.image_url);
 }
 
+/* زجاج خفيف من غير backdrop-blur: تدرج شفاف وحد فاتح ولمعة علوية */
+const GLASS_DARK =
+  "border border-white/15 bg-gradient-to-b from-white/10 to-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]";
+const GLASS_LIGHT =
+  "border border-primary/10 bg-gradient-to-b from-white to-primary-light/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_28px_-20px_rgba(42,22,96,0.45)] dark:border-white/10 dark:from-white/10 dark:to-white/[0.04] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]";
+const BADGE_LIGHT = `${GLASS_LIGHT} inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[13px] font-bold text-primary dark:text-violet-200 sm:px-4 sm:py-1.5 sm:text-sm`;
 const BTN_PRIMARY =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-primary to-royal px-8 py-4 font-extrabold text-white shadow-xl shadow-primary/40 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-primary/60";
-const BTN_GLASS_DARK =
-  "glass-card-dark inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-extrabold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-primary to-royal px-6 py-3.5 text-[15px] font-extrabold text-white shadow-lg shadow-primary/30 transition-transform duration-300 motion-safe:hover:-translate-y-0.5 sm:px-8 sm:py-4 sm:text-base sm:shadow-xl sm:shadow-primary/40";
+const BTN_GLASS_DARK = `${GLASS_DARK} inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-extrabold text-white transition-transform duration-300 motion-safe:hover:-translate-y-0.5 sm:px-8 sm:py-4 sm:text-base`;
 
 function ArrowUpLeftIcon() {
   return (
@@ -187,30 +192,30 @@ export default async function HomePage() {
     <div className="overflow-x-clip">
       {/* 1) الهيرو الداكن */}
       <section className="relative -mt-[76px] overflow-hidden bg-abyss text-white">
-        <div aria-hidden="true" className="pixel-field pointer-events-none absolute inset-x-0 top-0 h-[560px]" />
+        <div aria-hidden="true" className="pixel-field pointer-events-none absolute inset-x-0 top-0 h-[380px] sm:h-[560px]" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-48 start-1/2 h-[480px] w-[820px] -translate-x-1/2 rtl:translate-x-1/2 rounded-full bg-primary/30 blur-3xl"
+          className="pointer-events-none absolute -top-32 start-1/2 h-[320px] w-[min(820px,130vw)] -translate-x-1/2 rtl:translate-x-1/2 rounded-full bg-primary/30 blur-2xl sm:-top-48 sm:h-[480px] sm:blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute end-[-10%] top-64 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
+          className="pointer-events-none absolute end-[-10%] top-64 hidden h-80 w-80 rounded-full bg-accent/15 blur-3xl sm:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-40 start-[-8%] h-80 w-80 rounded-full bg-primary/20 blur-3xl"
+          className="pointer-events-none absolute bottom-40 start-[-8%] hidden h-80 w-80 rounded-full bg-primary/20 blur-3xl sm:block"
         />
 
-        <div className="relative mx-auto max-w-[1200px] px-4 pb-14 pt-36 text-center sm:px-6 sm:pt-44">
+        <div className="relative mx-auto max-w-[1200px] px-4 pb-10 pt-28 text-center sm:px-6 sm:pb-14 sm:pt-44">
           <div className="animate-fade-up">
-            <span className="glass-card-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-violet-100">
+            <span className={`${GLASS_DARK} inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[13px] font-bold text-violet-100 sm:px-4 sm:py-1.5 sm:text-sm`}>
               <span aria-hidden="true" className="h-2 w-2 rounded-[3px] bg-accent" />
               شريكك التقني للنمو
             </span>
           </div>
 
           <h1
-            className="animate-fade-up mx-auto mt-7 max-w-4xl font-heading text-[42px] font-black leading-[1.28] sm:text-6xl sm:leading-[1.25] lg:text-7xl lg:leading-[1.22]"
+            className="animate-fade-up mx-auto mt-5 max-w-4xl text-balance font-heading text-4xl font-black leading-[1.35] sm:mt-7 sm:text-6xl sm:leading-[1.25] lg:text-7xl lg:leading-[1.22]"
             style={{ animationDelay: "100ms" }}
           >
             بنحوّل أفكارك
@@ -218,7 +223,7 @@ export default async function HomePage() {
           </h1>
 
           <p
-            className="animate-fade-up mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-violet-100/85 sm:text-xl"
+            className="animate-fade-up mx-auto mt-4 max-w-xl text-base leading-[1.85] text-violet-100/85 sm:mt-6 sm:max-w-2xl sm:text-xl sm:leading-relaxed"
             style={{ animationDelay: "200ms" }}
           >
             مواقع ومتاجر إلكترونية وأنظمة ذكاء اصطناعي وتسويق وهوية بصرية، كلها بأسعار ثابتة
@@ -226,7 +231,7 @@ export default async function HomePage() {
           </p>
 
           <div
-            className="animate-fade-up mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+            className="animate-fade-up mt-7 flex flex-col items-center justify-center gap-2.5 sm:mt-9 sm:flex-row sm:gap-3"
             style={{ animationDelay: "300ms" }}
           >
             <WhatsAppButton
@@ -244,18 +249,18 @@ export default async function HomePage() {
           </div>
 
           <ul
-            className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-2 text-[13px] font-bold text-violet-100/90"
+            className="animate-fade-up mt-6 flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold text-violet-100/90 sm:mt-8 sm:gap-2 sm:text-[13px]"
             style={{ animationDelay: "380ms" }}
           >
             {DIFFERENTIATORS.slice(0, 3).map((item) => (
-              <li key={item} className="glass-card-dark flex items-center gap-2 rounded-full px-3.5 py-1.5">
+              <li key={item} className={`${GLASS_DARK} flex items-center gap-1.5 rounded-full px-3 py-1.5 sm:gap-2 sm:px-3.5`}>
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
                 {item}
               </li>
             ))}
           </ul>
 
-          <div className="animate-fade-up mx-auto mt-14 max-w-3xl" style={{ animationDelay: "450ms" }}>
+          <div className="animate-fade-up mx-auto mt-9 max-w-[380px] sm:mt-14 sm:max-w-3xl" style={{ animationDelay: "450ms" }}>
             <HeroScene
               coverImage={coverWork?.image_url ?? "/images/works/mekkawy.svg"}
               coverTitle={coverWork?.title ?? "مكاوي للمفروشات"}
@@ -310,35 +315,35 @@ export default async function HomePage() {
       />
 
       {/* 4) ليه Pixo وخطوات الشغل */}
-      <section className="relative overflow-hidden bg-white py-20 dark:bg-plum sm:py-28">
-        <div aria-hidden="true" className="pixel-field-light pointer-events-none absolute inset-x-0 top-0 h-64" />
+      <section className="relative overflow-hidden bg-white py-14 dark:bg-plum sm:py-28">
+        <div aria-hidden="true" className="pixel-field-light pointer-events-none absolute inset-x-0 top-0 h-48 sm:h-64" />
         <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <span className="glass-icon inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-primary dark:text-violet-200">
+            <span className={BADGE_LIGHT}>
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
               ليه Pixo؟
             </span>
-            <h2 className="mt-5 font-heading text-4xl font-black leading-[1.25] text-ink dark:text-white sm:text-5xl sm:leading-[1.25]">
+            <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:mt-5 sm:text-5xl sm:leading-[1.25]">
               شغل واضح من أول رسالة
               <span className="text-gradient block">لحد يوم التسليم</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-secondary dark:text-slate-300">
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-[1.85] text-secondary dark:text-slate-300 sm:mt-4 sm:text-lg sm:leading-relaxed">
               مفيش أسعار غامضة ولا مواعيد مفتوحة. أربع خطوات بسيطة وانت شايف كل حاجة بتحصل.
             </p>
           </Reveal>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-9 grid gap-3.5 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {PROCESS.map((step, i) => (
               <Reveal key={step.title} delay={i * 70} className="h-full">
-                <div className="glass-card relative h-full overflow-hidden rounded-[28px] p-6">
+                <div className={`${GLASS_LIGHT} relative h-full overflow-hidden rounded-[24px] p-5 sm:rounded-[28px] sm:p-6`}>
                   <span
                     dir="ltr"
                     aria-hidden="true"
-                    className="absolute -top-2 end-4 font-latin text-6xl font-black text-primary/10 dark:text-white/10"
+                    className="absolute -top-2 end-4 font-latin text-5xl font-black text-primary/10 dark:text-white/10 sm:text-6xl"
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="glass-icon relative flex h-14 w-14 items-center justify-center rounded-[20px] text-primary dark:text-violet-100">
+                  <span className={`${GLASS_LIGHT} relative flex h-12 w-12 items-center justify-center rounded-2xl text-primary dark:text-violet-100 sm:h-14 sm:w-14 sm:rounded-[20px]`}>
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
@@ -347,26 +352,26 @@ export default async function HomePage() {
                       strokeWidth="1.8"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="h-7 w-7"
+                      className="h-6 w-6 sm:h-7 sm:w-7"
                     >
                       <path d={step.icon} />
                     </svg>
                   </span>
-                  <h3 className="relative mt-5 font-heading text-xl font-extrabold text-ink dark:text-white">
+                  <h3 className="relative mt-4 font-heading text-lg font-extrabold text-ink dark:text-white sm:mt-5 sm:text-xl">
                     {step.title}
                   </h3>
-                  <p className="relative mt-2 leading-relaxed text-secondary dark:text-slate-300">{step.desc}</p>
+                  <p className="relative mt-1.5 text-[15px] leading-[1.8] text-secondary dark:text-slate-300 sm:mt-2 sm:text-base sm:leading-relaxed">{step.desc}</p>
                 </div>
               </Reveal>
             ))}
           </div>
 
-          <Reveal delay={100} className="mt-8">
-            <ul className="flex flex-wrap items-center justify-center gap-2.5">
+          <Reveal delay={100} className="mt-6 sm:mt-8">
+            <ul className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
               {DIFFERENTIATORS.map((item) => (
                 <li
                   key={item}
-                  className="glass-icon flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold text-royal dark:text-violet-100"
+                  className={`${GLASS_LIGHT} flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-extrabold text-royal dark:text-violet-100 sm:gap-2 sm:px-4 sm:py-2 sm:text-sm`}
                 >
                   <svg
                     aria-hidden="true"
@@ -390,20 +395,24 @@ export default async function HomePage() {
 
       {/* 5) أرقام حقيقية */}
       {numbers.length > 0 ? (
-        <section className="relative overflow-hidden bg-gradient-to-l from-royal via-plum to-abyss py-14 text-white sm:py-16">
+        <section className="relative overflow-hidden bg-gradient-to-l from-royal via-plum to-abyss py-9 text-white sm:py-16">
           <div aria-hidden="true" className="pixel-field pointer-events-none absolute inset-0" />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute start-1/3 top-0 h-48 w-96 rounded-full bg-accent/15 blur-3xl"
+            className="pointer-events-none absolute start-1/3 top-0 hidden h-48 w-96 rounded-full bg-accent/15 blur-3xl sm:block"
           />
-          <div className="relative mx-auto grid max-w-[1200px] gap-10 px-4 text-center sm:grid-cols-3 sm:px-6">
+          <div className="relative mx-auto grid max-w-[1200px] grid-cols-3 gap-2 px-4 text-center sm:gap-10 sm:px-6">
             {numbers.map((number, i) => (
-              <Reveal key={number.label} delay={i * 80}>
-                <p dir="ltr" className="text-gradient-bright font-latin text-6xl font-black leading-none sm:text-7xl">
+              <Reveal
+                key={number.label}
+                delay={i * 80}
+                className="rounded-2xl border border-white/10 bg-white/[0.06] px-2 py-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
+              >
+                <p dir="ltr" className="text-gradient-bright font-latin text-3xl font-black leading-none sm:text-7xl">
                   {number.value}
                   <span className="text-accent">+</span>
                 </p>
-                <p className="mt-3 font-heading text-base font-bold text-violet-100/90">{number.label}</p>
+                <p className="mt-1.5 font-heading text-[11px] font-bold leading-snug text-violet-100/90 sm:mt-3 sm:text-base">{number.label}</p>
               </Reveal>
             ))}
           </div>
@@ -411,29 +420,29 @@ export default async function HomePage() {
       ) : null}
 
       {/* 6) بوابتين: الأعمال والمنتجات */}
-      <section className="relative overflow-hidden bg-mist py-20 dark:bg-abyss sm:py-28">
+      <section className="relative overflow-hidden bg-mist py-14 dark:bg-abyss sm:py-28">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 end-[-8%] h-80 w-80 rounded-full bg-primary/10 blur-3xl dark:bg-primary/20"
+          className="pointer-events-none absolute -bottom-32 end-[-8%] hidden h-80 w-80 rounded-full bg-primary/10 blur-3xl dark:bg-primary/20 sm:block"
         />
         <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6">
           <Reveal className="max-w-3xl">
-            <span className="glass-icon inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-primary dark:text-violet-200">
+            <span className={BADGE_LIGHT}>
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
               شوف بنفسك
             </span>
-            <h2 className="mt-5 font-heading text-4xl font-black leading-[1.25] text-ink dark:text-white sm:text-5xl sm:leading-[1.25]">
+            <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:mt-5 sm:text-5xl sm:leading-[1.25]">
               شغلنا بيكلم عننا
             </h2>
           </Reveal>
 
-          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          <div className="mt-9 grid gap-4 sm:mt-12 sm:gap-5 lg:grid-cols-2">
             <Reveal className="h-full">
               <Link
                 href="/works"
-                className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-[32px] shadow-[0_32px_64px_-32px_rgba(42,22,96,0.6)] ring-1 ring-ink/5 transition-transform duration-300 hover:-translate-y-1.5 dark:ring-white/10"
+                className="group relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-[26px] shadow-[0_20px_40px_-24px_rgba(42,22,96,0.55)] ring-1 ring-ink/5 transition-transform duration-300 motion-safe:hover:-translate-y-1.5 dark:ring-white/10 sm:min-h-[420px] sm:rounded-[32px] sm:shadow-[0_32px_64px_-32px_rgba(42,22,96,0.6)]"
               >
-                <span aria-hidden="true" className="absolute inset-0 grid grid-cols-2">
+                <span aria-hidden="true" className="absolute inset-0 grid grid-cols-2 grid-rows-2">
                   {worksCollage.map((work) => (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -441,7 +450,8 @@ export default async function HomePage() {
                       src={work.image_url}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
                     />
                   ))}
                 </span>
@@ -449,14 +459,14 @@ export default async function HomePage() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/45 to-transparent"
                 />
-                <span className="relative block p-7 pt-40 sm:p-9">
-                  <span className="block font-heading text-3xl font-black leading-snug text-white sm:text-4xl">
+                <span className="relative block p-5 pt-24 sm:p-9 sm:pt-40">
+                  <span className="block font-heading text-2xl font-black leading-snug text-white sm:text-4xl">
                     شوف أعمالنا
                   </span>
-                  <span className="mt-2 block max-w-md leading-relaxed text-violet-100/85">
+                  <span className="mt-1.5 block max-w-md text-[15px] leading-[1.8] text-violet-100/85 sm:mt-2 sm:text-base sm:leading-relaxed">
                     مشاريع حقيقية شغالة دلوقتي لعملاء في قطاعات مختلفة، من المتاجر للأدلة والمنصات.
                   </span>
-                  <span className="glass-card-dark mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-extrabold text-white">
+                  <span className={`${GLASS_DARK} mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold text-white sm:mt-6 sm:px-5 sm:py-2.5 sm:text-base`}>
                     تصفح المشاريع
                     <ArrowIcon />
                   </span>
@@ -467,9 +477,9 @@ export default async function HomePage() {
             <Reveal delay={90} className="h-full">
               <Link
                 href="/products"
-                className="group relative flex h-full min-h-[420px] flex-col justify-end overflow-hidden rounded-[32px] shadow-[0_32px_64px_-32px_rgba(42,22,96,0.6)] ring-1 ring-ink/5 transition-transform duration-300 hover:-translate-y-1.5 dark:ring-white/10"
+                className="group relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-[26px] shadow-[0_20px_40px_-24px_rgba(42,22,96,0.55)] ring-1 ring-ink/5 transition-transform duration-300 motion-safe:hover:-translate-y-1.5 dark:ring-white/10 sm:min-h-[420px] sm:rounded-[32px] sm:shadow-[0_32px_64px_-32px_rgba(42,22,96,0.6)]"
               >
-                <span aria-hidden="true" className="absolute inset-0 grid grid-cols-2">
+                <span aria-hidden="true" className="absolute inset-0 grid grid-cols-2 grid-rows-2">
                   {productCollage.map((image) => (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -477,7 +487,8 @@ export default async function HomePage() {
                       src={image.src}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
                     />
                   ))}
                 </span>
@@ -485,14 +496,14 @@ export default async function HomePage() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/45 to-transparent"
                 />
-                <span className="relative block p-7 pt-40 sm:p-9">
-                  <span className="block font-heading text-3xl font-black leading-snug text-white sm:text-4xl">
+                <span className="relative block p-5 pt-24 sm:p-9 sm:pt-40">
+                  <span className="block font-heading text-2xl font-black leading-snug text-white sm:text-4xl">
                     تصفح المنتجات والباقات
                   </span>
-                  <span className="mt-2 block max-w-md leading-relaxed text-violet-100/85">
+                  <span className="mt-1.5 block max-w-md text-[15px] leading-[1.8] text-violet-100/85 sm:mt-2 sm:text-base sm:leading-relaxed">
                     حلول جاهزة بأسعار ثابتة ومدة تسليم محددة، تختار منها اللي يناسب مرحلة بيزنسك.
                   </span>
-                  <span className="glass-card-dark mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-extrabold text-white">
+                  <span className={`${GLASS_DARK} mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold text-white sm:mt-6 sm:px-5 sm:py-2.5 sm:text-base`}>
                     شوف كل الحلول
                     <ArrowIcon />
                   </span>
@@ -504,34 +515,34 @@ export default async function HomePage() {
       </section>
 
       {/* 7) أسئلة شائعة */}
-      <section className="bg-white py-20 dark:bg-plum sm:py-24">
+      <section className="bg-white py-14 dark:bg-plum sm:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <Reveal className="text-center">
-            <span className="glass-icon inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-primary dark:text-violet-200">
+            <span className={BADGE_LIGHT}>
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
               عندك سؤال؟
             </span>
-            <h2 className="mt-5 font-heading text-4xl font-black leading-[1.25] text-ink dark:text-white sm:text-5xl sm:leading-[1.25]">
+            <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:mt-5 sm:text-5xl sm:leading-[1.25]">
               أسئلة شائعة
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-secondary dark:text-slate-300">
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-[1.85] text-secondary dark:text-slate-300 sm:mt-4 sm:text-lg sm:leading-relaxed">
               كل اللي محتاج تعرفه قبل ما تطلب
             </p>
           </Reveal>
 
-          <div className="mt-12 space-y-3">
+          <div className="mt-9 space-y-2.5 sm:mt-12 sm:space-y-3">
             {FAQ.map((item, i) => (
               <Reveal key={item.q} delay={i * 60}>
-                <details className="glass-card group rounded-[24px] px-6 py-5">
-                  <summary className="cursor-pointer list-none font-heading text-[17px] font-extrabold text-ink marker:hidden dark:text-white">
+                <details className={`${GLASS_LIGHT} group rounded-[20px] px-5 py-4 sm:rounded-[24px] sm:px-6 sm:py-5`}>
+                  <summary className="cursor-pointer list-none font-heading text-base font-extrabold leading-relaxed text-ink marker:hidden dark:text-white sm:text-[17px]">
                     <span className="flex items-center justify-between gap-3">
                       {item.q}
-                      <span className="glass-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-lg font-normal leading-none text-primary transition-transform duration-300 group-open:rotate-45 dark:text-violet-100">
+                      <span className={`${GLASS_LIGHT} flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg font-normal leading-none text-primary transition-transform duration-300 group-open:rotate-45 dark:text-violet-100 sm:h-9 sm:w-9`}>
                         +
                       </span>
                     </span>
                   </summary>
-                  <p className="mt-3 leading-relaxed text-secondary dark:text-slate-300">{item.a}</p>
+                  <p className="mt-2.5 text-[15px] leading-[1.85] text-secondary dark:text-slate-300 sm:mt-3 sm:text-base sm:leading-relaxed">{item.a}</p>
                 </details>
               </Reveal>
             ))}
@@ -540,33 +551,37 @@ export default async function HomePage() {
       </section>
 
       {/* دعوة أخيرة */}
-      <section className="bg-white pb-20 dark:bg-plum sm:pb-24">
+      <section className="bg-white pb-14 dark:bg-plum sm:pb-24">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-bl from-primary via-royal to-abyss px-6 py-16 text-center text-white shadow-[0_40px_80px_-36px_rgba(108,77,255,0.8)] sm:px-12 sm:py-20">
+            <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-bl from-primary via-royal to-abyss px-5 py-10 text-center text-white shadow-[0_24px_48px_-28px_rgba(108,77,255,0.7)] sm:rounded-[36px] sm:px-12 sm:py-20 sm:shadow-[0_40px_80px_-36px_rgba(108,77,255,0.8)]">
               <div aria-hidden="true" className="pixel-field pointer-events-none absolute inset-0" />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 start-1/4 h-64 w-64 rounded-full bg-accent/25 blur-3xl"
+                className="pointer-events-none absolute -top-24 start-1/4 h-48 w-48 rounded-full bg-accent/25 blur-2xl sm:h-64 sm:w-64 sm:blur-3xl"
               />
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/icon.jpg"
                   alt="Pixo"
-                  className="glass-card-dark mx-auto h-16 w-16 rounded-[20px] object-cover p-1"
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
+                  className={`${GLASS_DARK} mx-auto h-14 w-14 rounded-[18px] object-cover p-1 sm:h-16 sm:w-16 sm:rounded-[20px]`}
                 />
-                <h2 className="mx-auto mt-7 max-w-2xl font-heading text-4xl font-black leading-[1.3] sm:text-5xl sm:leading-[1.3]">
+                <h2 className="mx-auto mt-5 max-w-2xl text-balance font-heading text-[28px] font-black leading-[1.4] sm:mt-7 sm:text-5xl sm:leading-[1.3]">
                   جاهز ننقل بيزنسك للمستوى اللي بعده؟
                 </h2>
-                <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-violet-100/85">
+                <p className="mx-auto mt-3 max-w-xl text-base leading-[1.85] text-violet-100/85 sm:mt-4 sm:text-lg sm:leading-relaxed">
                   قولنا فكرتك على واتساب، وهنرد عليك بخطة واضحة وسعر محدد من أول مرة.
                 </p>
-                <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <div className="mt-7 flex flex-col items-center justify-center gap-2.5 sm:mt-9 sm:flex-row sm:gap-3">
                   <WhatsAppButton
                     href={whatsappLink(settings.whatsapp_number, "عايز أبدأ مشروعي مع Pixo دلوقتي")}
                     source="home-final"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-8 py-4 font-extrabold text-royal shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:text-abyss sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-[15px] font-extrabold text-royal shadow-lg transition-transform duration-300 motion-safe:hover:-translate-y-0.5 hover:bg-accent hover:text-abyss sm:w-auto sm:px-8 sm:py-4 sm:text-base sm:shadow-xl"
                   >
                     ابدأ مشروعك الآن
                     <ArrowUpLeftIcon />

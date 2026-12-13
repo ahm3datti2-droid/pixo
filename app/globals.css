@@ -38,13 +38,13 @@
 @layer components {
   .glass-icon {
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(238, 234, 255, 0.45) 55%, rgba(108, 77, 255, 0.16));
-    -webkit-backdrop-filter: blur(10px) saturate(1.5);
-    backdrop-filter: blur(10px) saturate(1.5);
+    -webkit-backdrop-filter: blur(6px) saturate(1.3);
+    backdrop-filter: blur(6px) saturate(1.3);
     border: 1px solid rgba(255, 255, 255, 0.85);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       inset 0 -8px 14px -10px rgba(108, 77, 255, 0.35),
-      0 10px 22px -12px rgba(108, 77, 255, 0.55);
+      0 6px 14px -10px rgba(108, 77, 255, 0.45);
   }
   .dark .glass-icon {
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(108, 77, 255, 0.22) 60%, rgba(0, 207, 240, 0.1));
@@ -52,17 +52,17 @@
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.35),
       inset 0 -8px 14px -10px rgba(108, 77, 255, 0.5),
-      0 10px 22px -12px rgba(0, 0, 0, 0.65);
+      0 6px 14px -10px rgba(0, 0, 0, 0.55);
   }
   .glass-icon-dark {
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(108, 77, 255, 0.3) 60%, rgba(0, 207, 240, 0.12));
-    -webkit-backdrop-filter: blur(10px) saturate(1.5);
-    backdrop-filter: blur(10px) saturate(1.5);
+    -webkit-backdrop-filter: blur(6px) saturate(1.3);
+    backdrop-filter: blur(6px) saturate(1.3);
     border: 1px solid rgba(255, 255, 255, 0.25);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.4),
       inset 0 -8px 14px -10px rgba(108, 77, 255, 0.55),
-      0 12px 24px -12px rgba(108, 77, 255, 0.7);
+      0 8px 16px -10px rgba(108, 77, 255, 0.55);
   }
 }
 
@@ -73,55 +73,54 @@
  */
 @layer components {
   .glass-card {
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(238, 234, 255, 0.55) 60%, rgba(108, 77, 255, 0.08));
-    -webkit-backdrop-filter: blur(14px) saturate(1.5);
-    backdrop-filter: blur(14px) saturate(1.5);
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(238, 234, 255, 0.72) 60%, rgba(108, 77, 255, 0.1));
+    -webkit-backdrop-filter: blur(8px) saturate(1.3);
+    backdrop-filter: blur(8px) saturate(1.3);
     border: 1px solid rgba(255, 255, 255, 0.9);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 1),
-      0 24px 48px -28px rgba(42, 22, 96, 0.35);
+      0 16px 32px -24px rgba(42, 22, 96, 0.3);
   }
   .dark .glass-card {
     background: linear-gradient(150deg, rgba(255, 255, 255, 0.1), rgba(108, 77, 255, 0.16) 60%, rgba(0, 207, 240, 0.06));
     border-color: rgba(255, 255, 255, 0.16);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 24px 48px -28px rgba(0, 0, 0, 0.7);
+      0 16px 32px -24px rgba(0, 0, 0, 0.6);
   }
   .glass-card-dark {
     background: linear-gradient(150deg, rgba(255, 255, 255, 0.13), rgba(108, 77, 255, 0.2) 55%, rgba(0, 207, 240, 0.07));
-    -webkit-backdrop-filter: blur(16px) saturate(1.6);
-    backdrop-filter: blur(16px) saturate(1.6);
+    -webkit-backdrop-filter: blur(8px) saturate(1.35);
+    backdrop-filter: blur(8px) saturate(1.35);
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.35),
       inset 0 -18px 30px -22px rgba(108, 77, 255, 0.65),
-      0 28px 56px -30px rgba(0, 0, 0, 0.75);
+      0 18px 36px -26px rgba(0, 0, 0, 0.65);
   }
   .glass-nav {
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.82), rgba(238, 234, 255, 0.62));
-    -webkit-backdrop-filter: blur(20px) saturate(1.7);
-    backdrop-filter: blur(20px) saturate(1.7);
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.92), rgba(238, 234, 255, 0.82));
+    -webkit-backdrop-filter: blur(8px) saturate(1.35);
+    backdrop-filter: blur(8px) saturate(1.35);
     border: 1px solid rgba(255, 255, 255, 0.85);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      0 18px 44px -20px rgba(42, 22, 96, 0.45);
+      0 12px 28px -18px rgba(42, 22, 96, 0.38);
   }
   .dark .glass-nav {
-    background: linear-gradient(150deg, rgba(42, 22, 96, 0.72), rgba(19, 8, 38, 0.78));
+    background: linear-gradient(150deg, rgba(42, 22, 96, 0.86), rgba(19, 8, 38, 0.9));
     border-color: rgba(255, 255, 255, 0.18);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      0 18px 44px -20px rgba(0, 0, 0, 0.8);
+      0 12px 28px -18px rgba(0, 0, 0, 0.7);
   }
   .glass-panel-dark {
-    background: linear-gradient(160deg, rgba(42, 22, 96, 0.88), rgba(19, 8, 38, 0.92));
-    -webkit-backdrop-filter: blur(22px) saturate(1.6);
-    backdrop-filter: blur(22px) saturate(1.6);
+    /* near-opaque: no backdrop blur needed, gradient + inset highlight carry it */
+    background: linear-gradient(160deg, rgba(42, 22, 96, 0.94), rgba(19, 8, 38, 0.97));
     border: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 32px 70px -30px rgba(0, 0, 0, 0.85);
+      0 20px 44px -28px rgba(0, 0, 0, 0.75);
   }
 }
 
@@ -159,6 +158,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -203,15 +203,15 @@ body {
 /* ---------- Shared surfaces (very light shadows) ---------- */
 
 .glass {
-  background: rgb(255 255 255 / 0.8);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgb(255 255 255 / 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--color-line);
   box-shadow: 0 4px 20px -8px rgb(16 16 24 / 0.08);
 }
 
 .dark .glass {
-  background: rgb(11 11 20 / 0.8);
+  background: rgb(11 11 20 / 0.9);
   border-color: rgb(255 255 255 / 0.1);
   box-shadow: 0 4px 20px -8px rgb(0 0 0 / 0.4);
 }
@@ -295,10 +295,12 @@ body {
 @keyframes pulse-glow {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(108 77 255 / 0.18);
+    opacity: 1;
+    transform: scale(1);
   }
   50% {
-    box-shadow: 0 0 0 6px rgb(108 77 255 / 0);
+    opacity: 0.72;
+    transform: scale(1.06);
   }
 }
 
@@ -311,20 +313,19 @@ body {
 }
 
 .animate-float {
-  animation: float-y 4s ease-in-out infinite;
-}
-
-.animate-float-slow {
   animation: float-y 6s ease-in-out infinite;
 }
 
+.animate-float-slow {
+  animation: float-y 9s ease-in-out infinite;
+}
+
 .animate-drift {
-  animation: drift 12s ease-in-out infinite;
+  animation: drift 18s ease-in-out infinite;
 }
 
 .animate-marquee {
-  animation: marquee 50s linear infinite;
-  will-change: transform;
+  animation: marquee 60s linear infinite;
 }
 
 .marquee-paused:hover .animate-marquee {
@@ -332,7 +333,35 @@ body {
 }
 
 .animate-pulse-glow {
-  animation: pulse-glow 2.4s ease-in-out infinite;
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+  .glass-nav,
+  .glass-card,
+  .glass-card-dark,
+  .glass {
+    -webkit-backdrop-filter: blur(6px) saturate(1.25);
+    backdrop-filter: blur(6px) saturate(1.25);
+  }
+  .glass-card,
+  .dark .glass-card,
+  .glass-card-dark,
+  .glass-panel-dark {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 10px 24px -18px rgba(42, 22, 96, 0.35);
+  }
+  .glass-nav,
+  .dark .glass-nav {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 8px 20px -14px rgba(42, 22, 96, 0.35);
+  }
+  img,
+  video {
+    max-width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
