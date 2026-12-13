@@ -9,6 +9,7 @@ import HomeHero from "@/components/HomeHero";
 import ServicesGrid from "@/components/ServicesGrid";
 import PricingSection from "@/components/PricingSection";
 import AiWorkforceSection from "@/components/AiWorkforceSection";
+import AffiliateSection from "@/components/AffiliateSection";
 import { GlassIcon, Icon, type IconName } from "@/components/Icons";
 
 export const revalidate = 300;
@@ -117,6 +118,9 @@ export default async function HomePage() {
     .slice(0, 5)
     .map((work) => ({ title: work.title, image_url: work.image_url }));
   const aiProduct = products.find((product) => product.slug === "pixo-ai-workforce");
+  const storeProduct = products.find(
+    (product) => product.slug === "متجر-إلكتروني-بطلب-على-واتساب"
+  );
   const whatsappHref = whatsappLink(settings.whatsapp_number, "عايز أبدأ مشروعي مع Pixo");
 
   return (
@@ -333,6 +337,11 @@ export default async function HomePage() {
           </div>
         </section>
       ) : null}
+
+      {/* التسويق بالعمولة */}
+      <AffiliateSection
+        storePrice={storeProduct && storeProduct.price > 0 ? storeProduct.price : null}
+      />
 
       {/* الأسئلة الشائعة */}
       <section className="bg-mist py-12 dark:bg-night sm:py-20">
