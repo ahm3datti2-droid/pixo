@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Alexandria, IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans } from "next/font/google";
+import { Alexandria, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -26,7 +26,7 @@ const bodyFont = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
-const latinFont = Plus_Jakarta_Sans({
+const latinFont = Inter({
   variable: "--font-latin-var",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
@@ -76,11 +76,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="flex min-h-full flex-col font-sans">
+      <body className="flex min-h-full flex-col bg-mist font-sans dark:bg-night">
         <MetaPixel />
         <ServiceWorkerRegister />
         <AttributionTracker />
-        <Header whatsappNumber={settings.whatsapp_number} announcementText={settings.announcement_text} />
+        <Header whatsappNumber={settings.whatsapp_number} />
         <div className="flex flex-1 flex-col pb-20 md:pb-0">
           <main className="flex-1">{children}</main>
           <Footer settings={settings} />

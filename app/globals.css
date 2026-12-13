@@ -3,26 +3,63 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Pixo design tokens — "White Luxury × Creative 3D × Modern SaaS"
+ * Pixo design tokens — Premium Minimal
  * Utilities generated from these: bg-primary, text-primary-dark, bg-deep,
  * bg-primary-light, text-accent, bg-mist, bg-night, text-ink, text-secondary,
  * border-line, font-sans (body), font-heading, font-latin.
+ * Utility names are stable: other components depend on them.
  * The font variables themselves are injected on <html> by next/font in layout.tsx.
  */
 @theme {
   --color-primary: #6c4dff;
-  --color-primary-dark: #5135e8;
-  --color-deep: #5135e8;
+  --color-primary-dark: #5638e8;
+  --color-deep: #5638e8;
   --color-primary-light: #eeeaff;
-  --color-accent: #00d1ff;
+  --color-accent: #00cff0;
   --color-mist: #f8f9fc;
-  --color-night: #101014;
-  --color-ink: #141419;
-  --color-secondary: #6b6b78;
-  --color-line: #eaeaf0;
+  --color-night: #0b0b14;
+  --color-ink: #101018;
+  --color-secondary: #525266;
+  --color-line: #e8e8f0;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-heading-var), var(--font-body), sans-serif;
   --font-latin: var(--font-latin-var), var(--font-body), sans-serif;
+}
+
+/*
+ * Glass icon containers (Ahmed: «ايقونات زجاجي») — translucent gradient,
+ * backdrop blur, hairline light border, inner top highlight, soft tinted
+ * shadow. .glass-icon for light surfaces, .glass-icon-dark for dark sections.
+ */
+@layer components {
+  .glass-icon {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(238, 234, 255, 0.45) 55%, rgba(108, 77, 255, 0.16));
+    -webkit-backdrop-filter: blur(10px) saturate(1.5);
+    backdrop-filter: blur(10px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -8px 14px -10px rgba(108, 77, 255, 0.35),
+      0 10px 22px -12px rgba(108, 77, 255, 0.55);
+  }
+  .dark .glass-icon {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(108, 77, 255, 0.22) 60%, rgba(0, 207, 240, 0.1));
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -8px 14px -10px rgba(108, 77, 255, 0.5),
+      0 10px 22px -12px rgba(0, 0, 0, 0.65);
+  }
+  .glass-icon-dark {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(108, 77, 255, 0.3) 60%, rgba(0, 207, 240, 0.12));
+    -webkit-backdrop-filter: blur(10px) saturate(1.5);
+    backdrop-filter: blur(10px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -8px 14px -10px rgba(108, 77, 255, 0.55),
+      0 12px 24px -12px rgba(108, 77, 255, 0.7);
+  }
 }
 
 html {
@@ -31,7 +68,7 @@ html {
 
 body {
   background-color: var(--color-mist);
-  color: var(--color-ink);
+  color: var(--color-secondary);
   font-family: var(--font-sans);
   /* clip (not hidden) so position: sticky keeps working */
   overflow-x: clip;
@@ -39,16 +76,28 @@ body {
 
 .dark body {
   background-color: var(--color-night);
-  color: #f4f4f8;
+  color: #c9c9d4;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--color-ink);
+  }
+
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4,
+  .dark h5,
+  .dark h6 {
+    color: #f7f7fa;
+  }
 }
 
 ::selection {
@@ -56,24 +105,24 @@ h6 {
   color: #fff;
 }
 
-/* ---------- Shared surfaces ---------- */
+/* ---------- Shared surfaces (very light shadows) ---------- */
 
 .glass {
-  background: rgb(255 255 255 / 0.7);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgb(255 255 255 / 0.6);
-  box-shadow: 0 12px 40px -12px rgb(20 20 25 / 0.14);
+  background: rgb(255 255 255 / 0.8);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 4px 20px -8px rgb(16 16 24 / 0.08);
 }
 
 .dark .glass {
-  background: rgb(16 16 20 / 0.7);
+  background: rgb(11 11 20 / 0.8);
   border-color: rgb(255 255 255 / 0.1);
-  box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.55);
+  box-shadow: 0 4px 20px -8px rgb(0 0 0 / 0.4);
 }
 
 .text-gradient {
-  background: linear-gradient(120deg, #6c4dff 0%, #5135e8 55%, #00d1ff 130%);
+  background: linear-gradient(120deg, #6c4dff 0%, #5638e8 60%, #00cff0 140%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -81,22 +130,22 @@ h6 {
 
 .card-shadow {
   box-shadow:
-    0 1px 2px rgb(20 20 25 / 0.04),
-    0 12px 32px -12px rgb(20 20 25 / 0.12);
+    0 1px 2px rgb(16 16 24 / 0.03),
+    0 8px 24px -12px rgb(16 16 24 / 0.08);
 }
 
 .dark .card-shadow {
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.3),
-    0 12px 32px -12px rgb(0 0 0 / 0.5);
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 8px 24px -12px rgb(0 0 0 / 0.4);
 }
 
-/* ---------- Motion ---------- */
+/* ---------- Motion: subtle, 200-400ms ---------- */
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -119,7 +168,7 @@ h6 {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-3px);
   }
 }
 
@@ -129,7 +178,7 @@ h6 {
     transform: translate(0, 0) scale(1);
   }
   50% {
-    transform: translate(24px, -18px) scale(1.12);
+    transform: translate(10px, -8px) scale(1.04);
   }
 }
 
@@ -151,23 +200,23 @@ h6 {
 @keyframes pulse-glow {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(108 77 255 / 0.35);
+    box-shadow: 0 0 0 0 rgb(108 77 255 / 0.18);
   }
   50% {
-    box-shadow: 0 0 0 10px rgb(108 77 255 / 0);
+    box-shadow: 0 0 0 6px rgb(108 77 255 / 0);
   }
 }
 
 .animate-fade-up {
-  animation: fade-up 0.55s ease both;
+  animation: fade-up 0.35s ease both;
 }
 
 .animate-fade-in {
-  animation: fade-in 0.4s ease both;
+  animation: fade-in 0.3s ease both;
 }
 
 .animate-float {
-  animation: float-y 3s ease-in-out infinite;
+  animation: float-y 4s ease-in-out infinite;
 }
 
 .animate-float-slow {
@@ -175,11 +224,11 @@ h6 {
 }
 
 .animate-drift {
-  animation: drift 9s ease-in-out infinite;
+  animation: drift 12s ease-in-out infinite;
 }
 
 .animate-marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee 50s linear infinite;
   will-change: transform;
 }
 
