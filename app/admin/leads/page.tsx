@@ -9,9 +9,23 @@ type LeadStatus =
   | "contacted"
   | "interested"
   | "quote_sent"
-  | "negotiating"
+  | "awaiting_payment"
   | "won"
-  | "not_interested";
+  | "in_progress"
+  | "delivered"
+  | "not_agreed";
+
+// حالات قديمة قبل تحديث مراحل CRM — بتتطبع للحالات الجديدة عند التحميل
+// عشان الصفوف اللي لسه ما اترحلتش في قاعدة البيانات تظهر في عمودها الصح.
+const LEGACY_STATUS_MAP: Record<string, LeadStatus> = {
+  negotiating: "interested",
+  not_interested: "not_agreed",
+};
+
+function normalizeLead(lead: Lead): Lead {
+  const mapped = LEGACY_STATUS_MAP[lead.status as string];
+  return mapped ? { ...lead, status: mapped } : lead;
+}
 
 interface Lead {
   id: string;
@@ -35,9 +49,11 @@ const STATUS_ORDER: LeadStatus[] = [
   "contacted",
   "interested",
   "quote_sent",
-  "negotiating",
+  "awaiting_payment",
   "won",
-  "not_interested",
+  "in_progress",
+  "delivered",
+  "not_agreed",
 ];
 
 const STATUS_LABELS: Record<LeadStatus, string> = {
@@ -45,9 +61,11 @@ const STATUS_LABELS: Record<LeadStatus, string> = {
   contacted: "تم التواصل",
   interested: "مهتم",
   quote_sent: "تم إرسال عرض سعر",
-  negotiating: "قيد التفاوض",
+  awaiting_payment: "في انتظار الدفع",
   won: "تم التعاقد",
-  not_interested: "غير مهتم",
+  in_progress: "قيد التنفيذ",
+  delivered: "تم التسليم",
+  not_agreed: "لم يتم الاتفاق",
 };
 
 const STATUS_STYLES: Record<LeadStatus, string> = {
@@ -55,9 +73,11 @@ const STATUS_STYLES: Record<LeadStatus, string> = {
   contacted: "bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300",
   interested: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
   quote_sent: "bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300",
-  negotiating: "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300",
+  awaiting_payment: "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300",
   won: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
-  not_interested: "bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300",
+  in_progress: "bg-teal-100 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300",
+  delivered: "bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-300",
+  not_agreed: "bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300",
 };
 
 interface LeadForm {
@@ -155,7 +175,7 @@ export default function AdminLeadsPage() {
         setLeads([]);
       } else {
         setError("");
-        setLeads(((data as { leads?: Lead[] }).leads ?? []) as Lead[]);
+        setLeads((((data as { leads?: Lead[] }).leads ?? []) as Lead[]).map(normalizeLead));
       }
     } catch {
       setError("تعذر الاتصال بالسيرفر — جرّب تاني");
@@ -192,7 +212,7 @@ export default function AdminLeadsPage() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error((data as { error?: string }).error ?? "تعذر نقل العميل");
       const updated = (data as { lead?: Lead }).lead;
-      if (updated) setLeads((current) => current.map((l) => (l.id === lead.id ? updated : l)));
+      if (updated) setLeads((current) => current.map((l) => (l.id === lead.id ? normalizeLead(updated) : l)));
     } catch (err) {
       setLeads(previous);
       setNotice(err instanceof Error ? err.message : "تعذر نقل العميل — رجعنا الحالة زي ما كانت");
@@ -228,7 +248,7 @@ export default function AdminLeadsPage() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error((data as { error?: string }).error ?? "تعذر إضافة العميل");
       const lead = (data as { lead?: Lead }).lead;
-      if (lead) setLeads((current) => [lead, ...current]);
+      if (lead) setLeads((current) => [normalizeLead(lead), ...current]);
       setAddForm(EMPTY_FORM);
       setShowAdd(false);
       setNotice("تمت إضافة العميل المحتمل");
@@ -275,9 +295,10 @@ export default function AdminLeadsPage() {
       if (!res.ok) throw new Error((data as { error?: string }).error ?? "تعذر حفظ التعديلات");
       const updated = (data as { lead?: Lead }).lead;
       if (updated) {
-        setLeads((current) => current.map((l) => (l.id === updated.id ? updated : l)));
-        setSelected(updated);
-        setEditForm(formFromLead(updated));
+        const normalized = normalizeLead(updated);
+        setLeads((current) => current.map((l) => (l.id === normalized.id ? normalized : l)));
+        setSelected(normalized);
+        setEditForm(formFromLead(normalized));
       }
       setNotice("تم حفظ التعديلات");
     } catch (err) {
@@ -484,7 +505,7 @@ export default function AdminLeadsPage() {
   }
 
   const overdueCount = leads.filter(
-    (lead) => followupState(lead.next_followup) === "overdue" && lead.status !== "won" && lead.status !== "not_interested"
+    (lead) => followupState(lead.next_followup) === "overdue" && lead.status !== "won" && lead.status !== "delivered" && lead.status !== "not_agreed"
   ).length;
 
   return (
