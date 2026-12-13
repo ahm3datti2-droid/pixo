@@ -18,6 +18,10 @@
   --color-accent: #00cff0;
   --color-mist: #f8f9fc;
   --color-night: #0b0b14;
+  /* Redesign v2: deep purple bases for the bold dark sections */
+  --color-abyss: #130826;
+  --color-plum: #1d0f3d;
+  --color-royal: #2a1660;
   --color-ink: #101018;
   --color-secondary: #525266;
   --color-line: #e8e8f0;
@@ -60,6 +64,97 @@
       inset 0 -8px 14px -10px rgba(108, 77, 255, 0.55),
       0 12px 24px -12px rgba(108, 77, 255, 0.7);
   }
+}
+
+/*
+ * Glass surfaces (redesign v2) — cards, panels and the floating nav.
+ * .glass-card on light sections, .glass-card-dark on the deep purple
+ * sections, .glass-nav for the floating pill header / bottom nav.
+ */
+@layer components {
+  .glass-card {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(238, 234, 255, 0.55) 60%, rgba(108, 77, 255, 0.08));
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 24px 48px -28px rgba(42, 22, 96, 0.35);
+  }
+  .dark .glass-card {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.1), rgba(108, 77, 255, 0.16) 60%, rgba(0, 207, 240, 0.06));
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  }
+  .glass-card-dark {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.13), rgba(108, 77, 255, 0.2) 55%, rgba(0, 207, 240, 0.07));
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -18px 30px -22px rgba(108, 77, 255, 0.65),
+      0 28px 56px -30px rgba(0, 0, 0, 0.75);
+  }
+  .glass-nav {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.82), rgba(238, 234, 255, 0.62));
+    -webkit-backdrop-filter: blur(20px) saturate(1.7);
+    backdrop-filter: blur(20px) saturate(1.7);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 18px 44px -20px rgba(42, 22, 96, 0.45);
+  }
+  .dark .glass-nav {
+    background: linear-gradient(150deg, rgba(42, 22, 96, 0.72), rgba(19, 8, 38, 0.78));
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 18px 44px -20px rgba(0, 0, 0, 0.8);
+  }
+  .glass-panel-dark {
+    background: linear-gradient(160deg, rgba(42, 22, 96, 0.88), rgba(19, 8, 38, 0.92));
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 32px 70px -30px rgba(0, 0, 0, 0.85);
+  }
+}
+
+/* Pixel-square motif: faint dotted pixel field for dark sections */
+.pixel-field {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.6px),
+    radial-gradient(rgba(0, 207, 240, 0.12) 1.5px, transparent 1.6px);
+  background-size: 34px 34px, 34px 34px;
+  background-position: 0 0, 17px 17px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, black 30%, transparent 78%);
+}
+
+.pixel-field-light {
+  background-image: radial-gradient(rgba(108, 77, 255, 0.16) 1.5px, transparent 1.6px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, black 20%, transparent 75%);
+}
+
+/* Bright gradient text for dark sections */
+.text-gradient-bright {
+  background: linear-gradient(115deg, #b7a6ff 0%, #8f74ff 42%, #00cff0 105%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Giant outlined word for the footer */
+.text-outline-giant {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(143, 116, 255, 0.35);
 }
 
 html {
