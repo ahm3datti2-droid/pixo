@@ -4,7 +4,7 @@ import { getSettings } from "@/lib/settings";
 import { pageSeo } from "@/lib/seo";
 import WorksExplorer from "@/components/WorksExplorer";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   ...pageSeo("/works"),
