@@ -1,4 +1,9 @@
+import { unstable_cache } from "next/cache";
 import { getPublicClient } from "./supabase";
+
+/** وسوم كاش البيانات العامة — الأدمن بيبطلها فورا عند التعديل (revalidateTag) */
+export const CACHE_TAGS = { catalog: "catalog", portfolio: "portfolio", testimonials: "testimonials", settings: "settings" } as const;
+export const PUBLIC_REVALIDATE = 300;
 import type { Category, PortfolioItem, Product, ProductDetailsContent, Testimonial } from "./types";
 
 /* ------------------------------------------------------------------ */
@@ -874,7 +879,7 @@ function fallbackProducts(onlyActive: boolean): Product[] {
   return FALLBACK_PRODUCTS.filter((p) => !onlyActive || p.is_active).sort((a, b) => a.sort_order - b.sort_order);
 }
 
-export async function fetchCategories(): Promise<Category[]> {
+async function fetchCategoriesUncached(): Promise<Category[]> {
   try {
     const supabase = getPublicClient();
     if (!supabase) return FALLBACK_CATEGORIES;
@@ -886,7 +891,7 @@ export async function fetchCategories(): Promise<Category[]> {
   }
 }
 
-export async function fetchProducts(onlyActive = true): Promise<Product[]> {
+async function fetchProductsUncached(onlyActive = true): Promise<Product[]> {
   try {
     const supabase = getPublicClient();
     if (!supabase) return fallbackProducts(onlyActive);
@@ -900,7 +905,7 @@ export async function fetchProducts(onlyActive = true): Promise<Product[]> {
   }
 }
 
-export async function fetchProductBySlug(slug: string): Promise<Product | null> {
+async function fetchProductBySlugUncached(slug: string): Promise<Product | null> {
   try {
     const supabase = getPublicClient();
     if (!supabase) return FALLBACK_PRODUCTS.find((p) => p.slug === slug && p.is_active) ?? null;
@@ -917,7 +922,7 @@ export async function fetchProductBySlug(slug: string): Promise<Product | null> 
   }
 }
 
-export async function fetchPortfolio(): Promise<PortfolioItem[]> {
+async function fetchPortfolioUncached(): Promise<PortfolioItem[]> {
   try {
     const supabase = getPublicClient();
     if (!supabase) return FALLBACK_PORTFOLIO;
@@ -930,7 +935,7 @@ export async function fetchPortfolio(): Promise<PortfolioItem[]> {
 }
 
 /** آراء العملاء: بتظهر على الموقع بس لو فيه آراء حقيقية في قاعدة البيانات */
-export async function fetchTestimonials(): Promise<Testimonial[]> {
+async function fetchTestimonialsUncached(): Promise<Testimonial[]> {
   try {
     const supabase = getPublicClient();
     if (!supabase) return [];
@@ -941,3 +946,41 @@ export async function fetchTestimonials(): Promise<Testimonial[]> {
     return [];
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* نسخ مكاشة للصفحات العامة: ISR كل 5 دقائق + إبطال فوري من الأدمن   */
+/* ------------------------------------------------------------------ */
+
+export const fetchCategories = unstable_cache(fetchCategoriesUncached, ["categories"], {
+  revalidate: PUBLIC_REVALIDATE,
+  tags: [CACHE_TAGS.catalog],
+});
+
+const fetchActiveProductsCached = unstable_cache(() => fetchProductsUncached(true), ["products-active"], {
+  revalidate: PUBLIC_REVALIDATE,
+  tags: [CACHE_TAGS.catalog],
+});
+
+/** المنتجات النشطة مكاشة؛ onlyActive=false (الأدمن) دايما طازة */
+export async function fetchProducts(onlyActive = true): Promise<Product[]> {
+  if (!onlyActive) return fetchProductsUncached(false);
+  return fetchActiveProductsCached();
+}
+
+export const fetchProductBySlug = unstable_cache(fetchProductBySlugUncached, ["product-by-slug"], {
+  revalidate: PUBLIC_REVALIDATE,
+  tags: [CACHE_TAGS.catalog],
+});
+
+/** نسخة طازة لصفحة إتمام الطلب — السعر لازم يكون لحظي */
+export const fetchProductBySlugFresh = fetchProductBySlugUncached;
+
+export const fetchPortfolio = unstable_cache(fetchPortfolioUncached, ["portfolio"], {
+  revalidate: PUBLIC_REVALIDATE,
+  tags: [CACHE_TAGS.portfolio],
+});
+
+export const fetchTestimonials = unstable_cache(fetchTestimonialsUncached, ["testimonials"], {
+  revalidate: PUBLIC_REVALIDATE,
+  tags: [CACHE_TAGS.testimonials],
+});

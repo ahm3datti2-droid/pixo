@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { getPublicClient } from "./supabase";
 import type { SiteSettings } from "./types";
 
@@ -16,7 +17,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 };
 
 /** إعدادات المتجر: من قاعدة البيانات لو متاحة، وإلا الافتراضية */
-export async function getSettings(): Promise<SiteSettings> {
+async function getSettingsUncached(): Promise<SiteSettings> {
   try {
     const supabase = getPublicClient();
     if (!supabase) return DEFAULT_SETTINGS;
@@ -27,3 +28,12 @@ export async function getSettings(): Promise<SiteSettings> {
     return DEFAULT_SETTINGS;
   }
 }
+
+/** إعدادات مكاشة للصفحات العامة (5 دقائق + إبطال فوري من الأدمن) */
+export const getSettings = unstable_cache(getSettingsUncached, ["settings"], {
+  revalidate: 300,
+  tags: ["settings"],
+});
+
+/** نسخة طازة لصفحة إتمام الطلب — بيانات الدفع لازم تكون لحظية */
+export const getSettingsFresh = getSettingsUncached;
