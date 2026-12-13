@@ -78,7 +78,10 @@ export async function POST(req: Request) {
   // مصدر الطلب: استشارة من الفورم أو من مساعد الشات في الموقع.
   // أي قيمة بره القائمة المسموحة بتتجاهل وبترجع للافتراضي.
   const rawSource = (body as { source?: unknown } | null)?.source;
-  const source = rawSource === "chat" || rawSource === "consultation" ? rawSource : "consultation";
+  const source =
+    rawSource === "chat" || rawSource === "consultation" || rawSource === "store-offer" || rawSource === "website-design"
+      ? rawSource
+      : "consultation";
 
   const leadRow = {
     name: input.name,
