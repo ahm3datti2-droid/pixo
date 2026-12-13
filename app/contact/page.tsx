@@ -5,7 +5,7 @@ import { getSettings } from "@/lib/settings";
 import { whatsappLink } from "@/lib/utils";
 import { pageSeo } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   ...pageSeo("/contact"),
