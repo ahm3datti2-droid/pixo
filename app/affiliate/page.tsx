@@ -3,6 +3,8 @@ import Link from "next/link";
 import AffiliateRegisterForm from "./RegisterForm";
 import { pageSeo } from "@/lib/seo";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   ...pageSeo("/affiliate"),
   title: "اكسب مع Pixo — برنامج شركاء التسويق",
