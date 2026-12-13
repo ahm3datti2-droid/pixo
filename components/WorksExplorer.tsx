@@ -29,15 +29,34 @@ const PIXO_OWN_ENTRY: PortfolioItem = {
 function hostOf(link: string | null): string | null {
   if (!link) return null;
   try {
-    return new URL(link).hostname.replace(/^www\./, "");
+    const url = new URL(link);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    return url.hostname.replace(/^www\./, "");
   } catch {
     return null;
   }
 }
 
+const OWN_TITLES = ["pixo", "دليل خدمات الإسماعيلية", "خدمات التل الكبير", "أوربانو", "urbano"];
+
 function isOwnProject(item: PortfolioItem): boolean {
   const host = hostOf(item.link);
-  return host !== null && OWN_HOSTS.has(host);
+  if (host !== null && OWN_HOSTS.has(host)) return true;
+  // لو الرابط ناقص في قاعدة البيانات، الاسم بيحسم: مشاريع Pixo الخاصة
+  // الأربعة معروفين بالاسم ومش بيظهروا أبداً ضمن مشاريع العملاء
+  const title = item.title.trim().toLowerCase();
+  return OWN_TITLES.some((own) => title === own || title.startsWith(`${own} `) || title.startsWith(`${own} —`));
+}
+
+/** رابط قابل للزيارة فعلاً: http أو https كامل، مش فاضي ولا ناقص */
+function visitableLink(link: string | null): string | null {
+  if (!link) return null;
+  try {
+    const url = new URL(link);
+    return url.protocol === "http:" || url.protocol === "https:" ? link : null;
+  } catch {
+    return null;
+  }
 }
 
 type Bucket = "stores" | "sites" | "systems" | "platforms";
@@ -225,15 +244,15 @@ function WorkCard({
               {item.title.trim().charAt(0)}
             </div>
           )}
-          {ownBadge && (
-            <span className="absolute start-3 top-3 rounded-full border border-white/25 bg-[#17102e]/85 px-2.5 py-1 text-[11px] font-bold text-white sm:start-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-xs">
-              مشروع خاص بـ Pixo
-            </span>
-          )}
         </div>
       </div>
 
       <div className="flex flex-1 flex-col p-4 sm:p-6">
+        {ownBadge && (
+          <p className="mb-2 w-fit rounded-full bg-primary px-2.5 py-1 text-[11px] font-bold text-white sm:px-3 sm:text-xs">
+            مشروع خاص بـ Pixo
+          </p>
+        )}
         {item.category && (
           <p
             className={`inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold sm:gap-2 sm:px-3 sm:py-1 sm:text-xs ${
@@ -253,8 +272,8 @@ function WorkCard({
         </h3>
 
         <div className="mt-auto flex flex-wrap gap-2 pt-4 sm:gap-2.5 sm:pt-6">
-          {item.link && !stoppedStudy && (
-            <a href={item.link} target="_blank" rel="noopener noreferrer" className={BTN_VISIT}>
+          {visitableLink(item.link) && !stoppedStudy && (
+            <a href={visitableLink(item.link) as string} target="_blank" rel="noopener noreferrer" className={BTN_VISIT}>
               زيارة المشروع
               <ExternalIcon />
             </a>
@@ -287,7 +306,9 @@ export default function WorksExplorer({
   const { clientProjects, ownProjects } = useMemo(() => {
     const own = portfolio.filter(isOwnProject);
     const clients = portfolio.filter((item) => !isOwnProject(item));
-    const hasPixo = own.some((item) => hostOf(item.link) === "pixoeg.store");
+    const hasPixo = own.some(
+      (item) => hostOf(item.link) === "pixoeg.store" || item.title.trim().toLowerCase().startsWith("pixo")
+    );
     return {
       clientProjects: clients,
       ownProjects: hasPixo ? own : [PIXO_OWN_ENTRY, ...own],
@@ -323,6 +344,9 @@ export default function WorksExplorer({
 
   const total = clientProjects.length + ownProjects.length;
   const showClients = activeFilter !== "own";
+  // فلتر نوع معين (متاجر/مواقع/أنظمة/منصات) بيصفّي الصفحة كلها،
+  // فمشاريع Pixo الخاصة بتظهر بس مع «الكل» أو فلترها هي
+  const showOwn = activeFilter === "all" || activeFilter === "own";
 
   return (
     <>
@@ -348,13 +372,14 @@ export default function WorksExplorer({
             </span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-300 sm:mt-6 sm:text-lg">
-            {total} مشروع منشور تقدر تشوفه بنفسك دلوقتي: {clientProjects.length} مشروع سلّمناه
+            {total} مشروع في سابقة أعمالنا: {clientProjects.length} مشروع سلّمناه
             لعملائنا، و{ownProjects.length} مشروع خاص بينا بنشغّله كل يوم.
+            المشاريع الشغالة تقدر تزورها بنفسك من الكارت بتاعها.
           </p>
 
           <div className="mx-auto mt-7 grid max-w-xl grid-cols-3 items-stretch gap-2 sm:mt-10 sm:flex sm:max-w-2xl sm:justify-center sm:gap-3">
             {[
-              { value: total, label: "مشروع منشور" },
+              { value: total, label: "مشروع في المعرض" },
               { value: clientProjects.length, label: "مشروع عملاء" },
               { value: ownProjects.length, label: "مشروع خاص بـ Pixo" },
             ].map((stat) => (
@@ -448,7 +473,8 @@ export default function WorksExplorer({
         </section>
       )}
 
-      {/* مشاريع Pixo الخاصة — شريط داكن، ودايماً ظاهرة */}
+      {/* مشاريع Pixo الخاصة — شريط داكن */}
+      {showOwn && (
       <section className="relative overflow-hidden bg-night py-14 sm:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute -top-20 end-1/4 h-52 w-52 rounded-full bg-primary/30 blur-[70px] sm:-top-32 sm:h-80 sm:w-80 sm:blur-[110px]" />
@@ -519,6 +545,7 @@ export default function WorksExplorer({
           </Reveal>
         </div>
       </section>
+      )}
     </>
   );
 }

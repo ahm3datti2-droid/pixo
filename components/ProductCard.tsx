@@ -10,12 +10,19 @@ import ProductVisual from "./ProductVisual";
  * بادج واحد بس، وللخصم الحقيقي فقط.
  */
 export default function ProductCard({ product }: { product: Product }) {
+  // سعر صفر = منتج بعرض سعر فقط: مفيش شراء مباشر ولا سعر معروض
+  const isQuoteOnly = product.price <= 0;
+  // AI Workforce: التفعيل بالتواصل والدفع بعد التفعيل، من غير دفع مقدم
+  const isAiWorkforce = product.slug === "pixo-ai-workforce";
+  const monthlyFee = product.details?.monthly_fee ?? null;
   const discount =
-    product.old_price && product.old_price > product.price
+    !isQuoteOnly && product.old_price && product.old_price > product.price
       ? Math.round(((product.old_price - product.price) / product.old_price) * 100)
       : 0;
   const productHref = `/products/${encodeURIComponent(product.slug)}`;
   const checkoutHref = `/checkout/${encodeURIComponent(product.slug)}`;
+  const primaryHref = isQuoteOnly || isAiWorkforce ? "/consultation" : checkoutHref;
+  const primaryLabel = isQuoteOnly ? "اطلب عرض سعر" : isAiWorkforce ? "اطلب التفعيل" : "اطلب الآن";
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/70 bg-gradient-to-b from-white to-[#FBF9FF] shadow-sm transition duration-300 motion-safe:hover:-translate-y-1 hover:border-primary/35 dark:border-white/10 dark:from-white/[0.07] dark:to-white/[0.04] dark:hover:border-primary/50 sm:rounded-[24px] sm:shadow-[0_10px_36px_-18px_rgba(16,16,24,0.28)] sm:hover:shadow-[0_24px_48px_-20px_rgba(108,77,255,0.45)] sm:dark:shadow-[0_10px_36px_-18px_rgba(0,0,0,0.8)]">
@@ -72,25 +79,47 @@ export default function ProductCard({ product }: { product: Product }) {
 
         <div className="mt-auto pt-4 sm:pt-5">
           <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 border-t border-line/80 pt-3 dark:border-white/10 sm:pt-4">
-            <span className="font-heading text-xl font-extrabold text-ink dark:text-white sm:text-2xl">
-              {formatPrice(product.price)}
-              {product.delivery_type === "subscription" && (
-                <span className="text-xs font-medium text-secondary dark:text-slate-400"> / شهرياً</span>
-              )}
-            </span>
+            {isQuoteOnly ? (
+              <span className="font-heading text-xl font-extrabold text-ink dark:text-white sm:text-2xl">
+                اطلب عرض سعر
+              </span>
+            ) : (
+              <span className="font-heading text-xl font-extrabold text-ink dark:text-white sm:text-2xl">
+                {formatPrice(product.price)}
+                {product.delivery_type === "subscription" && (
+                  <span className="text-xs font-medium text-secondary dark:text-slate-400"> / شهرياً</span>
+                )}
+              </span>
+            )}
             {discount > 0 && product.old_price && (
               <span className="text-sm text-secondary line-through dark:text-slate-500">
                 {formatPrice(product.old_price)}
               </span>
             )}
           </div>
+          {isQuoteOnly && (
+            <p className="mt-1.5 text-xs font-semibold text-secondary dark:text-slate-400">
+              السعر بيتحدد حسب نطاق التنفيذ المطلوب
+            </p>
+          )}
+          {!isQuoteOnly && monthlyFee != null && monthlyFee > 0 && (
+            <p className="mt-1.5 text-xs font-semibold text-secondary dark:text-slate-400">
+              سعر الإعداد مرة واحدة
+              {isAiWorkforce ? " والدفع بعد التفعيل" : ""}، ويضاف دعم فني شهري {formatPrice(monthlyFee)} / شهرياً
+            </p>
+          )}
+          {!isQuoteOnly && product.delivery_type === "subscription" && product.slug.startsWith("باقة-تسويق") && (
+            <p className="mt-1.5 text-xs font-semibold text-secondary dark:text-slate-400">
+              اشتراك شهري، وميزانية الإعلانات غير مشمولة في سعر الإدارة
+            </p>
+          )}
 
           <div className="mt-3 flex items-stretch gap-2 sm:mt-4 sm:gap-2.5">
             <Link
-              href={checkoutHref}
+              href={primaryHref}
               className="flex flex-1 items-center justify-center rounded-full bg-gradient-to-l from-primary to-primary-dark px-3 py-2.5 text-center text-sm font-extrabold text-white shadow-md shadow-primary/25 transition duration-300 hover:shadow-primary/45 hover:brightness-110 sm:px-4 sm:py-3 sm:shadow-lg sm:shadow-primary/30"
             >
-              اطلب الآن
+              {primaryLabel}
             </Link>
             <Link
               href={productHref}

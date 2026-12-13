@@ -3,6 +3,7 @@
 import { useState } from "react";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { readAttribution } from "@/lib/attribution";
+import { trackLead, trackSelectPackage } from "@/lib/pixel";
 
 const BUSINESS_TYPES = [
   "مطعم أو كافيه",
@@ -95,6 +96,14 @@ export default function ConsultationForm({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) return setError(data.error || "حصلت مشكلة — حاول تاني");
+      // حدث Lead لميتا بعد نجاح إرسال طلب الاستشارة فعلاً
+      trackLead(
+        {
+          contentName: service || undefined,
+          value: budgetNumber && budgetNumber > 0 ? budgetNumber : undefined,
+        },
+        `lead_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`
+      );
       setSent(true);
     } catch {
       setError("تعذر الاتصال بالسيرفر — حاول تاني أو كلمنا واتساب");
@@ -174,7 +183,15 @@ export default function ConsultationForm({
         </div>
         <div>
           <label htmlFor="cs-service" className={labelCls}>الخدمة المطلوبة</label>
-          <select id="cs-service" value={service} onChange={(e) => setService(e.target.value)} className={inputCls}>
+          <select
+            id="cs-service"
+            value={service}
+            onChange={(e) => {
+              setService(e.target.value);
+              if (e.target.value) trackSelectPackage({ contentName: e.target.value });
+            }}
+            className={inputCls}
+          >
             <option value="">اختار الخدمة</option>
             {serviceOptions.map((s) => (
               <option key={s} value={s}>{s}</option>

@@ -4,11 +4,41 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { Category, Product } from "@/lib/types";
-import { DELIVERY_TYPE_LABELS } from "@/lib/utils";
+import { DELIVERY_TYPE_LABELS, formatPrice } from "@/lib/utils";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 
 type Sort = "newest" | "price-asc" | "price-desc";
+type PriceRange = "all" | "quote" | "under-1000" | "1000-3000" | "3000-6000" | "over-6000";
+
+/** توحيد حروف عربية شائعة عشان البحث الفوري يلاقي النتيجة مهما اتكتبت */
+function normalizeArabic(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[إأآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي");
+}
+
+function matchesPriceRange(product: Product, range: PriceRange): boolean {
+  if (range === "all") return true;
+  if (range === "quote") return product.price <= 0;
+  if (product.price <= 0) return false;
+  if (range === "under-1000") return product.price < 1000;
+  if (range === "1000-3000") return product.price >= 1000 && product.price <= 3000;
+  if (range === "3000-6000") return product.price > 3000 && product.price <= 6000;
+  return product.price > 6000;
+}
+
+/** الباقات المجمعة اللي بتتقارن في جدول المقارنة تحت الشبكة */
+const BUNDLE_SLUGS = [
+  "باقة-البداية-الكاملة-متجر-تسويق",
+  "باقة-الانطلاقة",
+  "باقة-النمو",
+  "باقة-التوسع",
+];
 
 export default function ShopClient({
   products,
@@ -21,6 +51,7 @@ export default function ShopClient({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(searchParams.get("category") ?? "all");
   const [delivery, setDelivery] = useState<string>("all");
+  const [priceRange, setPriceRange] = useState<PriceRange>("all");
   const [sort, setSort] = useState<Sort>("newest");
 
   const mains = useMemo(
@@ -44,22 +75,35 @@ export default function ShopClient({
     products.filter((p) => p.category_id === cat.id || p.category_name === cat.name).length;
 
   const filtered = useMemo(() => {
+    const q = normalizeArabic(query.trim());
     let list = products.filter((p) => {
-      const q = query.trim();
-      const matchesQuery =
-        !q || p.name.includes(q) || p.short_description.includes(q) || (p.category_name ?? "").includes(q);
+      const haystack = normalizeArabic(
+        [p.name, p.short_description, p.category_name ?? "", ...(p.features ?? [])].join(" "),
+      );
+      const matchesQuery = !q || q.split(/\s+/).every((word) => haystack.includes(word));
       const matchesCategory =
         category === "all" ||
         !selectedCat ||
         visibleCats.some((vc) => p.category_id === vc.id || p.category_name === vc.name);
       const matchesDelivery = delivery === "all" || p.delivery_type === delivery;
-      return matchesQuery && matchesCategory && matchesDelivery;
+      return matchesQuery && matchesCategory && matchesDelivery && matchesPriceRange(p, priceRange);
     });
-    if (sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
-    if (sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+    // منتجات عرض السعر (سعر صفر) دايما في الآخر عند الترتيب بالسعر
+    const priceKey = (p: Product) => (p.price <= 0 ? Number.POSITIVE_INFINITY : p.price);
+    if (sort === "price-asc") list = [...list].sort((a, b) => priceKey(a) - priceKey(b));
+    if (sort === "price-desc")
+      list = [...list].sort((a, b) => (b.price <= 0 ? -1 : b.price) - (a.price <= 0 ? -1 : a.price));
     if (sort === "newest") list = [...list].sort((a, b) => a.sort_order - b.sort_order);
     return list;
-  }, [products, query, category, delivery, sort, selectedCat, visibleCats]);
+  }, [products, query, category, delivery, priceRange, sort, selectedCat, visibleCats]);
+
+  const bundles = useMemo(
+    () =>
+      BUNDLE_SLUGS.map((slug) => products.find((p) => p.slug === slug)).filter(
+        (p): p is Product => Boolean(p),
+      ),
+    [products],
+  );
 
   const inputCls =
     "w-full rounded-full border border-[#E6DEFF] bg-gradient-to-b from-white to-[#F6F2FF] px-4 py-2.5 text-base text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/25 dark:border-white/15 dark:from-white/[0.08] dark:to-white/[0.05] dark:text-white dark:shadow-none sm:px-5 sm:py-3 sm:text-sm";
@@ -97,7 +141,7 @@ export default function ShopClient({
             aria-label="ابحث عن منتج"
           />
         </div>
-        <div className="mt-3 grid gap-2.5 sm:mt-4 sm:grid-cols-3 sm:gap-3">
+        <div className="mt-3 grid gap-2.5 sm:mt-4 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
           <select value={category} onChange={(e) => setCategory(e.target.value)} className={inputCls} aria-label="التصنيف">
             <option value="all">كل التصنيفات</option>
             {mains.map((m) => (
@@ -119,6 +163,14 @@ export default function ShopClient({
             <option value="instant_download">{DELIVERY_TYPE_LABELS.instant_download}</option>
             <option value="service">{DELIVERY_TYPE_LABELS.service}</option>
             <option value="subscription">{DELIVERY_TYPE_LABELS.subscription}</option>
+          </select>
+          <select value={priceRange} onChange={(e) => setPriceRange(e.target.value as PriceRange)} className={inputCls} aria-label="نطاق السعر">
+            <option value="all">كل الأسعار</option>
+            <option value="under-1000">أقل من 1,000 ج.م</option>
+            <option value="1000-3000">من 1,000 لـ 3,000 ج.م</option>
+            <option value="3000-6000">من 3,000 لـ 6,000 ج.م</option>
+            <option value="over-6000">أكتر من 6,000 ج.م</option>
+            <option value="quote">بعرض سعر</option>
           </select>
           <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={inputCls} aria-label="الترتيب">
             <option value="newest">الأحدث</option>
@@ -228,7 +280,7 @@ export default function ShopClient({
 
       <p className="mt-6 text-[13px] font-semibold text-secondary dark:text-slate-400 sm:mt-7 sm:text-sm">
         {filtered.length === 0
-          ? query.trim() || delivery !== "all"
+          ? query.trim() || delivery !== "all" || priceRange !== "all"
             ? "مفيش منتجات مطابقة لبحثك — جرّب كلمة تانية أو غيّر الفلاتر."
             : "لسه مفيش منتجات في التصنيف ده."
           : `عرض ${filtered.length} منتج`}
@@ -241,6 +293,84 @@ export default function ShopClient({
           </Reveal>
         ))}
       </div>
+
+      {/* مقارنة الباقات المجمعة — الأسعار والمحتوى من الكتالوج نفسه */}
+      {bundles.length >= 2 && (
+        <section className="mt-12 sm:mt-14" aria-label="مقارنة الباقات">
+          <h2 className="font-heading text-2xl font-extrabold text-ink dark:text-white">قارن بين الباقات</h2>
+          <p className="mt-2 text-sm leading-relaxed text-secondary dark:text-slate-400">
+            كل باقة بسعر أقل من شراء مكوناتها لوحدها. باقات التسويق الشهرية تجديدها بعد الشهر الأول بسعر
+            الباقة الشهرية، وميزانية الإعلانات غير مشمولة في سعر الإدارة.
+          </p>
+          <div className="mt-5 overflow-x-auto rounded-3xl border border-white/70 bg-white/80 shadow-sm dark:border-white/10 dark:bg-white/[0.04]">
+            <table className="w-full min-w-[640px] text-right text-sm">
+              <thead>
+                <tr className="border-b border-line/80 dark:border-white/10">
+                  <th className="p-4 font-bold text-slate-400">وجه المقارنة</th>
+                  {bundles.map((b) => (
+                    <th key={b.id} className="p-4 font-heading font-extrabold text-ink dark:text-white">
+                      <Link href={`/products/${encodeURIComponent(b.slug)}`} className="hover:text-primary dark:hover:text-violet-300">
+                        {b.name}
+                      </Link>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-line/60 dark:border-white/5">
+                  <th className="p-4 font-bold text-slate-400">يدفع الآن</th>
+                  {bundles.map((b) => (
+                    <td key={b.id} className="p-4 font-extrabold text-primary dark:text-accent">
+                      {b.price > 0 ? formatPrice(b.price) : "اطلب عرض سعر"}
+                      {b.old_price && b.old_price > b.price && (
+                        <span className="mr-2 text-xs font-semibold text-slate-400 line-through">{formatPrice(b.old_price)}</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+                <tr className="border-b border-line/60 dark:border-white/5">
+                  <th className="p-4 font-bold text-slate-400">مدة التسليم</th>
+                  {bundles.map((b) => (
+                    <td key={b.id} className="p-4 text-secondary dark:text-slate-300">{b.delivery_time ?? "يُتفق عليه عند الطلب"}</td>
+                  ))}
+                </tr>
+                <tr className="border-b border-line/60 align-top dark:border-white/5">
+                  <th className="p-4 font-bold text-slate-400">الباقة فيها إيه؟</th>
+                  {bundles.map((b) => (
+                    <td key={b.id} className="p-4 leading-relaxed text-secondary dark:text-slate-300">
+                      {(b.features ?? []).length > 0 ? (
+                        <ul className="space-y-1.5">
+                          {(b.features ?? []).map((f) => (
+                            <li key={f} className="flex items-start gap-1.5">
+                              <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-bold text-emerald-600 dark:bg-emerald-500/20">✓</span>
+                              <span>{f}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        b.short_description
+                      )}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th className="p-4 font-bold text-slate-400">الطلب</th>
+                  {bundles.map((b) => (
+                    <td key={b.id} className="p-4">
+                      <Link
+                        href={b.price > 0 ? `/checkout/${encodeURIComponent(b.slug)}` : "/consultation"}
+                        className="inline-block rounded-full bg-gradient-to-l from-primary to-primary-dark px-4 py-2 text-[13px] font-extrabold text-white shadow-md shadow-primary/25 transition duration-300 hover:brightness-110"
+                      >
+                        {b.price > 0 ? "اطلب الباقة" : "اطلب عرض سعر"}
+                      </Link>
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

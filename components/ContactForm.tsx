@@ -66,13 +66,13 @@ export default function ContactForm() {
       </div>
       <div>
         <label htmlFor="ct-msg" className="mb-1.5 block text-sm font-bold text-ink dark:text-white">رسالتك *</label>
-        <textarea id="ct-msg" value={message} onChange={(e) => setMessage(e.target.value)} rows={5} className={inputCls} placeholder="اكتب استفسارك أو فكرة مشروعك…" />
+        <textarea id="ct-msg" value={message} onChange={(e) => setMessage(e.target.value)} rows={5} className={inputCls} placeholder="اكتب استفسارك أو فكرة مشروعك" />
       </div>
       {/* Honeypot — حقل مخفي ضد السبام */}
       <input type="text" name="website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {error && <p className="rounded-2xl bg-rose-50 p-3 text-sm font-semibold text-rose-600 dark:bg-rose-500/10">{error}</p>}
       <button type="submit" disabled={loading} className="w-full rounded-full bg-primary py-3.5 font-extrabold text-white shadow-lg shadow-primary/30 transition hover:bg-primary-dark disabled:opacity-60">
-        {loading ? "جاري الإرسال…" : "ابعت رسالتك"}
+        {loading ? "جاري الإرسال" : "ابعت رسالتك"}
       </button>
     </form>
   );

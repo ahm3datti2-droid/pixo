@@ -44,6 +44,10 @@ const PROBLEM_BY_SLUG: Record<string, string> = {
     "فاتح بيزنس جديد ومحتاج تبدأ أونلاين صح من غير ما تستنى أسابيع. الباقة بتجهز لك اللوجو والكارت الديجيتال وواتساب بيزنس وتسجيل النشاط على خرائط جوجل، كل ده في باقة واحدة وبسعر ثابت.",
   "عرض-البلاك-فرايدي":
     "تجهيز كل اللي بيزنسك محتاجه عشان يبقى أونلاين خدمة خدمة بيكلف أكتر من طلبهم مع بعض. العرض بيجمع الموقع والمنيو أو البديل المناسب لنشاطك واللوجو والموشن والتصميمات في عرض واحد وبسعر واحد.",
+  "متجر-إلكتروني-احترافي":
+    "المتجر الأساسي مناسب للبداية، لكن لو منتجاتك كتير أو عايز تصميم مخصص بالكامل وصفحة عروض وخصومات ومتابعة لزيارات متجرك، المتجر الاحترافي بيديك منتجات غير محدودة وتصميم مخصص وربط بجوجل أناليتكس، والعميل يطلب مباشرة على واتساب.",
+  "تصميم-مواقع-الشركات":
+    "شركتك محتاجة موقع تعريفي يعرض خدماتها بشكل احترافي ويحوّل الزوار لطلبات تواصل، وكل شركة ليها نطاق مختلف في الصفحات والمحتوى والخصائص. عشان كده السعر بيتحدد حسب النطاق المطلوب، وبنرجع لك بعرض سعر واضح قبل ما تبدأ.",
   "باقة-البداية-الكاملة-متجر-تسويق":
     "البداية أونلاين محتاجة متجر جاهز وتسويق يوصل الناس ليه من أول أسبوع. الباقة بتجمع المتجر الإلكتروني مع أول شهر من باقة التسويق Basic بسعر أقل من شراء كل حاجة لوحدها.",
 };
@@ -51,6 +55,7 @@ const PROBLEM_BY_SLUG: Record<string, string> = {
 /** تجربة مباشرة جاهزة لمنتجات معينة لو مفيش demo_url في البيانات */
 const DEMO_BY_SLUG: Record<string, string> = {
   "متجر-إلكتروني-بطلب-على-واتساب": "/demo",
+  "متجر-إلكتروني-احترافي": "/demo",
   "منيو-ديجيتال-qr-للمطاعم-والكافيهات": "/demo/menu",
 };
 
@@ -114,12 +119,19 @@ export default function ProductDetails({
   works: CaseStudy[];
   whatsappNumber: string;
 }) {
-  const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
+  // سعر صفر = عرض سعر فقط، وAI Workforce تفعيل بالتواصل من غير دفع مقدم
+  const isQuoteOnly = product.price <= 0;
+  const isAiWorkforce = product.slug === "pixo-ai-workforce";
+  const monthlyFee = product.details?.monthly_fee ?? null;
+  // باقة بنفس السعر الأساسي (زي «أساسي») هي الاختيار الافتراضي،
+  // ومفيش زر «السعر الأساسي» مكرر جنبها بنفس السعر
+  const basePackage = product.packages.find((p) => p.price === product.price) ?? null;
+  const [selectedPackage, setSelectedPackage] = useState<string | null>(basePackage?.id ?? null);
   const [activeImage, setActiveImage] = useState(0);
 
   const pkg = product.packages.find((p) => p.id === selectedPackage) ?? null;
   const price = pkg ? pkg.price : product.price;
-  const hasPackages = product.packages.length > 0;
+  const hasPackages = product.packages.length > 0 && !isQuoteOnly && !isAiWorkforce;
   // المعرض بيعرض كل صور البانر الحقيقية بتاعة المنتج من قاعدة البيانات
   // أو الـfallback زي ما هي، من غير أي رسومات بديلة.
   const images = product.images ?? [];
@@ -146,7 +158,14 @@ export default function ProductDetails({
         ? [{ label: "رسوم التجديد والاستضافة", value: "إن وجدت بتتوضح قبل تأكيد الطلب" }]
         : []),
     ...(revisionsSupport ? [{ label: "التعديلات والدعم", value: revisionsSupport }] : []),
-    { label: "الدفع", value: "إنستاباي أو فودافون كاش" },
+    {
+      label: "الدفع",
+      value: isQuoteOnly
+        ? "حسب عرض السعر المتفق عليه قبل التنفيذ"
+        : isAiWorkforce
+          ? "الدفع بعد التفعيل، من غير دفع مقدم"
+          : "إنستاباي أو فودافون كاش",
+    },
   ];
   // المميزات بتظهر حتى لو فيه «الباقة فيها إيه؟» — بس من غير تكرار العناوين نفسها
   const includedTitles = product.details?.included?.items.map((i) => i.title) ?? [];
@@ -211,12 +230,33 @@ export default function ProductDetails({
           <p className="mt-3 text-lg leading-relaxed text-secondary dark:text-slate-400">{product.short_description}</p>
 
           <div className="glass-icon mt-5 inline-flex items-end gap-3 rounded-[20px] px-5 py-3.5">
-            <span className="font-heading text-4xl font-extrabold text-primary dark:text-accent">{formatPrice(price)}</span>
-            {product.old_price && product.old_price > product.price && !pkg && (
+            {isQuoteOnly ? (
+              <span className="font-heading text-3xl font-extrabold text-primary dark:text-accent">اطلب عرض سعر</span>
+            ) : (
+              <span className="font-heading text-4xl font-extrabold text-primary dark:text-accent">{formatPrice(price)}</span>
+            )}
+            {!isQuoteOnly && product.old_price && product.old_price > product.price && (!pkg || pkg.id === basePackage?.id) && (
               <span className="pb-1 text-lg text-slate-400 line-through">{formatPrice(product.old_price)}</span>
             )}
-            {product.delivery_type === "subscription" && <span className="pb-1 text-sm text-slate-400">/ شهرياً</span>}
+            {!isQuoteOnly && product.delivery_type === "subscription" && <span className="pb-1 text-sm text-slate-400">/ شهرياً</span>}
           </div>
+          {isQuoteOnly && (
+            <p className="mt-2 text-sm font-semibold text-secondary dark:text-slate-400">
+              السعر بيتحدد حسب نطاق الموقع وعدد الصفحات والخصائص المطلوبة، وبيوصلك في عرض سعر واضح قبل أي التزام.
+            </p>
+          )}
+          {!isQuoteOnly && monthlyFee != null && monthlyFee > 0 && (
+            <p className="mt-2 text-sm font-semibold text-secondary dark:text-slate-400">
+              سعر الإعداد مرة واحدة: {formatPrice(price)}
+              {isAiWorkforce ? " والدفع بعد التفعيل" : ""}. ويضاف دعم فني شهري {formatPrice(monthlyFee)} / شهرياً
+              منفصل عن سعر الإعداد.
+            </p>
+          )}
+          {!isQuoteOnly && product.delivery_type === "subscription" && product.slug.startsWith("باقة-تسويق") && (
+            <p className="mt-2 text-sm font-semibold text-secondary dark:text-slate-400">
+              اشتراك شهري، وميزانية الإعلانات غير مشمولة في سعر الإدارة.
+            </p>
+          )}
 
           {hasPackages && (
             <div className="mt-6">
@@ -243,6 +283,7 @@ export default function ProductDetails({
                     </button>
                   );
                 })}
+                {!basePackage && (
                 <button
                   type="button"
                   onClick={() => setSelectedPackage(null)}
@@ -258,6 +299,7 @@ export default function ProductDetails({
                     {product.features.slice(0, 3).join(" • ")}
                   </span>
                 </button>
+                )}
               </div>
             </div>
           )}
@@ -268,17 +310,40 @@ export default function ProductDetails({
               {...(demoHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="glass-icon mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-bold text-primary transition duration-300 hover:text-primary-dark dark:text-accent dark:hover:text-white"
             >
-              ▶ تجربة مباشرة
+              <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              تجربة مباشرة
             </a>
           )}
 
           <div className="mt-6 space-y-3">
-            <Link
-              href={checkoutHref}
-              className="block rounded-full bg-gradient-to-l from-primary to-primary-dark py-4 text-center text-lg font-extrabold text-white shadow-xl shadow-primary/35 transition duration-300 hover:brightness-110"
-            >
-              اطلب دلوقتي — {formatPrice(price)}
-            </Link>
+            {isQuoteOnly ? (
+              <Link
+                href="/consultation"
+                className="block rounded-full bg-gradient-to-l from-primary to-primary-dark py-4 text-center text-lg font-extrabold text-white shadow-xl shadow-primary/35 transition duration-300 hover:brightness-110"
+              >
+                اطلب عرض سعر
+              </Link>
+            ) : isAiWorkforce ? (
+              <>
+                <Link
+                  href="/consultation"
+                  className="block rounded-full bg-gradient-to-l from-primary to-primary-dark py-4 text-center text-lg font-extrabold text-white shadow-xl shadow-primary/35 transition duration-300 hover:brightness-110"
+                >
+                  اطلب التفعيل
+                </Link>
+                <p className="text-center text-sm font-semibold text-secondary dark:text-slate-400">
+                  من غير دفع مقدم — الدفع بعد التفعيل، وحدود الدعم وتكاليف التشغيل بتتوضح قبل التعاقد.
+                </p>
+              </>
+            ) : (
+              <Link
+                href={checkoutHref}
+                className="block rounded-full bg-gradient-to-l from-primary to-primary-dark py-4 text-center text-lg font-extrabold text-white shadow-xl shadow-primary/35 transition duration-300 hover:brightness-110"
+              >
+                اطلب دلوقتي — {formatPrice(price)}
+                {product.delivery_type === "subscription" ? " / شهرياً" : ""}
+              </Link>
+            )}
             <WhatsAppButton
               href={waHref}
               source="product-page"
@@ -394,7 +459,7 @@ export default function ProductDetails({
           <ul className="mt-4 space-y-3">
             {product.details.tips.items.map((tip) => (
               <li key={tip} className="flex items-start gap-2.5 text-secondary dark:text-slate-300">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-sm font-bold text-amber-600 dark:text-amber-400">💡</span>
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-amber-600 dark:text-amber-400"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true"><path d="M9 18h6" /><path d="M10 22h4" /><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z" /></svg></span>
                 <span className="leading-relaxed">{tip}</span>
               </li>
             ))}
@@ -447,17 +512,25 @@ export default function ProductDetails({
           <details className="rounded-[20px] border border-white/70 bg-white/70 p-5 shadow-[0_14px_36px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
             <summary className="cursor-pointer list-none font-bold text-ink dark:text-white">إزاي أطلب المنتج ده؟</summary>
             <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">
-              اضغط على زر «اطلب دلوقتي»، املى بياناتك، وادفع بإنستاباي أو فودافون كاش، وارفع سكرين شوت التحويل. هنأكد طلبك ونبدأ التنفيذ أو نبعت لك رابط التحميل. ولو عندك سؤال قبل ما تطلب، زر «استفسر واتساب» بيفتح رسالة جاهزة فيها اسم المنتج.
+              {isQuoteOnly
+                ? "اضغط على زر «اطلب عرض سعر» وسيب بياناتك، وهنكلمك نفهم نطاق الموقع المطلوب ونرجع لك بعرض سعر واضح قبل أي التزام. وتقدر كمان تستفسر على واتساب من الزر اللي فوق."
+                : isAiWorkforce
+                  ? "اضغط على زر «اطلب التفعيل» وسيب بياناتك، وهنكلمك نجهز الفريق الذكي على طبيعة نشاطك. الدفع بيكون بعد التفعيل، من غير أي دفع مقدم أو تحويل قبل ما الخدمة تشتغل."
+                  : "اضغط على زر «اطلب دلوقتي»، املى بياناتك، وادفع بإنستاباي أو فودافون كاش، وارفع سكرين شوت التحويل. هنأكد طلبك ونبدأ التنفيذ أو نبعت لك رابط التحميل. ولو عندك سؤال قبل ما تطلب، زر «استفسر واتساب» بيفتح رسالة جاهزة فيها اسم المنتج."}
             </p>
           </details>
           <details className="rounded-[20px] border border-white/70 bg-white/70 p-5 shadow-[0_14px_36px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
             <summary className="cursor-pointer list-none font-bold text-ink dark:text-white">هستلم إمتى؟</summary>
             <p className="mt-3 leading-relaxed text-secondary dark:text-slate-400">
-              {product.delivery_type === "instant_download"
-                ? "التحميل فوري — أول ما نأكد الدفع بيوصلك رابط التحميل، وتقدر تنزله من صفحة تتبع طلبك."
-                : product.delivery_time
-                  ? `مدة التسليم هي ${product.delivery_time} من تأكيد الدفع، وهنبلغك بكل خطوة على واتساب.`
-                  : "هنبلغك بمعاد التسليم على واتساب بعد تأكيد الدفع، وهنبلغك بكل خطوة لحد ما تستلم."}
+              {isQuoteOnly
+                ? "مدة التنفيذ بتتحدد في عرض السعر حسب نطاق الموقع المطلوب، وهنبلغك بكل خطوة على واتساب."
+                : isAiWorkforce
+                  ? "معاد التفعيل بيُتفق عليه عند التعاقد حسب طبيعة نشاطك، وهنبلغك بكل خطوة على واتساب."
+                  : product.delivery_type === "instant_download"
+                    ? "التحميل فوري — أول ما نأكد الدفع بيوصلك رابط التحميل، وتقدر تنزله من صفحة تتبع طلبك."
+                    : product.delivery_time
+                      ? `مدة التسليم هي ${product.delivery_time} من تأكيد الدفع، وهنبلغك بكل خطوة على واتساب.`
+                      : "هنبلغك بمعاد التسليم على واتساب بعد تأكيد الدفع، وهنبلغك بكل خطوة لحد ما تستلم."}
             </p>
           </details>
           <details className="rounded-[20px] border border-white/70 bg-white/70 p-5 shadow-[0_14px_36px_-24px_rgba(108,77,255,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.05]">
@@ -486,14 +559,16 @@ export default function ProductDetails({
       <div className="fixed inset-x-0 bottom-[calc(4.0625rem+env(safe-area-inset-bottom))] z-40 border-t border-white/60 bg-white/80 shadow-[0_-12px_36px_-18px_rgba(108,77,255,0.5)] backdrop-blur-xl dark:border-white/10 dark:bg-night/85 md:hidden">
         <div className="flex h-14 items-center gap-2 px-3">
           <div className="shrink-0 leading-tight">
-            <span className="block text-[11px] font-bold text-slate-400">السعر</span>
-            <span className="block text-base font-extrabold text-primary dark:text-accent">{formatPrice(price)}</span>
+            <span className="block text-[11px] font-bold text-slate-400">{isQuoteOnly ? "التسعير" : "السعر"}</span>
+            <span className="block text-base font-extrabold text-primary dark:text-accent">
+              {isQuoteOnly ? "حسب النطاق" : formatPrice(price)}
+            </span>
           </div>
           <Link
-            href={checkoutHref}
+            href={isQuoteOnly || isAiWorkforce ? "/consultation" : checkoutHref}
             className="flex h-11 flex-1 items-center justify-center rounded-full bg-gradient-to-l from-primary to-primary-dark text-base font-extrabold text-white shadow-lg shadow-primary/35"
           >
-            اطلب الآن
+            {isQuoteOnly ? "اطلب عرض سعر" : isAiWorkforce ? "اطلب التفعيل" : "اطلب الآن"}
           </Link>
           <WhatsAppButton
             href={waHref}

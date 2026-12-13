@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import type { Product, SiteSettings } from "@/lib/types";
 import { formatPrice, isValidEgyptianPhone, whatsappLink } from "@/lib/utils";
-import { trackPixel, trackPixelCustom } from "@/lib/pixel";
+import { trackPixelCustom } from "@/lib/pixel";
 import { getBrowserClient } from "@/lib/supabase";
 import { IMAGE_KINDS, validateUpload } from "@/lib/file-validation";
 import { readAttribution } from "@/lib/attribution";
@@ -19,11 +20,17 @@ export default function CheckoutForm({
   settings: SiteSettings;
   initialPackageId: string | null;
 }) {
-  const [selectedPackage, setSelectedPackage] = useState<string | null>(initialPackageId);
+  // باقة بنفس السعر الأساسي (زي «أساسي») هي الافتراضية، عشان السعر
+  // المعروض في العنوان والملخص يبقى سعر الباقة المختارة نفسه دايما
+  const basePackage = product.packages.find((p) => p.price === product.price) ?? null;
+  const [selectedPackage, setSelectedPackage] = useState<string | null>(
+    initialPackageId ?? basePackage?.id ?? null,
+  );
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [whatsappSameAsPhone, setWhatsappSameAsPhone] = useState(true);
   const [whatsapp, setWhatsapp] = useState("");
-  const [email, setEmail] = useState("");
+  const [businessType, setBusinessType] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [notes, setNotes] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"instapay" | "vodafone_cash">("instapay");
@@ -49,6 +56,12 @@ export default function CheckoutForm({
 
   const pkg = product.packages.find((p) => p.id === selectedPackage) ?? null;
   const basePrice = pkg ? pkg.price : product.price;
+  const isQuoteOnly = product.price <= 0;
+  const isAiWorkforce = product.slug === "pixo-ai-workforce";
+  const monthlyFee = product.details?.monthly_fee ?? null;
+  const isSubscription = product.delivery_type === "subscription";
+  const effectiveWhatsapp = whatsappSameAsPhone ? phone : whatsapp;
+  const hasActivityTypeField = Boolean(orderExtras?.fields?.some((f) => f.key === "activity_type"));
   const discount = coupon ? coupon.discount : 0;
   const total = useMemo(() => Math.max(0, basePrice - discount), [basePrice, discount]);
 
@@ -122,7 +135,7 @@ export default function CheckoutForm({
     let lastError = "";
     for (let i = 0; i < toUpload.length; i++) {
       const file = toUpload[i];
-      setUploadMsg(`جاري رفع الصور… ${base + i + 1} من ${base + toUpload.length}`);
+      setUploadMsg(`جاري رفع الصور: ${base + i + 1} من ${base + toUpload.length}`);
       const check = await validateUpload(file, IMAGE_KINDS);
       if (!check.ok) {
         lastError = check.error;
@@ -164,7 +177,7 @@ export default function CheckoutForm({
   async function applyCoupon() {
     const code = couponCode.trim();
     if (!code) return;
-    setCouponMsg("جاري التحقق من الكوبون…");
+    setCouponMsg("جاري التحقق من الكوبون");
     try {
       const res = await fetch("/api/coupons/validate", {
         method: "POST",
@@ -189,8 +202,8 @@ export default function CheckoutForm({
     setError("");
     if (!name.trim()) return setError("من فضلك اكتب اسمك بالكامل");
     if (!isValidEgyptianPhone(phone)) return setError("رقم الموبايل غير صحيح — اكتب رقم مصري يبدأ بـ 01");
-    if (!whatsapp.trim() || !isValidEgyptianPhone(whatsapp)) return setError("رقم الواتساب غير صحيح");
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError("الإيميل غير صحيح");
+    if (!effectiveWhatsapp.trim() || !isValidEgyptianPhone(effectiveWhatsapp))
+      return setError("رقم الواتساب غير صحيح — اكتب رقم مصري يبدأ بـ 01");
     if (receipt && receipt.size > 5 * 1024 * 1024) return setError("صورة الإيصال أكبر من 5 ميجا — اختار صورة أصغر");
     if (orderExtras?.product_count) {
       const n = Number(productCount);
@@ -218,10 +231,17 @@ export default function CheckoutForm({
       if (pkg) fd.append("package_id", pkg.id);
       fd.append("customer_name", name.trim());
       fd.append("phone", phone.trim());
-      fd.append("whatsapp", whatsapp.trim());
-      fd.append("email", email.trim());
+      fd.append("whatsapp", effectiveWhatsapp.trim());
+      fd.append("email", "");
       fd.append("business_name", businessName.trim());
-      fd.append("notes", notes.trim());
+      // نوع النشاط بيتبعت مع الملاحظات عشان يوصل للأدمن مع الطلب
+      const notesWithType = [
+        !hasActivityTypeField && businessType.trim() ? `نوع النشاط: ${businessType.trim()}` : "",
+        notes.trim(),
+      ]
+        .filter(Boolean)
+        .join("\n");
+      fd.append("notes", notesWithType);
       fd.append("payment_method", paymentMethod);
       fd.append("coupon_code", coupon ? coupon.code : "");
       fd.append("website", honeypot); // honeypot — لازم يفضل فاضي
@@ -253,14 +273,9 @@ export default function CheckoutForm({
       }
       setSuccess({ order_number: data.order_number, total: data.total, product_name: data.product_name });
       // نفس event_id بيتبعت من السيرفر عبر Conversions API — ميتا بتلغي التكرار.
+      // مفيش Purchase من المتصفح: الدفع يدوي، وحدث الشراء بيتبعت من السيرفر
+      // بس لما الأدمن يؤكد الدفع ويحوّل حالة الطلب لـ paid.
       const eventId = `order_${data.order_number}`;
-      trackPixel("Purchase", {
-        value: data.total,
-        currency: "EGP",
-        content_ids: [product.slug],
-        content_name: data.product_name,
-        content_type: "product",
-      }, eventId);
       // حدث إرسال الطلب — ده اللي حملات الموقع بتحسّن عليه، لأن الدفع
       // يدوي والطلب «مُرسَل» مش «مدفوع» لحد ما يتأكد الإيصال.
       trackPixelCustom("OrderSubmitted", {
@@ -277,6 +292,44 @@ export default function CheckoutForm({
     } finally {
       setLoading(false);
     }
+  }
+
+  // حماية إضافية: منتجات عرض السعر وAI Workforce مفيهاش دفع مقدم
+  // (صفحة إتمام الطلب بتمنع الوصول هنا أصلا، وده خط دفاع تاني)
+  if (isQuoteOnly || isAiWorkforce) {
+    return (
+      <div className="mx-auto max-w-2xl rounded-3xl border border-slate-100 bg-white p-8 text-center shadow-sm dark:border-white/10 dark:bg-white/5">
+        <h1 className="text-2xl font-extrabold text-ink dark:text-white">
+          {isQuoteOnly ? "اطلب عرض سعر" : "اطلب التفعيل"}
+        </h1>
+        <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">
+          {isQuoteOnly
+            ? `خدمة «${product.name}» سعرها بيتحدد حسب نطاق التنفيذ، فمفيش دفع مباشر. سيب بياناتك وهنرجع لك بعرض سعر واضح قبل أي التزام.`
+            : `خدمة «${product.name}» الدفع فيها بعد التفعيل، فمفيش تحويل ولا إيصال مطلوب دلوقتي. سيب بياناتك وهنكلمك نجهز التفعيل.`}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/consultation"
+            className="rounded-full bg-gradient-to-l from-primary to-primary-dark px-7 py-3.5 font-extrabold text-white shadow-lg shadow-primary/30 transition hover:brightness-110"
+          >
+            {isQuoteOnly ? "اطلب عرض سعر" : "اطلب التفعيل"}
+          </Link>
+          <a
+            href={whatsappLink(
+              settings.whatsapp_number,
+              isQuoteOnly
+                ? `أهلاً Pixo، عايز عرض سعر لخدمة ${product.name}`
+                : `أهلاً Pixo، عايز أفعّل ${product.name}`,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-[#25D366] px-7 py-3.5 font-extrabold text-white shadow-lg shadow-green-500/25 transition hover:brightness-95"
+          >
+            كلمنا واتساب
+          </a>
+        </div>
+      </div>
+    );
   }
 
   if (success) {
@@ -355,25 +408,43 @@ export default function CheckoutForm({
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="cf-name" className={labelCls}>الاسم بالكامل *</label>
-              <input id="cf-name" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="مثال: أحمد محمد" />
+              <input id="cf-name" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="مثال: أحمد محمد" autoComplete="name" />
             </div>
             <div>
               <label htmlFor="cf-phone" className={labelCls}>رقم الموبايل *</label>
-              <input id="cf-phone" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} placeholder="01xxxxxxxxx" inputMode="tel" dir="ltr" style={{ textAlign: "right" }} />
+              <input id="cf-phone" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} placeholder="01xxxxxxxxx" inputMode="tel" autoComplete="tel" dir="ltr" style={{ textAlign: "right" }} />
             </div>
-            <div>
-              <label htmlFor="cf-wa" className={labelCls}>رقم الواتساب *</label>
-              <input id="cf-wa" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className={inputCls} placeholder="01xxxxxxxxx" inputMode="tel" dir="ltr" style={{ textAlign: "right" }} />
+            <div className="sm:col-span-2">
+              <label htmlFor="cf-wa-same" className="flex cursor-pointer items-center gap-2.5 text-sm font-bold text-ink dark:text-white">
+                <input
+                  id="cf-wa-same"
+                  type="checkbox"
+                  checked={whatsappSameAsPhone}
+                  onChange={(e) => setWhatsappSameAsPhone(e.target.checked)}
+                  className="h-5 w-5 shrink-0 accent-[#6C4DFF]"
+                />
+                واتساب على نفس الرقم
+              </label>
+              {!whatsappSameAsPhone && (
+                <div className="mt-3">
+                  <label htmlFor="cf-wa" className={labelCls}>رقم الواتساب *</label>
+                  <input id="cf-wa" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className={inputCls} placeholder="01xxxxxxxxx" inputMode="tel" dir="ltr" style={{ textAlign: "right" }} />
+                </div>
+              )}
             </div>
-            <div>
-              <label htmlFor="cf-email" className={labelCls}>الإيميل (اختياري)</label>
-              <input id="cf-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} placeholder="name@email.com" dir="ltr" style={{ textAlign: "right" }} />
-            </div>
-            <div>
-              <label htmlFor="cf-biz" className={labelCls}>اسم البيزنس {orderExtras?.require_business_name ? "*" : "(اختياري)"}</label>
-              <input id="cf-biz" value={businessName} onChange={(e) => setBusinessName(e.target.value)} className={inputCls} placeholder="اسم محلك أو شركتك" />
-            </div>
-            <div>
+            {!hasActivityTypeField && (
+              <div>
+                <label htmlFor="cf-biz-type" className={labelCls}>نوع النشاط (اختياري)</label>
+                <input id="cf-biz-type" value={businessType} onChange={(e) => setBusinessType(e.target.value)} className={inputCls} placeholder="مثال: مطعم، محل ملابس، عيادة" />
+              </div>
+            )}
+            {orderExtras?.require_business_name && (
+              <div>
+                <label htmlFor="cf-biz" className={labelCls}>اسم البيزنس *</label>
+                <input id="cf-biz" value={businessName} onChange={(e) => setBusinessName(e.target.value)} className={inputCls} placeholder="اسم محلك أو شركتك" />
+              </div>
+            )}
+            <div className={hasActivityTypeField && !orderExtras?.require_business_name ? "sm:col-span-2" : ""}>
               <label htmlFor="cf-notes" className={labelCls}>ملاحظات (اختياري)</label>
               <input id="cf-notes" value={notes} onChange={(e) => setNotes(e.target.value)} className={inputCls} placeholder="أي تفاصيل إضافية عن طلبك" />
             </div>
@@ -416,7 +487,7 @@ export default function CheckoutForm({
                 <div>
                   <label htmlFor="cf-style" className={labelCls}>الستايل المطلوب *</label>
                   <select id="cf-style" value={style} onChange={(e) => setStyle(e.target.value)} className={inputCls}>
-                    <option value="">اختار الستايل…</option>
+                    <option value="">اختار الستايل</option>
                     {orderExtras.styles.map((s) => (
                       <option key={s} value={s}>{s}</option>
                     ))}
@@ -483,13 +554,15 @@ export default function CheckoutForm({
           <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
             <h2 className="text-lg font-extrabold text-ink dark:text-white">اختار الباقة</h2>
             <div className="mt-4 space-y-3">
-              <button
-                type="button"
-                onClick={() => { setSelectedPackage(null); setCoupon(null); setCouponMsg(""); }}
-                className={`w-full rounded-2xl border-2 p-4 text-right transition ${!pkg ? "border-primary bg-primary-light/60 dark:bg-primary/15" : "border-slate-200 dark:border-white/15"}`}
-              >
-                <span className="flex justify-between"><span className="font-bold text-ink dark:text-white">السعر الأساسي</span><span className="font-extrabold text-primary dark:text-accent">{formatPrice(product.price)}</span></span>
-              </button>
+              {!basePackage && (
+                <button
+                  type="button"
+                  onClick={() => { setSelectedPackage(null); setCoupon(null); setCouponMsg(""); }}
+                  className={`w-full rounded-2xl border-2 p-4 text-right transition ${!pkg ? "border-primary bg-primary-light/60 dark:bg-primary/15" : "border-slate-200 dark:border-white/15"}`}
+                >
+                  <span className="flex justify-between"><span className="font-bold text-ink dark:text-white">السعر الأساسي</span><span className="font-extrabold text-primary dark:text-accent">{formatPrice(product.price)}</span></span>
+                </button>
+              )}
               {product.packages.map((p) => (
                 <button
                   key={p.id}
@@ -582,10 +655,36 @@ export default function CheckoutForm({
           </div>
 
           <div className="space-y-2 border-t border-slate-100 pt-4 text-sm dark:border-white/10">
-            <p className="flex justify-between"><span className="text-slate-400">المجموع الفرعي</span><span className="font-bold text-ink dark:text-white">{formatPrice(basePrice)}</span></p>
-            {discount > 0 && <p className="flex justify-between text-emerald-600"><span>الخصم</span><span className="font-bold">− {formatPrice(discount)}</span></p>}
-            <p className="flex justify-between border-t border-slate-100 pt-2 text-base dark:border-white/10"><span className="font-bold text-ink dark:text-white">الإجمالي</span><span className="font-extrabold text-primary dark:text-accent">{formatPrice(total)}</span></p>
+            <p className="flex justify-between">
+              <span className="text-slate-400">{isSubscription ? "اشتراك الشهر الأول" : "سعر الخدمة"}</span>
+              <span className="font-bold text-ink dark:text-white">{formatPrice(basePrice)}</span>
+            </p>
+            {discount > 0 && <p className="flex justify-between text-emerald-600"><span>خصم الكوبون</span><span className="font-bold">− {formatPrice(discount)}</span></p>}
+            <p className="flex justify-between border-t border-slate-100 pt-2 text-base dark:border-white/10">
+              <span className="font-bold text-ink dark:text-white">يدفع الآن</span>
+              <span className="font-extrabold text-primary dark:text-accent">{formatPrice(total)}</span>
+            </p>
+            {isSubscription && (
+              <p className="flex justify-between">
+                <span className="text-slate-400">التجديد الشهري بعد كده</span>
+                <span className="font-bold text-ink dark:text-white">{formatPrice(basePrice)} / شهرياً</span>
+              </p>
+            )}
+            {monthlyFee != null && monthlyFee > 0 && (
+              <p className="flex justify-between">
+                <span className="text-slate-400">رسوم شهرية إضافية (مش ضمن يدفع الآن)</span>
+                <span className="font-bold text-ink dark:text-white">{formatPrice(monthlyFee)} / شهرياً</span>
+              </p>
+            )}
+            {product.slug.startsWith("باقة-تسويق") && (
+              <p className="text-xs leading-relaxed text-slate-400">ميزانية الإعلانات غير مشمولة في سعر الإدارة.</p>
+            )}
           </div>
+
+          <p className="rounded-2xl bg-mist p-3 text-xs leading-relaxed text-slate-500 dark:bg-white/10 dark:text-slate-300">
+            رسوم التجديد والاستضافة والدومين تُوضح قبل تأكيد الطلب، ومفيش أي رسوم إضافية بتتخصم من غير
+            موافقتك.
+          </p>
 
           {error && <p className="rounded-2xl bg-rose-50 p-3 text-sm font-semibold text-rose-600 dark:bg-rose-500/10">{error}</p>}
 
@@ -594,8 +693,22 @@ export default function CheckoutForm({
             disabled={loading}
             className="w-full rounded-full bg-primary py-4 text-lg font-extrabold text-white shadow-lg shadow-primary/30 transition hover:bg-primary-dark disabled:opacity-60"
           >
-            {loading ? "جاري إرسال الطلب…" : "تأكيد الطلب"}
+            {loading ? "جاري إرسال الطلب" : "تأكيد الطلب"}
           </button>
+          <a
+            href={whatsappLink(
+              settings.whatsapp_number,
+              `أهلاً Pixo، محتاج أتكلم مع حد قبل الدفع بخصوص ${product.name}${pkg ? ` (باقة ${pkg.name})` : ""} بسعر ${formatPrice(total)}`,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3.5 text-center font-extrabold text-white shadow-lg shadow-green-500/25 transition hover:brightness-95"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 shrink-0" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            محتاج أتكلم مع حد قبل الدفع
+          </a>
           <p className="text-center text-xs leading-relaxed text-slate-400">
             بالضغط على «تأكيد الطلب» أنت موافق على الشروط والأحكام وسياسة الاسترجاع الخاصة بـ Pixo.
           </p>

@@ -50,7 +50,7 @@ export default function TrackClient() {
 
   async function download() {
     if (!result) return;
-    setDownloadMsg("جاري تجهيز رابط التحميل…");
+    setDownloadMsg("جاري تجهيز رابط التحميل");
     try {
       const res = await fetch(
         `/api/download?order=${encodeURIComponent(result.order_number)}&phone=${encodeURIComponent(phone.trim())}`
@@ -89,7 +89,7 @@ export default function TrackClient() {
           disabled={loading}
           className="mt-5 w-full rounded-full bg-primary py-3.5 font-extrabold text-white shadow-lg shadow-primary/30 transition hover:bg-primary-dark disabled:opacity-60"
         >
-          {loading ? "جاري البحث…" : "عرض حالة الطلب"}
+          {loading ? "جاري البحث" : "عرض حالة الطلب"}
         </button>
       </form>
 
