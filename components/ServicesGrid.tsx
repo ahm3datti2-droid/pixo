@@ -3,6 +3,18 @@ import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/utils";
 import { GlassIcon, Icon, SERVICE_ITEMS } from "./Icons";
 
+/** صورة حقيقية لكل خدمة: لقطة موقع منفذ أو بانر الخدمة نفسه */
+const SERVICE_IMAGES: Record<string, string> = {
+  websites: "/images/works/heba-ramadan.jpg",
+  stores: "/images/works/mekkawy.jpg",
+  systems: "/images/works/ims.jpg",
+  ai: "/images/pixo-dashboard-wide.jpg",
+  marketing: "/images/products/marketing-pro.jpg?v=2",
+  identity: "/images/products/logo-identity.jpg?v=2",
+  menu: "/images/products/menu-qr.jpg?v=2",
+  booking: "/images/products/booking-system.jpg?v=2",
+};
+
 /**
  * خدماتنا الرئيسية: ثماني خدمات، والسعر ومدة التسليم من منتج الكتالوج
  * نفسه. الخدمة اللي منتجها مش موجود أو سعره صفر بتظهر «اطلب عرض سعر»
@@ -40,8 +52,18 @@ export default function ServicesGrid({ products }: { products: Product[] }) {
               <article
                 key={service.key}
                 id={`service-${service.key}`}
-                className="glass-card flex scroll-mt-28 flex-col rounded-[24px] p-5"
+                className="glass-card flex scroll-mt-28 flex-col overflow-hidden rounded-[24px]"
               >
+                {SERVICE_IMAGES[service.key] ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={SERVICE_IMAGES[service.key]}
+                    alt={service.name}
+                    loading="lazy"
+                    className="aspect-[16/9] w-full object-cover object-top"
+                  />
+                ) : null}
+                <div className="flex flex-1 flex-col p-5">
                 <GlassIcon name={service.icon} className="h-12 w-12 rounded-2xl" iconClassName="h-6 w-6" />
                 <h3 className="mt-4 font-heading text-lg font-extrabold leading-snug text-ink dark:text-white">
                   {service.name}
@@ -84,6 +106,7 @@ export default function ServicesGrid({ products }: { products: Product[] }) {
                   {hasPrice ? "استكشف الخدمة" : "اطلب عرض سعر"}
                   <Icon name="arrow-left" className="h-4 w-4" />
                 </Link>
+                </div>
               </article>
             );
           })}

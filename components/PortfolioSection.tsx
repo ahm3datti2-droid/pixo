@@ -6,9 +6,8 @@ import Reveal from "@/components/Reveal";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 /**
- * أعمال مختارة: 4 مشاريع بس بأغلفة حقيقية كبيرة داخل إطار متصفح،
- * وباقي الشغل في صفحة /works. مشروع EL FASL المتوقف رابطه ميت،
- * فبيستبعد من الأربعة وبيتعوض من باقي المشاريع لو لزم.
+ * أعمال مختارة: 4 مشاريع بس بلقطات حقيقية كبيرة داخل إطار متصفح،
+ * وباقي الشغل في صفحة /works.
  */
 const OWN_HOSTS = new Set(["ismailiahub.com", "urbano1.app", "telkebir.com", "pixoeg.store"]);
 

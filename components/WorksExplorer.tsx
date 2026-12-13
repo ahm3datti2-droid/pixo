@@ -19,7 +19,7 @@ const OWN_HOSTS = new Set(["telkebir.com", "ismailiahub.com", "urbano1.app", "pi
 const PIXO_OWN_ENTRY: PortfolioItem = {
   id: "work-pixo-own",
   title: "Pixo — متجر الحلول الرقمية",
-  image_url: "/images/pixo-dashboard-wide.jpg",
+  image_url: "/images/works/pixo.jpg",
   link: "https://www.pixoeg.store",
   category: "منصة بيع خدمات رقمية وحلول ذكاء اصطناعي",
   sort_order: 0,
