@@ -13,7 +13,9 @@ import { CASE_STUDIES } from "@/lib/case-studies";
  * المنتج في الأدمن، مش بعلاقات العرض، فالعلاقات هنا.
  */
 const COMPLEMENT_SLUGS: Record<string, string[]> = {
-  "متجر-إلكتروني-بطلب-على-واتساب": ["صور-منتجات-احترافية-بالذكاء-الاصطناعي", "باقة-تسويق-basic", "لوجو-وهوية-بصرية"],
+  "متجر-إلكتروني-بطلب-على-واتساب": ["متجر-إلكتروني-احترافي", "صور-منتجات-احترافية-بالذكاء-الاصطناعي", "باقة-تسويق-basic"],
+  "متجر-إلكتروني-احترافي": ["صور-منتجات-احترافية-بالذكاء-الاصطناعي", "باقة-تسويق-professional", "لوجو-وهوية-بصرية"],
+  "تصميم-مواقع-الشركات": ["لوجو-وهوية-بصرية", "باقة-تسويق-basic", "متجر-إلكتروني-احترافي"],
   "منيو-ديجيتال-qr-للمطاعم-والكافيهات": ["30-قالب-بوست-جاهز-للمطاعم", "باقة-تسويق-basic", "فيديو-موشن-جرافيك-لافتتاح-محل"],
   "نظام-حجز-للعيادات-والصالونات": ["باقة-تسويق-basic", "لوجو-وهوية-بصرية"],
   "لوجو-وهوية-بصرية": ["متجر-إلكتروني-بطلب-على-واتساب", "باقة-تسويق-basic"],
@@ -26,6 +28,8 @@ const COMPLEMENT_SLUGS: Record<string, string[]> = {
 /** أمثلة حقيقية من سابقة الأعمال ذات صلة مباشرة بالمنتج */
 const WORK_SLUGS_BY_PRODUCT: Record<string, string[]> = {
   "متجر-إلكتروني-بطلب-على-واتساب": ["ezz-gallery", "al-hakamdar", "mekkawy"],
+  "متجر-إلكتروني-احترافي": ["ezz-gallery", "al-hakamdar", "mekkawy"],
+  "تصميم-مواقع-الشركات": ["ismailiahub", "urbano", "tel-kebir"],
   "باقة-البداية-الكاملة-متجر-تسويق": ["ezz-gallery", "al-hakamdar", "mekkawy"],
   "عرض-البلاك-فرايدي": ["ezz-gallery", "al-hakamdar", "mekkawy"],
   "نظام-حجز-للعيادات-والصالونات": ["heba-ramadan"],
@@ -92,12 +96,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     name: product.name,
     description: product.short_description,
     url: `${base}/products/${encodeURIComponent(product.slug)}`,
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "EGP",
-      price: product.price,
-      availability: "https://schema.org/InStock",
-    },
+    // منتج عرض السعر (سعر صفر) مالوش Offer بسعر في البيانات المنظمة
+    ...(product.price > 0
+      ? {
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "EGP",
+            price: product.price,
+            availability: "https://schema.org/InStock",
+          },
+        }
+      : {}),
   };
 
   // مسافة سفلية للموبايل (pb) عشان المحتوى ما يتغطاش بشريط الطلب الثابت + شريط التنقل
