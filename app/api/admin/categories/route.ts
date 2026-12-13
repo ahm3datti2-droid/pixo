@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { adminGuard, readJson } from "@/lib/admin-api";
 import { slugify } from "@/lib/utils";
 
@@ -34,5 +35,6 @@ export async function POST(req: Request) {
     .select("*")
     .single();
   if (error) return NextResponse.json({ error: "تعذر إضافة التصنيف" }, { status: 500 });
+  revalidateTag("catalog", { expire: 0 });
   return NextResponse.json({ ok: true, category: data });
 }
