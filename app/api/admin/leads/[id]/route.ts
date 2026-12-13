@@ -9,10 +9,24 @@ const LEAD_STATUSES = [
   "contacted",
   "interested",
   "quote_sent",
-  "negotiating",
+  "awaiting_payment",
   "won",
-  "not_interested",
+  "in_progress",
+  "delivered",
+  "not_agreed",
 ] as const;
+
+// حالات قديمة قبل تحديث مراحل CRM — بتتقبل وتتطبع للحالة الجديدة المقابلة
+const LEGACY_LEAD_STATUSES: Record<string, string> = {
+  negotiating: "interested",
+  not_interested: "not_agreed",
+};
+
+function normalizeLeadStatus(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  if ((LEAD_STATUSES as readonly string[]).includes(value)) return value;
+  return LEGACY_LEAD_STATUSES[value] ?? null;
+}
 
 const TEXT_FIELDS = [
   "name",
@@ -64,10 +78,11 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   }
 
   if ("status" in body) {
-    if (typeof body.status !== "string" || !(LEAD_STATUSES as readonly string[]).includes(body.status)) {
+    const status = normalizeLeadStatus(body.status);
+    if (!status) {
       return NextResponse.json({ error: "حالة العميل غير صحيحة" }, { status: 400 });
     }
-    payload.status = body.status;
+    payload.status = status;
   }
 
   if ("next_followup" in body) {
