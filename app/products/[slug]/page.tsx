@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchProductBySlug, fetchProducts } from "@/lib/data";
 import { getSettings } from "@/lib/settings";
@@ -96,7 +97,43 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   // مسافة سفلية للموبايل (pb) عشان المحتوى ما يتغطاش بشريط الطلب الثابت + شريط التنقل
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-12 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-14 md:pb-14">
+    <>
+      {/* شريط علوي غامق: مسار التنقل ومربعات البكسل */}
+      <section className="relative overflow-hidden bg-[#0B0B14]">
+        <div
+          className="absolute inset-0 bg-[radial-gradient(ellipse_55%_130%_at_88%_0%,rgba(108,77,255,0.5),transparent_65%),radial-gradient(ellipse_40%_120%_at_5%_120%,rgba(0,207,240,0.25),transparent_65%),linear-gradient(160deg,#17102e_0%,#0B0B14_60%,#120a2a_100%)]"
+          aria-hidden="true"
+        />
+        <div className="absolute left-6 top-5 grid grid-cols-4 gap-1.5 opacity-70 sm:left-12" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-[3px] bg-[#00CFF0]" />
+          <span className="h-2.5 w-2.5 rounded-[3px] bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-[3px] bg-primary" />
+          <span className="h-2.5 w-2.5 rounded-[3px] bg-white/10" />
+          <span className="h-2.5 w-2.5 rounded-[3px] bg-white/20" />
+          <span className="h-2.5 w-2.5 rounded-[3px] bg-[#00CFF0]/50" />
+          <span className="h-2.5 w-2.5 rounded-[3px] bg-white/10" />
+          <span className="h-2.5 w-2.5 rounded-[3px] bg-primary/60" />
+        </div>
+        <div className="relative mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-7 text-sm sm:px-6 sm:py-9">
+          <Link href="/" className="glass-icon-dark rounded-full px-4 py-1.5 font-bold text-white transition duration-300 hover:bg-white/15">
+            الرئيسية
+          </Link>
+          <span className="text-white/40" aria-hidden="true">/</span>
+          <Link href="/products" className="glass-icon-dark rounded-full px-4 py-1.5 font-bold text-white transition duration-300 hover:bg-white/15">
+            كل المنتجات
+          </Link>
+          {product.category_name && (
+            <>
+              <span className="text-white/40" aria-hidden="true">/</span>
+              <span className="rounded-full bg-gradient-to-l from-primary to-[#00CFF0] px-4 py-1.5 font-bold text-white">
+                {product.category_name}
+              </span>
+            </>
+          )}
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-12 md:pb-14">
       <PixelEvent
         event="ViewContent"
         params={{ content_ids: [product.slug], content_name: product.name, content_type: "product", value: product.price, currency: "EGP" }}
@@ -105,7 +142,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           وJSON.stringify لوحده مش بيهرّب </script> — من غير التهريب ده اسم
           منتج خبيث كان ممكن يكسر وسم السكربت وينفّذ كود. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <ProductDetails product={product} related={related} works={works} whatsappNumber={settings.whatsapp_number} />
-    </div>
+        <ProductDetails product={product} related={related} works={works} whatsappNumber={settings.whatsapp_number} />
+      </div>
+    </>
   );
 }
