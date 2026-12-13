@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { fetchCategories, fetchProducts } from "@/lib/data";
 import ShopClient from "@/components/ShopClient";
 import { pageSeo } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   ...pageSeo("/products"),
@@ -37,14 +38,26 @@ function PixelMotif({ className = "" }: { className?: string }) {
   );
 }
 
-export default async function ProductsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const params = await searchParams;
-  const [products, categories] = await Promise.all([fetchProducts(), fetchCategories()]);
-  const initialCategory = params.category ?? "all";
+export default async function ProductsPage() {
+  const [allProducts, categories] = await Promise.all([fetchProducts(), fetchCategories()]);
+  // نسخة خفيفة لكروت العرض: من غير الوصف الطويل والتفاصيل والباقات
+  const products = allProducts.map((p) => ({
+    id: p.id,
+    slug: p.slug,
+    name: p.name,
+    price: p.price,
+    old_price: p.old_price,
+    category_id: p.category_id,
+    category_name: p.category_name,
+    delivery_type: p.delivery_type,
+    delivery_time: p.delivery_time,
+    short_description: p.short_description,
+    badge: p.badge,
+    is_new: p.is_new,
+    is_featured: p.is_featured,
+    highlighted: p.highlighted,
+    images: p.images.slice(0, 1),
+  })) as typeof allProducts;
 
   return (
     <>
@@ -101,7 +114,9 @@ export default async function ProductsPage({
       </section>
 
       <div id="products-grid" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-8 sm:px-6 sm:py-12">
-        <ShopClient products={products} categories={categories} initialCategory={initialCategory} />
+        <Suspense fallback={null}>
+          <ShopClient products={products} categories={categories} />
+        </Suspense>
       </div>
     </>
   );
