@@ -5,31 +5,30 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileBottomNav from "@/components/MobileBottomNav";
-import SiteChat from "@/components/SiteChat";
+import SiteChatLazy from "@/components/SiteChatLazy";
 import MetaPixel from "@/components/MetaPixel";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import AttributionTracker from "@/components/AttributionTracker";
 import { getSettings } from "@/lib/settings";
-import { fetchProducts } from "@/lib/data";
 
 const headingFont = Alexandria({
   variable: "--font-heading-var",
   subsets: ["arabic", "latin"],
-  weight: ["500", "600", "700", "800", "900"],
+  weight: ["600", "700", "800", "900"],
   display: "swap",
 });
 
 const bodyFont = IBM_Plex_Sans_Arabic({
   variable: "--font-body",
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   display: "swap",
 });
 
 const latinFont = Inter({
   variable: "--font-latin-var",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "600", "700", "800"],
   display: "swap",
 });
 
@@ -64,7 +63,6 @@ const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('pixo-theme');i
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const settings = await getSettings();
-  const products = await fetchProducts();
 
   return (
     <html
@@ -86,8 +84,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <Footer settings={settings} />
         </div>
         <FloatingWhatsApp whatsappNumber={settings.whatsapp_number} />
-        <SiteChat
-          products={products}
+        <SiteChatLazy
           whatsappNumber={settings.whatsapp_number}
           instapay={settings.instapay_address}
           vodafoneCash={settings.vodafone_cash_number}

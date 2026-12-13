@@ -11,7 +11,7 @@ import AiWorkforceSection from "@/components/AiWorkforceSection";
 import { whatsappLink } from "@/lib/utils";
 import type { PortfolioItem } from "@/lib/types";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
