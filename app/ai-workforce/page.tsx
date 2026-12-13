@@ -9,7 +9,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import AiWorkforceDemo from "@/components/AiWorkforceDemo";
 import SavingsCalculator from "@/components/SavingsCalculator";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 /* السعر والدعم الشهري من منتج الكتالوج pixo-ai-workforce.
    الأرقام اللي تحت دي fallback بس لو المنتج مش موجود في الكتالوج. */
