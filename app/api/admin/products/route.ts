@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { adminGuard, readJson } from "@/lib/admin-api";
 import { saveRelations } from "@/lib/product-relations";
 import { logAdminActivity } from "@/lib/admin-activity";
@@ -56,6 +57,7 @@ export async function POST(req: Request) {
       name: copy.name,
       duplicated_from: String(body.duplicate_id),
     });
+    revalidateTag("catalog", { expire: 0 });
     return NextResponse.json({ ok: true, id: newId });
   }
 
@@ -90,5 +92,6 @@ export async function POST(req: Request) {
   const newId = created.id as string;
   await saveRelations(guard.admin, newId, body);
   void logAdminActivity(guard.admin, guard.email, "create", "product", newId, { name, price });
+  revalidateTag("catalog", { expire: 0 });
   return NextResponse.json({ ok: true, id: newId });
 }
