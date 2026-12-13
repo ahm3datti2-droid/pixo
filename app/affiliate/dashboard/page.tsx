@@ -296,7 +296,21 @@ export default function AffiliateDashboardPage() {
                 >
                   {copied ? "اتنسخ الرابط" : "انسخ الرابط"}
                 </button>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(
+                    `لو محتاج متجر إلكتروني أو موقع لبيزنسك، شوف Pixo من اللينك ده: ${affiliate.referral_link}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full border border-emerald-600/40 px-6 py-3 font-bold text-emerald-700 transition hover:bg-emerald-50 dark:border-emerald-400/40 dark:text-emerald-300 dark:hover:bg-emerald-400/10"
+                >
+                  شارك على واتساب
+                </a>
               </div>
+              <p className="mt-3 text-sm text-secondary dark:text-slate-400">
+                ده لينكك الخاص بيك لوحدك، وأي عميل يدخل منه ويطلب بيتحسب لك حتى لو طلب بعد
+                فترة من زيارته الأولى.
+              </p>
             </div>
           )}
 
