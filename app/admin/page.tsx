@@ -6,21 +6,36 @@ import { adminFetch } from "@/lib/admin-client";
 import type { Order } from "@/lib/types";
 import { formatPrice, ORDER_STATUS_LABELS } from "@/lib/utils";
 
+interface LeadSourceRow {
+  source: string | null;
+}
+
 export default function AdminOverviewPage() {
   const [orders, setOrders] = useState<Order[]>([]);
+  const [leads, setLeads] = useState<LeadSourceRow[]>([]);
+  const [leadsError, setLeadsError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
     (async () => {
-      const res = await adminFetch("/api/admin/orders");
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
+      const [ordersRes, leadsRes] = await Promise.all([
+        adminFetch("/api/admin/orders"),
+        adminFetch("/api/admin/leads").catch(() => null),
+      ]);
+      if (leadsRes && leadsRes.ok) {
+        const leadsData = await leadsRes.json().catch(() => ({}));
+        setLeads(((leadsData as { leads?: LeadSourceRow[] }).leads ?? []) as LeadSourceRow[]);
+      } else {
+        setLeadsError(true);
+      }
+      if (!ordersRes.ok) {
+        const data = await ordersRes.json().catch(() => ({}));
         setError((data as { error?: string }).error ?? "تعذر جلب الطلبات");
         setLoading(false);
         return;
       }
-      const data = await res.json();
+      const data = await ordersRes.json();
       setOrders((data.orders ?? []) as Order[]);
       setLoading(false);
     })();
@@ -38,6 +53,36 @@ export default function AdminOverviewPage() {
   const revenue = paidOrders.reduce((sum, o) => sum + Number(o.total), 0);
   const pendingCount = orders.filter((o) => o.status === "pending").length;
   const latest = orders.slice(0, 10);
+
+  // أكتر الخدمات طلباً — من الطلبات الحقيقية (من غير الملغية)
+  const serviceCounts = new Map<string, { orders: number; revenue: number }>();
+  for (const o of orders) {
+    if (o.status === "cancelled") continue;
+    const name = o.product_name || "خدمة غير معروفة";
+    const row = serviceCounts.get(name) ?? { orders: 0, revenue: 0 };
+    row.orders += 1;
+    if (o.status === "paid" || o.status === "in_progress" || o.status === "delivered") {
+      row.revenue += Number(o.total) || 0;
+    }
+    serviceCounts.set(name, row);
+  }
+  const topServices = [...serviceCounts.entries()]
+    .map(([name, row]) => ({ name, ...row }))
+    .sort((a, b) => b.orders - a.orders || b.revenue - a.revenue)
+    .slice(0, 5);
+  const maxServiceOrders = topServices[0]?.orders ?? 0;
+
+  // مصادر العملاء المحتملين — من جدول leads الحقيقي
+  const sourceCounts = new Map<string, number>();
+  for (const lead of leads) {
+    const source = lead.source?.trim() || "غير معروف";
+    sourceCounts.set(source, (sourceCounts.get(source) ?? 0) + 1);
+  }
+  const leadSources = [...sourceCounts.entries()]
+    .map(([source, count]) => ({ source, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 5);
+  const maxSourceCount = leadSources[0]?.count ?? 0;
 
   const stats = [
     { label: "طلبات النهاردة", value: String(ordersToday), icon: "📦" },
@@ -70,6 +115,66 @@ export default function AdminOverviewPage() {
             <p className="text-sm text-slate-500 dark:text-slate-400">{s.label}</p>
           </div>
         ))}
+      </div>
+
+      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <h2 className="text-lg font-extrabold text-ink dark:text-white">أكتر الخدمات طلباً</h2>
+          {topServices.length === 0 ? (
+            <p className="py-8 text-center text-slate-400">لسه مفيش طلبات — أول ما تيجي طلبات هتظهر هنا أكتر الخدمات طلباً.</p>
+          ) : (
+            <ul className="mt-4 space-y-4">
+              {topServices.map((service) => (
+                <li key={service.name}>
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className="font-bold text-ink dark:text-white">{service.name}</span>
+                    <span className="shrink-0 text-slate-500 dark:text-slate-400">
+                      {service.orders} طلب
+                      {service.revenue > 0 ? ` — ${formatPrice(service.revenue)} مدفوع` : ""}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+                    <div
+                      className="h-full rounded-full bg-primary"
+                      style={{ width: `${maxServiceOrders ? Math.round((service.orders / maxServiceOrders) * 100) : 0}%` }}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-extrabold text-ink dark:text-white">مصادر العملاء المحتملين</h2>
+            <Link href="/admin/leads" className="text-sm font-bold text-primary hover:underline dark:text-accent">
+              كل العملاء ←
+            </Link>
+          </div>
+          {leadsError ? (
+            <p className="py-8 text-center text-slate-400">تعذر جلب بيانات العملاء المحتملين دلوقتي.</p>
+          ) : leadSources.length === 0 ? (
+            <p className="py-8 text-center text-slate-400">لسه مفيش عملاء محتملين — مصادرهم هتظهر هنا أول ما يوصلوا.</p>
+          ) : (
+            <ul className="mt-4 space-y-4">
+              {leadSources.map((row) => (
+                <li key={row.source}>
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className="font-bold text-ink dark:text-white" dir="auto">{row.source}</span>
+                    <span className="shrink-0 text-slate-500 dark:text-slate-400">{row.count} عميل</span>
+                  </div>
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+                    <div
+                      className="h-full rounded-full bg-accent"
+                      style={{ width: `${maxSourceCount ? Math.round((row.count / maxSourceCount) * 100) : 0}%` }}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
 
       <div className="mt-8 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
