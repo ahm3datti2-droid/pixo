@@ -1,127 +1,130 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import { GlassIcon, Icon, type IconName } from "@/components/Icons";
 import { formatPrice } from "@/lib/utils";
 
 /**
- * قسم برنامج المسوقين في الرئيسية.
- * النسبة المعروضة (١٥٪) هي النسبة الافتراضية القابلة للتعديل من الإدارة،
- * والمثال محسوب من سعر المتجر الحقيقي الممرر من الصفحة، مش رقم ثابت.
+ * قسم التسويق بالعمولة في الرئيسية.
+ * النسبة المعروضة (15%) هي النسبة الافتراضية الموثقة في صفحة /affiliate
+ * والقابلة للتعديل من الإدارة، والمثال محسوب من سعر المتجر الحقيقي
+ * الممرر من الكتالوج، مش رقم ثابت.
  */
-const STEPS = [
+const STEPS: { icon: IconName; title: string; text: string }[] = [
   {
-    number: "١",
+    icon: "check",
     title: "سجل كمسوق",
-    text: "اعمل حسابك في البرنامج وخد رابط الإحالة الخاص بيك.",
+    text: "اعمل حسابك في البرنامج مجانا، وبعد اعتماد حسابك خد رابط الإحالة الخاص بيك.",
   },
   {
-    number: "٢",
-    title: "شارك رابط الإحالة الخاص بيك",
+    icon: "megaphone",
+    title: "شارك لينكك",
     text: "انشر رابطك مع عملائك أو على صفحاتك، وكل طلب ييجي منه بيتحسب لك.",
   },
   {
-    number: "٣",
-    title: "اكسب عمولتك واطلب سحبها",
+    icon: "bag",
+    title: "اكسب عمولة على كل طلب",
     text: "تابع عمولاتك من لوحة المسوق واطلب سحبها بعد ما تتأكد.",
   },
 ];
 
 export default function AffiliateSection({ storePrice }: { storePrice: number | null }) {
   return (
-    <section className="relative overflow-hidden bg-mist py-24 dark:bg-white/[0.02] sm:py-32">
+    <section className="relative overflow-hidden bg-white py-12 dark:bg-plum sm:py-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-44 start-[-8%] h-96 w-96 rounded-full bg-primary-light/80 blur-3xl dark:bg-primary/10"
+        className="pointer-events-none absolute -bottom-40 start-[-8%] h-80 w-80 rounded-full bg-primary/10 blur-3xl dark:bg-primary/15"
       />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-2 lg:gap-x-16">
-          <Reveal className="order-1 lg:order-none lg:col-start-1 lg:row-start-1">
-            <p className="text-sm font-bold text-primary dark:text-violet-300">برنامج المسوقين</p>
-            <h2 className="mt-3 font-heading text-3xl font-extrabold leading-snug text-ink dark:text-white sm:text-5xl sm:leading-snug">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <Reveal>
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1.5 text-[13px] font-extrabold text-primary dark:border-white/15 dark:bg-white/5 dark:text-violet-200">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
+              التسويق بالعمولة
+            </span>
+            <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:text-4xl sm:leading-[1.3]">
               اكسب مع Pixo
             </h2>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-secondary dark:text-slate-400">
-              شارك رابطك وخد عمولة على كل طلب ييجي منك.
+            <p className="mt-3 max-w-xl text-[15px] leading-[1.9] text-secondary dark:text-slate-300 sm:text-base">
+              كل مسوق ليه لينك خاص بيه لوحده. لو عندك جمهور أو عملاء ممكن يحتاجوا متجر
+              أو موقع، شارك لينكك وخد عمولة على كل طلب يتأكد من خلالك، من غير ما تشيل
+              هم التنفيذ أو الدعم.
             </p>
 
-            <p className="mt-8 inline-flex items-baseline gap-2 rounded-full bg-primary-light px-5 py-2.5 font-bold text-primary dark:bg-primary/15 dark:text-violet-200">
-              <span className="font-heading text-2xl font-extrabold">١٥٪</span>
-              عمولة على كل طلب، قابلة للتعديل من الإدارة
+            <p className="mt-6 inline-flex items-baseline gap-2 rounded-full bg-primary/10 px-5 py-2.5 font-bold text-primary dark:bg-primary/20 dark:text-violet-100">
+              <span className="font-heading text-2xl font-black">15%</span>
+              عمولة افتراضية على كل طلب، قابلة للتعديل من الإدارة
             </p>
-          </Reveal>
 
-          <Reveal
-            delay={100}
-            className="order-2 lg:order-none lg:col-start-2 lg:row-start-1"
-          >
-            <div className="relative">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 -translate-x-4 translate-y-4 rounded-[28px] bg-primary-light dark:bg-primary/15"
-              />
-              <div className="relative rounded-[28px] border border-line bg-white p-2 shadow-xl shadow-primary/10 dark:border-white/10 dark:bg-white/5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/products/marketing-pro.jpg"
-                  alt="تصميم باقة التسويق Professional من Pixo"
-                  width={800}
-                  height={600}
-                  loading="lazy"
-                  className="aspect-[4/3] w-full rounded-[20px] bg-mist object-cover"
-                />
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal className="order-3 lg:order-none lg:col-start-1 lg:row-start-2">
             {storePrice !== null && (
-              <p className="max-w-xl rounded-3xl border border-line bg-white px-6 py-5 leading-relaxed text-secondary shadow-sm shadow-ink/5 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:shadow-none">
+              <p className="mt-5 max-w-xl rounded-[20px] border border-primary/10 bg-mist px-5 py-4 text-[15px] leading-[1.9] text-secondary dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
                 مثال: لو عميل طلب متجر إلكتروني بـ{" "}
-                <strong className="font-bold text-ink dark:text-white">{formatPrice(storePrice)}</strong>{" "}
+                <strong className="font-extrabold text-ink dark:text-white">
+                  {formatPrice(storePrice)}
+                </strong>{" "}
                 من رابطك، عمولتك{" "}
-                <strong className="font-bold text-primary dark:text-violet-300">
+                <strong className="font-extrabold text-primary dark:text-violet-200">
                   {formatPrice(Math.round(storePrice * 0.15))}
                 </strong>
                 .
               </p>
             )}
 
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-secondary dark:text-slate-400">
-              العمولة بتتأكد بعد تحصيل قيمة الطلب وانتهاء فترة الاسترجاع، وإحالة النفس ممنوعة.
-            </p>
-
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row">
               <Link
                 href="/affiliate"
-                className="inline-flex items-center rounded-full bg-primary px-8 py-4 font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-[#5135E8]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-primary to-royal px-7 py-3.5 text-[15px] font-extrabold text-white shadow-lg shadow-primary/30 transition-transform duration-300 motion-safe:hover:-translate-y-0.5 sm:text-base"
               >
-                سجل كمسوق
+                سجل كمسوق بالعمولة
+                <Icon name="arrow-left" className="h-[18px] w-[18px]" />
               </Link>
               <Link
                 href="/affiliate/dashboard"
-                className="inline-flex items-center rounded-full border border-line bg-white px-8 py-4 font-bold text-ink transition hover:border-primary/50 hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-200"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/25 bg-white px-7 py-3.5 text-[15px] font-extrabold text-ink transition-colors duration-200 hover:border-primary/50 hover:text-primary dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:border-violet-300 dark:hover:text-violet-200 sm:text-base"
               >
+                <Icon name="dashboard" className="h-5 w-5" />
                 لوحة المسوق
               </Link>
             </div>
+
+            <p className="mt-5 max-w-xl text-sm leading-[1.85] text-secondary dark:text-slate-400">
+              العمولة بتتأكد بعد تحصيل قيمة الطلب وانتهاء فترة الاسترجاع، وإحالة النفس ممنوعة.
+            </p>
           </Reveal>
 
-          <Reveal
-            delay={100}
-            className="order-4 lg:order-none lg:col-start-2 lg:row-start-2"
-          >
-            <ol className="rounded-[28px] border border-line bg-white p-6 shadow-sm shadow-ink/5 dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none sm:p-8">
+          <Reveal delay={100}>
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 -translate-x-3 translate-y-3 rounded-[28px] bg-primary/10 dark:bg-primary/15"
+              />
+              <div className="glass-card relative rounded-[28px] p-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/works/pixo.jpg"
+                  alt="موقع Pixo اللي هتشارك رابطه وتكسب عمولة على طلباته"
+                  width={1200}
+                  height={750}
+                  loading="lazy"
+                  className="aspect-[16/10] w-full rounded-[20px] bg-mist object-cover object-top"
+                />
+              </div>
+            </div>
+
+            <ol className="mt-6 grid grid-cols-1 gap-3.5 min-[520px]:grid-cols-3">
               {STEPS.map((step, index) => (
-                <li
-                  key={step.number}
-                  className={`flex gap-4 ${index > 0 ? "mt-8 border-t border-line pt-8 dark:border-white/10" : ""}`}
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white font-heading text-lg font-extrabold text-primary ring-1 ring-line dark:bg-white/5 dark:text-violet-300 dark:ring-white/10">
-                    {step.number}
-                  </span>
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-ink dark:text-white">{step.title}</h3>
-                    <p className="mt-1.5 leading-relaxed text-secondary dark:text-slate-400">{step.text}</p>
+                <li key={step.title} className="glass-card rounded-[24px] p-5">
+                  <div className="flex items-center justify-between">
+                    <GlassIcon name={step.icon} className="h-11 w-11 rounded-2xl" iconClassName="h-5 w-5" />
+                    <span className="font-heading text-lg font-black text-primary/40 dark:text-violet-200/50">
+                      {index + 1}
+                    </span>
                   </div>
+                  <h3 className="mt-3.5 font-heading text-base font-extrabold leading-snug text-ink dark:text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-[1.85] text-secondary dark:text-slate-300">
+                    {step.text}
+                  </p>
                 </li>
               ))}
             </ol>
