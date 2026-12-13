@@ -248,10 +248,13 @@ export default async function AiWorkforcePage() {
           <div className="max-h-[300px] overflow-hidden rounded-t-[28px] shadow-[0_24px_80px_-24px_rgba(108,77,255,0.55)] ring-1 ring-white/10 sm:max-h-[520px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/pixo-dashboard-wide.png"
+              src="/images/pixo-dashboard-wide.jpg"
               alt="لوحة تحكم PIXO AI Workforce"
+              width={1600}
+              height={900}
               className="w-full object-cover object-top"
               loading="eager"
+              decoding="async"
             />
           </div>
         </Reveal>
