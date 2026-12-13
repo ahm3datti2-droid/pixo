@@ -4,7 +4,7 @@ import { fetchProducts } from "@/lib/data";
 import BundleBuilder from "@/components/BundleBuilder";
 import { pageSeo } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   ...pageSeo("/bundle"),
