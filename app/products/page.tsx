@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { fetchCategories, fetchProducts } from "@/lib/data";
 import ShopClient from "@/components/ShopClient";
 import { pageSeo } from "@/lib/seo";
@@ -11,6 +12,31 @@ export const metadata: Metadata = {
   description: "تصفح كل منتجات Pixo: أنظمة ومواقع جاهزة، باقات تسويق، تصميم وموشن جرافيك، قوالب للتحميل، اشتراكات شهرية، وزوّد تفاعل صفحتك.",
 };
 
+/** موتيف مربعات البكسل — توقيع Pixo البصري */
+function PixelMotif({ className = "" }: { className?: string }) {
+  const cells = [
+    "bg-[#00CFF0]",
+    "bg-white/15",
+    "bg-primary",
+    "bg-white/10",
+    "bg-white/25",
+    "bg-[#00CFF0]/60",
+    "bg-primary/70",
+    "bg-white/10",
+    "bg-white/20",
+    "bg-[#00CFF0]/40",
+    "bg-white/15",
+    "bg-primary/50",
+  ];
+  return (
+    <div className={`grid grid-cols-4 gap-1.5 ${className}`} aria-hidden="true">
+      {cells.map((c, i) => (
+        <span key={i} className={`h-3 w-3 rounded-[3px] sm:h-3.5 sm:w-3.5 ${c}`} />
+      ))}
+    </div>
+  );
+}
+
 export default async function ProductsPage({
   searchParams,
 }: {
@@ -21,14 +47,62 @@ export default async function ProductsPage({
   const initialCategory = params.category ?? "all";
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
-      <h1 className="font-heading text-3xl font-extrabold text-ink dark:text-white">كل المنتجات</h1>
-      <p className="mt-2 text-secondary dark:text-slate-400">
-        حلول ديجيتال جاهزة وخدمات بأسعار ثابتة — اختار اللي يناسب بيزنسك واطلب في دقايق.
-      </p>
-      <div className="mt-8">
+    <>
+      {/* هيرو غامق جريء: بنفسجي عميق، توهج، ومربعات بكسل */}
+      <section className="relative overflow-hidden bg-[#0B0B14]">
+        <div
+          className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_85%_0%,rgba(108,77,255,0.55),transparent_65%),radial-gradient(ellipse_50%_70%_at_10%_110%,rgba(0,207,240,0.28),transparent_65%),linear-gradient(160deg,#17102e_0%,#0B0B14_55%,#120a2a_100%)]"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-primary/30 blur-3xl motion-safe:animate-drift"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#00CFF0]/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <PixelMotif className="absolute left-6 top-8 opacity-80 sm:left-12" />
+        <PixelMotif className="absolute bottom-8 left-1/3 hidden opacity-50 lg:grid" />
+
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+          <p className="glass-icon-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-white">
+            <span className="h-2 w-2 rounded-[2px] bg-[#00CFF0]" aria-hidden="true" />
+            منتجات Pixo
+            {products.length > 0 && (
+              <span className="text-white/70">— {products.length} منتج جاهز للطلب</span>
+            )}
+          </p>
+          <h1 className="mt-5 max-w-3xl font-heading text-4xl font-extrabold leading-[1.15] text-white sm:text-5xl lg:text-6xl">
+            كل اللي بيزنسك محتاجه
+            <span className="block bg-gradient-to-l from-[#00CFF0] via-violet-300 to-primary bg-clip-text text-transparent">
+              في مكان واحد
+            </span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+            حلول ديجيتال جاهزة وخدمات بأسعار ثابتة — اختار اللي يناسب بيزنسك واطلب في دقايق،
+            من غير مفاوضات ومن غير أسعار مخفية.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="/bundle"
+              className="rounded-full bg-gradient-to-l from-primary to-[#00CFF0] px-7 py-3.5 font-heading text-base font-extrabold text-white shadow-xl shadow-primary/40 transition duration-300 hover:brightness-110"
+            >
+              كوّن باقتك ووفر
+            </Link>
+            <a
+              href="#products-grid"
+              className="glass-icon-dark rounded-full px-7 py-3.5 font-heading text-base font-extrabold text-white transition duration-300 hover:bg-white/15"
+            >
+              تصفح المنتجات
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div id="products-grid" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-12">
         <ShopClient products={products} categories={categories} initialCategory={initialCategory} />
       </div>
-    </div>
+    </>
   );
 }
