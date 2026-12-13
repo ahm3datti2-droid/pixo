@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "المدونة | Pixo",
   description:
