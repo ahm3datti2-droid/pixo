@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { fetchPortfolio, fetchProducts } from "@/lib/data";
+import { fetchPortfolio, fetchProducts, fetchTestimonials } from "@/lib/data";
 import { getSettings } from "@/lib/settings";
+import { whatsappLink } from "@/lib/utils";
 import Reveal from "@/components/Reveal";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import HeroScene from "@/components/HeroScene";
-import TrustStrip from "@/components/TrustStrip";
-import ServicesBento from "@/components/ServicesBento";
+import HomeHero from "@/components/HomeHero";
+import ServicesGrid from "@/components/ServicesGrid";
+import PricingSection from "@/components/PricingSection";
 import AiWorkforceSection from "@/components/AiWorkforceSection";
-import { whatsappLink } from "@/lib/utils";
-import type { PortfolioItem } from "@/lib/types";
+import { GlassIcon, Icon, type IconName } from "@/components/Icons";
 
 export const revalidate = 300;
 
@@ -18,22 +18,75 @@ export const metadata: Metadata = {
   openGraph: { url: "/" },
 };
 
+/**
+ * ترتيب الرئيسية: هيرو، مشاريع العملاء، الخدمات، الباقات والأسعار،
+ * تجربة المتجر، الذكاء الاصطناعي، لماذا Pixo، مراحل التنفيذ، آراء
+ * العملاء لو موجودة فعلا، الأسئلة الشائعة، ودعوة أخيرة للبدء.
+ * كل الأسعار من الكتالوج، ومفيش شبكات منتجات أو أعمال مكررة.
+ */
+
+const WHY_PIXO: { icon: IconName; title: string; desc: string }[] = [
+  {
+    icon: "shield",
+    title: "أسعار واضحة قبل التنفيذ",
+    desc: "بتعرف هتدفع كام وهتستلم إيه بالظبط قبل ما نبدأ، من غير مفاجآت في النص.",
+  },
+  {
+    icon: "clock",
+    title: "مواعيد تسليم محددة",
+    desc: "مدة التسليم مكتوبة ومتفق عليها من الأول، وبنتابع معاك لحد الاستلام.",
+  },
+  {
+    icon: "message",
+    title: "دعم فني مباشر",
+    desc: "بتكلمنا على واتساب وبتاخد رد من فريق التنفيذ نفسه، مش من وسيط.",
+  },
+  {
+    icon: "phone",
+    title: "متوافق مع الموبايل",
+    desc: "شغلك بيظهر وبيشتغل على الموبايل والكمبيوتر بنفس الجودة والسرعة.",
+  },
+];
+
+const PROCESS: { title: string; desc: string }[] = [
+  {
+    title: "بنفهم بيزنسك",
+    desc: "بنبدأ بمكالمة أو رسالة واتساب نفهم فيها نشاطك وعميلك واللي ناقصك فعلا.",
+  },
+  {
+    title: "خطة وسعر واضح",
+    desc: "بتستلم خطة محددة بسعر واضح ومدة تسليم مكتوبة قبل ما تدفع.",
+  },
+  {
+    title: "تنفيذ ومتابعة",
+    desc: "بننفذ خطوة بخطوة وبنبعت لك تحديثات على واتساب وانت شايف شغلك بيتبني.",
+  },
+  {
+    title: "تسليم ودعم",
+    desc: "بنسلمك في المعاد المتفق عليه، وبنفضل جنبك بدعم مباشر بعد التسليم.",
+  },
+];
+
 const FAQ = [
   {
-    q: "إزاي أطلب من Pixo؟",
-    a: "اختار المنتج اللي عايزه واضغط «اطلب دلوقتي»، املى بياناتك، وادفع بإنستاباي أو فودافون كاش، وبعدين ارفع سكرين شوت التحويل. أول ما نأكد الدفع بنبدأ التنفيذ أو بنبعت لك رابط التحميل.",
+    q: "إزاي أبدأ مشروعي مع Pixo؟",
+    a: "اضغط «ابدأ مشروعك» واملى بياناتك في صفحة الاستشارة، أو كلمنا واتساب مباشرة. هنفهم نشاطك ونقترح عليك الخدمة أو الباقة المناسبة قبل أي دفع.",
   },
   {
     q: "إيه طرق الدفع المتاحة؟",
-    a: "الدفع حالياً بإنستاباي أو فودافون كاش. بيانات الدفع بتظهر لك في صفحة الطلب، وبعد التحويل بترفع صورة الإيصال عشان نأكد طلبك بسرعة.",
+    a: "الدفع بوسائل دفع محلية، وبيانات الدفع بتظهر لك في صفحة الطلب. بعد التحويل بترفع صورة الإيصال عشان نأكد طلبك ونبدأ التنفيذ.",
   },
   {
     q: "هستلم شغلي إمتى؟",
-    a: "كل منتج مكتوب قدامه مدة التسليم: المنتجات الفورية بتوصلك بعد تأكيد الدفع مباشرة، والخدمات المنفذة ليك زي اللوجو والمتجر بتتسلم في المدة المكتوبة على صفحة المنتج (من 3 لـ 7 أيام عادة).",
+    a: "مدة التسليم مكتوبة في صفحة كل خدمة وباقة، وبنتفق عليها معاك قبل ما نبدأ. ولو مشروعك محتاج نطاق خاص، بنحدد المدة في عرض السعر.",
   },
   {
-    q: "أقدر أعدّل على شغلي بعد التسليم؟",
-    a: "أيوه، كل خدمة بتشمل تعديلات مجانية موضحة في تفاصيل المنتج. لو محتاج تعديل إضافي بعد كده بنتفق عليه مع بعض قبل التنفيذ.",
+    q: "أقدر أعدل على شغلي بعد التسليم؟",
+    a: "أيوه، كل خدمة بتشمل تعديلات موضحة في تفاصيلها. ولو احتجت تعديل إضافي بعد كده، بنتفق عليه معاك قبل التنفيذ.",
+  },
+  {
+    q: "ميزانية الإعلانات مشمولة في باقات التسويق؟",
+    a: "لا، سعر باقة التسويق مقابل الإدارة والمحتوى وإدارة الحملات، وميزانية الإعلانات بتتدفع للمنصة الإعلانية مباشرة حسب الميزانية اللي تختارها.",
   },
   {
     q: "سياسة الاسترجاع إيه؟",
@@ -41,552 +94,309 @@ const FAQ = [
   },
 ];
 
-const PROCESS = [
-  {
-    title: "بنفهم بيزنسك",
-    desc: "بنبدأ بمكالمة أو رسالة واتساب نفهم فيها هدفك وعميلك واللي ناقصك فعلا.",
-    icon: "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z",
-  },
-  {
-    title: "خطة وسعر ثابت",
-    desc: "بتستلم خطة واضحة بسعر محدد ومدة تسليم مكتوبة قبل ما تدفع جنيه واحد.",
-    icon: "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4",
-  },
-  {
-    title: "بنبني ونتابع معاك",
-    desc: "بننفذ خطوة بخطوة وبنبعت لك تحديثات على واتساب لحد ما تشوف شغلك بيكبر قدامك.",
-    icon: "m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 17l9.17 4.18a2 2 0 0 0 1.66 0L22 17M2 12l9.17 4.18a2 2 0 0 0 1.66 0L22 12",
-  },
-  {
-    title: "تسليم ودعم مستمر",
-    desc: "بنسلمك في المعاد المتفق عليه، وبنفضل جنبك بدعم واتساب وتعديلات موضحة من الأول.",
-    icon: "M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3",
-  },
-];
-
-const DIFFERENTIATORS = [
-  "أسعار ثابتة من غير مفاجآت",
-  "تسليم في معاد محدد ومكتوب",
-  "الدفع بعد التفعيل في نظام الذكاء الاصطناعي",
-  "دعم مباشر على واتساب",
-];
-
-function hostOf(link: string | null): string | null {
-  if (!link) return null;
-  try {
-    return new URL(link).hostname.replace(/^www\./, "");
-  } catch {
-    return null;
-  }
-}
-
-function workByHost(portfolio: PortfolioItem[], host: string): PortfolioItem | undefined {
-  return portfolio.find((w) => hostOf(w.link) === host && w.image_url);
-}
-
-/* زجاج خفيف من غير backdrop-blur: تدرج شفاف وحد فاتح ولمعة علوية */
-const GLASS_DARK =
-  "border border-white/15 bg-gradient-to-b from-white/10 to-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]";
-const GLASS_LIGHT =
-  "border border-primary/10 bg-gradient-to-b from-white to-primary-light/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_28px_-20px_rgba(42,22,96,0.45)] dark:border-white/10 dark:from-white/10 dark:to-white/[0.04] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]";
-const BADGE_LIGHT = `${GLASS_LIGHT} inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[13px] font-bold text-primary dark:text-violet-200 sm:px-4 sm:py-1.5 sm:text-sm`;
-const BTN_PRIMARY =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-primary to-royal px-6 py-3.5 text-[15px] font-extrabold text-white shadow-lg shadow-primary/30 transition-transform duration-300 motion-safe:hover:-translate-y-0.5 sm:px-8 sm:py-4 sm:text-base sm:shadow-xl sm:shadow-primary/40";
-const BTN_GLASS_DARK = `${GLASS_DARK} inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-extrabold text-white transition-transform duration-300 motion-safe:hover:-translate-y-0.5 sm:px-8 sm:py-4 sm:text-base`;
-
-function ArrowUpLeftIcon() {
+function SectionBadge({ children }: { children: string }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-    >
-      <path d="M17 17 7 7" />
-      <path d="M8 7h9v9" />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-    >
-      <path d="M19 12H5" />
-      <path d="m12 19-7-7 7-7" />
-    </svg>
+    <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white px-3.5 py-1.5 text-[13px] font-bold text-primary dark:border-white/15 dark:bg-white/5 dark:text-violet-200">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
+      {children}
+    </span>
   );
 }
 
 export default async function HomePage() {
-  const [settings, products, portfolio] = await Promise.all([
+  const [settings, products, portfolio, testimonials] = await Promise.all([
     getSettings(),
     fetchProducts(),
     fetchPortfolio(),
+    fetchTestimonials(),
   ]);
 
-  /* رابط وصورة خدمة من الكتالوج الحقيقي، وبديل آمن لو المنتج مش موجود */
-  const productHref = (slug: string, fallback: string): string => {
-    const product = products.find((p) => p.slug === slug);
-    return product ? `/products/${encodeURIComponent(product.slug)}` : fallback;
-  };
-  const productImage = (slug: string, fallback: string): string => {
-    const product = products.find((p) => p.slug === slug);
-    return product?.images[0]?.url ?? fallback;
-  };
-
-  /* سعر نظام الذكاء الاصطناعي من الكتالوج نفسه، مش مكتوب هنا */
-  const aiProduct = products.find((p) => p.slug === "pixo-ai-workforce");
-
-  /* أغلفة الهيرو: مشاريع حقيقية من بيانات الأعمال، وبديل محلي ثابت لو ناقصة */
-  const coverWork = workByHost(portfolio, "mekkawy-ismalia.store");
-  const phoneWork = workByHost(portfolio, "alhakamdar.store");
-  const webWork = workByHost(portfolio, "ismailiahub.com");
-
-  /* أرقام حقيقية محسوبة من البيانات المعروضة فعلا */
-  const sectors = new Set(
-    portfolio
-      .map((w) => w.category?.split("—")[0]?.trim())
-      .filter((c): c is string => Boolean(c))
-  );
-  const numbers = [
-    { value: portfolio.length, label: "مشروع منفذ ومعروض في أعمالنا" },
-    { value: products.length, label: "حل رقمي جاهز بأسعار ثابتة" },
-    { value: sectors.size, label: "قطاع بنخدمه بمشاريع حقيقية" },
-  ].filter((n) => n.value > 0);
-
-  /* كولاج بوابة الأعمال: أغلفة مشاريع حقيقية */
-  const worksCollage = portfolio.filter((w) => w.image_url).slice(0, 4);
-  /* كولاج بوابة المنتجات: صور منتجات حقيقية من الكتالوج */
-  const productCollage: { src: string; alt: string }[] = [];
-  for (const product of products) {
-    const image = product.images[0];
-    if (image && !productCollage.some((c) => c.src === image.url)) {
-      productCollage.push({ src: image.url, alt: product.name });
-    }
-    if (productCollage.length >= 4) break;
-  }
-  const productFallbacks = [
-    { src: "/images/products/store-whatsapp.jpg", alt: "متجر إلكتروني بطلب على واتساب" },
-    { src: "/images/products/ai-workforce.jpg", alt: "PIXO AI Workforce" },
-    { src: "/images/products/logo-identity.jpg", alt: "لوجو وهوية بصرية" },
-    { src: "/images/products/marketing-pro.jpg", alt: "باقة تسويق" },
-  ];
-  while (productCollage.length < 4) {
-    productCollage.push(productFallbacks[productCollage.length]);
-  }
+  const clientWorks = portfolio.filter((work) => work.image_url).slice(0, 4);
+  const heroCovers = portfolio
+    .filter((work) => work.image_url)
+    .slice(0, 5)
+    .map((work) => ({ title: work.title, image_url: work.image_url }));
+  const aiProduct = products.find((product) => product.slug === "pixo-ai-workforce");
+  const whatsappHref = whatsappLink(settings.whatsapp_number, "عايز أبدأ مشروعي مع Pixo");
 
   return (
-    <div className="overflow-x-clip">
-      {/* 1) الهيرو الداكن */}
-      <section className="relative -mt-[76px] overflow-hidden bg-abyss text-white">
-        <div aria-hidden="true" className="pixel-field pointer-events-none absolute inset-x-0 top-0 h-[380px] sm:h-[560px]" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 start-1/2 h-[320px] w-[min(820px,130vw)] -translate-x-1/2 rtl:translate-x-1/2 rounded-full bg-primary/30 blur-2xl sm:-top-48 sm:h-[480px] sm:blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute end-[-10%] top-64 hidden h-80 w-80 rounded-full bg-accent/15 blur-3xl sm:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-40 start-[-8%] hidden h-80 w-80 rounded-full bg-primary/20 blur-3xl sm:block"
-        />
+    <>
+      <HomeHero covers={heroCovers} />
 
-        <div className="relative mx-auto max-w-[1200px] px-4 pb-10 pt-28 text-center sm:px-6 sm:pb-14 sm:pt-44">
-          <div className="animate-fade-up">
-            <span className={`${GLASS_DARK} inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[13px] font-bold text-violet-100 sm:px-4 sm:py-1.5 sm:text-sm`}>
-              <span aria-hidden="true" className="h-2 w-2 rounded-[3px] bg-accent" />
-              شريكك التقني للنمو
-            </span>
-          </div>
-
-          <h1
-            className="animate-fade-up mx-auto mt-5 max-w-4xl text-balance font-heading text-4xl font-black leading-[1.35] sm:mt-7 sm:text-6xl sm:leading-[1.25] lg:text-7xl lg:leading-[1.22]"
-            style={{ animationDelay: "100ms" }}
-          >
-            بنحوّل أفكارك
-            <span className="text-gradient-bright block">لمشاريع رقمية بتكبر</span>
-          </h1>
-
-          <p
-            className="animate-fade-up mx-auto mt-4 max-w-xl text-base leading-[1.85] text-violet-100/85 sm:mt-6 sm:max-w-2xl sm:text-xl sm:leading-relaxed"
-            style={{ animationDelay: "200ms" }}
-          >
-            مواقع ومتاجر إلكترونية وأنظمة ذكاء اصطناعي وتسويق وهوية بصرية، كلها بأسعار ثابتة
-            وتسليم في معاد محدد. Pixo بتساعدك تبدأ وتكبر وتدير بيزنسك من مكان واحد.
-          </p>
-
-          <div
-            className="animate-fade-up mt-7 flex flex-col items-center justify-center gap-2.5 sm:mt-9 sm:flex-row sm:gap-3"
-            style={{ animationDelay: "300ms" }}
-          >
-            <WhatsAppButton
-              href={whatsappLink(settings.whatsapp_number, "عايز أبدأ مشروعي مع Pixo")}
-              source="home-hero"
-              className={`${BTN_PRIMARY} w-full sm:w-auto`}
-            >
-              ابدأ مشروعك
-              <ArrowUpLeftIcon />
-            </WhatsAppButton>
-            <Link href="#services" className={`${BTN_GLASS_DARK} w-full sm:w-auto`}>
-              استكشف خدماتنا
-              <ArrowIcon />
-            </Link>
-          </div>
-
-          <ul
-            className="animate-fade-up mt-6 flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold text-violet-100/90 sm:mt-8 sm:gap-2 sm:text-[13px]"
-            style={{ animationDelay: "380ms" }}
-          >
-            {DIFFERENTIATORS.slice(0, 3).map((item) => (
-              <li key={item} className={`${GLASS_DARK} flex items-center gap-1.5 rounded-full px-3 py-1.5 sm:gap-2 sm:px-3.5`}>
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
-                {item}
-              </li>
-            ))}
-          </ul>
-
-          <div className="animate-fade-up mx-auto mt-9 max-w-[380px] sm:mt-14 sm:max-w-3xl" style={{ animationDelay: "450ms" }}>
-            <HeroScene
-              coverImage={coverWork?.image_url ?? "/images/works/mekkawy.svg"}
-              coverTitle={coverWork?.title ?? "مكاوي للمفروشات"}
-              coverHost={hostOf(coverWork?.link ?? null) ?? "mekkawy-ismalia.store"}
-              phoneImage={phoneWork?.image_url ?? "/images/works/al-hakamdar.svg"}
-              phoneTitle={phoneWork?.title ?? "AL-HAKAMDAR STORE"}
-            />
-          </div>
-        </div>
-
-        <div className="relative">
-          <TrustStrip titles={portfolio.map((w) => w.title)} />
-        </div>
-      </section>
-
-      {/* 2) خدماتنا */}
-      <ServicesBento
-        web={{
-          href: "/consultation",
-          image: webWork?.image_url ?? "/images/works/ismailia-hub.svg",
-        }}
-        store={{
-          href: productHref("متجر-إلكتروني-بطلب-على-واتساب", "/products"),
-          image: productImage("متجر-إلكتروني-بطلب-على-واتساب", "/images/products/store-whatsapp.jpg"),
-        }}
-        ai={{
-          href: "/ai-workforce",
-          image: productImage("pixo-ai-workforce", "/images/products/ai-workforce.jpg"),
-        }}
-        marketing={{
-          href: productHref("باقة-تسويق-professional", "/products"),
-          image: productImage("باقة-تسويق-professional", "/images/products/marketing-pro.jpg"),
-        }}
-        branding={{
-          href: productHref("لوجو-وهوية-بصرية", "/products"),
-          image: productImage("لوجو-وهوية-بصرية", "/images/products/logo-identity.jpg"),
-        }}
-        systems={{
-          href: productHref("نظام-حجز-للعيادات-والصالونات", "/products"),
-          image: productImage("نظام-حجز-للعيادات-والصالونات", "/images/products/booking-system.jpg"),
-        }}
-      />
-
-      {/* 3) PIXO AI Workforce */}
-      <AiWorkforceSection
-        setupPrice={aiProduct?.price ?? null}
-        monthlyFee={aiProduct?.details?.monthly_fee ?? null}
-        whatsappHref={whatsappLink(
-          settings.whatsapp_number,
-          "عايز أعرف تفاصيل نظام PIXO AI Workforce"
-        )}
-      />
-
-      {/* 4) ليه Pixo وخطوات الشغل */}
-      <section className="relative overflow-hidden bg-white py-14 dark:bg-plum sm:py-28">
-        <div aria-hidden="true" className="pixel-field-light pointer-events-none absolute inset-x-0 top-0 h-48 sm:h-64" />
-        <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6">
-          <Reveal className="mx-auto max-w-3xl text-center">
-            <span className={BADGE_LIGHT}>
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
-              ليه Pixo؟
-            </span>
-            <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:mt-5 sm:text-5xl sm:leading-[1.25]">
-              شغل واضح من أول رسالة
-              <span className="text-gradient block">لحد يوم التسليم</span>
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-base leading-[1.85] text-secondary dark:text-slate-300 sm:mt-4 sm:text-lg sm:leading-relaxed">
-              مفيش أسعار غامضة ولا مواعيد مفتوحة. أربع خطوات بسيطة وانت شايف كل حاجة بتحصل.
-            </p>
-          </Reveal>
-
-          <div className="mt-9 grid gap-3.5 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-            {PROCESS.map((step, i) => (
-              <Reveal key={step.title} delay={i * 70} className="h-full">
-                <div className={`${GLASS_LIGHT} relative h-full overflow-hidden rounded-[24px] p-5 sm:rounded-[28px] sm:p-6`}>
-                  <span
-                    dir="ltr"
-                    aria-hidden="true"
-                    className="absolute -top-2 end-4 font-latin text-5xl font-black text-primary/10 dark:text-white/10 sm:text-6xl"
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className={`${GLASS_LIGHT} relative flex h-12 w-12 items-center justify-center rounded-2xl text-primary dark:text-violet-100 sm:h-14 sm:w-14 sm:rounded-[20px]`}>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-6 w-6 sm:h-7 sm:w-7"
-                    >
-                      <path d={step.icon} />
-                    </svg>
-                  </span>
-                  <h3 className="relative mt-4 font-heading text-lg font-extrabold text-ink dark:text-white sm:mt-5 sm:text-xl">
-                    {step.title}
-                  </h3>
-                  <p className="relative mt-1.5 text-[15px] leading-[1.8] text-secondary dark:text-slate-300 sm:mt-2 sm:text-base sm:leading-relaxed">{step.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal delay={100} className="mt-6 sm:mt-8">
-            <ul className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-              {DIFFERENTIATORS.map((item) => (
-                <li
-                  key={item}
-                  className={`${GLASS_LIGHT} flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-extrabold text-royal dark:text-violet-100 sm:gap-2 sm:px-4 sm:py-2 sm:text-sm`}
-                >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4 text-primary dark:text-accent"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 5) أرقام حقيقية */}
-      {numbers.length > 0 ? (
-        <section className="relative overflow-hidden bg-gradient-to-l from-royal via-plum to-abyss py-9 text-white sm:py-16">
-          <div aria-hidden="true" className="pixel-field pointer-events-none absolute inset-0" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute start-1/3 top-0 hidden h-48 w-96 rounded-full bg-accent/15 blur-3xl sm:block"
-          />
-          <div className="relative mx-auto grid max-w-[1200px] grid-cols-3 gap-2 px-4 text-center sm:gap-10 sm:px-6">
-            {numbers.map((number, i) => (
-              <Reveal
-                key={number.label}
-                delay={i * 80}
-                className="rounded-2xl border border-white/10 bg-white/[0.06] px-2 py-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
-              >
-                <p dir="ltr" className="text-gradient-bright font-latin text-3xl font-black leading-none sm:text-7xl">
-                  {number.value}
-                  <span className="text-accent">+</span>
+      {/* مشاريع عملائنا */}
+      {clientWorks.length > 0 ? (
+        <section className="bg-white py-12 dark:bg-plum sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <Reveal className="flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <SectionBadge>مشاريع عملائنا</SectionBadge>
+                <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:text-4xl sm:leading-[1.3]">
+                  شغل حقيقي شغال دلوقتي
+                </h2>
+                <p className="mt-3 text-[15px] leading-[1.9] text-secondary dark:text-slate-300 sm:text-base">
+                  نماذج من المواقع والمتاجر والأنظمة اللي سلمناها، وكل مشروع تقدر تفتحه وتشوفه بنفسك.
                 </p>
-                <p className="mt-1.5 font-heading text-[11px] font-bold leading-snug text-violet-100/90 sm:mt-3 sm:text-base">{number.label}</p>
-              </Reveal>
-            ))}
+              </div>
+              <Link
+                href="/works"
+                className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-white px-5 py-2.5 text-sm font-extrabold text-primary transition-colors duration-200 hover:bg-primary-light/70 dark:border-white/20 dark:bg-white/5 dark:text-violet-200 dark:hover:bg-white/10"
+              >
+                شوف كل أعمالنا
+                <Icon name="arrow-left" className="h-4 w-4" />
+              </Link>
+            </Reveal>
+
+            <div className="mt-8 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4 sm:mt-10 sm:gap-5">
+              {clientWorks.map((work) => {
+                const card = (
+                  <>
+                    <span className="block overflow-hidden rounded-t-[24px] bg-night">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={work.image_url}
+                        alt={work.title}
+                        width={640}
+                        height={400}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[16/10] w-full object-cover"
+                      />
+                    </span>
+                    <span className="block p-4">
+                      <span className="block font-heading text-[15px] font-extrabold leading-snug text-ink dark:text-white">
+                        {work.title}
+                      </span>
+                      {work.category ? (
+                        <span className="mt-1 block text-[13px] leading-[1.8] text-secondary dark:text-slate-300">
+                          {work.category}
+                        </span>
+                      ) : null}
+                    </span>
+                  </>
+                );
+                const className =
+                  "glass-card block overflow-hidden rounded-[24px] transition-transform duration-300 motion-safe:hover:-translate-y-1";
+                return work.link ? (
+                  <a
+                    key={work.id}
+                    href={work.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={className}
+                  >
+                    {card}
+                  </a>
+                ) : (
+                  <Link key={work.id} href="/works" className={className}>
+                    {card}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </section>
       ) : null}
 
-      {/* 6) بوابتين: الأعمال والمنتجات */}
-      <section className="relative overflow-hidden bg-mist py-14 dark:bg-abyss sm:py-28">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 end-[-8%] hidden h-80 w-80 rounded-full bg-primary/10 blur-3xl dark:bg-primary/20 sm:block"
-        />
-        <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6">
-          <Reveal className="max-w-3xl">
-            <span className={BADGE_LIGHT}>
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
-              شوف بنفسك
-            </span>
-            <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:mt-5 sm:text-5xl sm:leading-[1.25]">
-              شغلنا بيكلم عننا
+      <ServicesGrid products={products} />
+
+      <PricingSection products={products} />
+
+      {/* تجربة متجر مباشرة */}
+      <section className="bg-mist py-12 dark:bg-night sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <Reveal className="relative overflow-hidden rounded-[28px] bg-gradient-to-l from-royal via-plum to-abyss px-5 py-9 text-white sm:px-10 sm:py-12">
+            <div aria-hidden="true" className="pixel-pattern pointer-events-none absolute inset-0" />
+            <div className="relative flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[13px] font-bold text-violet-100">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
+                  تجربة مباشرة
+                </span>
+                <h2 className="mt-4 text-balance font-heading text-[26px] font-black leading-[1.4] text-white sm:text-4xl sm:leading-[1.3]">
+                  جرّب تجربة متجر مباشرة قبل ما تطلب
+                </h2>
+                <p className="mt-3 text-[15px] leading-[1.9] text-violet-100/90 sm:text-base">
+                  ادخل على متجر تجريبي شغال، تصفح المنتجات وجرّب خطوات الطلب بنفسك
+                  عشان تشوف عميلك هيشوف إيه بالظبط.
+                </p>
+              </div>
+              <Link
+                href="/demo"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-[15px] font-extrabold text-royal shadow-lg shadow-black/25 transition-transform duration-300 motion-safe:hover:-translate-y-0.5 sm:text-base"
+              >
+                <Icon name="store" className="h-5 w-5" />
+                ادخل التجربة
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <AiWorkforceSection
+        setupPrice={aiProduct && aiProduct.price > 0 ? aiProduct.price : null}
+        monthlyFee={aiProduct?.details?.monthly_fee ?? null}
+        whatsappHref={whatsappHref}
+      />
+
+      {/* لماذا Pixo */}
+      <section className="bg-white py-12 dark:bg-plum sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <SectionBadge>لماذا Pixo</SectionBadge>
+            <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:text-4xl sm:leading-[1.3]">
+              بنشتغل بوضوح من أول رسالة
             </h2>
           </Reveal>
-
-          <div className="mt-9 grid gap-4 sm:mt-12 sm:gap-5 lg:grid-cols-2">
-            <Reveal className="h-full">
-              <Link
-                href="/works"
-                className="group flex h-full flex-col overflow-hidden rounded-[26px] bg-abyss shadow-[0_20px_40px_-24px_rgba(42,22,96,0.55)] ring-1 ring-ink/5 transition-transform duration-300 motion-safe:hover:-translate-y-1.5 dark:ring-white/10 sm:rounded-[32px]"
-              >
-                <span aria-hidden="true" className="relative grid aspect-[16/10] grid-cols-2 grid-rows-2 overflow-hidden">
-                  {worksCollage.map((work) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      key={work.id}
-                      src={work.image_url}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
-                    />
-                  ))}
-                </span>
-                <span className="relative block flex-1 p-5 sm:p-8">
-                  <span className="block font-heading text-2xl font-black leading-snug text-white sm:text-4xl">
-                    شوف أعمالنا
-                  </span>
-                  <span className="mt-1.5 block max-w-md text-[15px] leading-[1.8] text-violet-100/85 sm:mt-2 sm:text-base sm:leading-relaxed">
-                    مشاريع حقيقية شغالة دلوقتي لعملاء في قطاعات مختلفة، من المتاجر للأدلة والمنصات.
-                  </span>
-                  <span className={`${GLASS_DARK} mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold text-white sm:mt-6 sm:px-5 sm:py-2.5 sm:text-base`}>
-                    تصفح المشاريع
-                    <ArrowIcon />
-                  </span>
-                </span>
-              </Link>
-            </Reveal>
-
-            <Reveal delay={90} className="h-full">
-              <Link
-                href="/products"
-                className="group flex h-full flex-col overflow-hidden rounded-[26px] bg-abyss shadow-[0_20px_40px_-24px_rgba(42,22,96,0.55)] ring-1 ring-ink/5 transition-transform duration-300 motion-safe:hover:-translate-y-1.5 dark:ring-white/10 sm:rounded-[32px]"
-              >
-                <span aria-hidden="true" className="relative grid aspect-[16/10] grid-cols-2 grid-rows-2 overflow-hidden">
-                  {productCollage.map((image) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      key={image.src}
-                      src={image.src}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
-                    />
-                  ))}
-                </span>
-                <span className="relative block flex-1 p-5 sm:p-8">
-                  <span className="block font-heading text-2xl font-black leading-snug text-white sm:text-4xl">
-                    تصفح المنتجات والباقات
-                  </span>
-                  <span className="mt-1.5 block max-w-md text-[15px] leading-[1.8] text-violet-100/85 sm:mt-2 sm:text-base sm:leading-relaxed">
-                    حلول جاهزة بأسعار ثابتة ومدة تسليم محددة، تختار منها اللي يناسب مرحلة بيزنسك.
-                  </span>
-                  <span className={`${GLASS_DARK} mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold text-white sm:mt-6 sm:px-5 sm:py-2.5 sm:text-base`}>
-                    شوف كل الحلول
-                    <ArrowIcon />
-                  </span>
-                </span>
-              </Link>
-            </Reveal>
+          <div className="mt-9 grid grid-cols-1 gap-3.5 min-[520px]:grid-cols-2 lg:grid-cols-4 sm:mt-12 sm:gap-5">
+            {WHY_PIXO.map((item) => (
+              <article key={item.title} className="glass-card rounded-[24px] p-5">
+                <GlassIcon name={item.icon} className="h-12 w-12 rounded-2xl" iconClassName="h-6 w-6" />
+                <h3 className="mt-4 font-heading text-lg font-extrabold leading-snug text-ink dark:text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-[1.85] text-secondary dark:text-slate-300">
+                  {item.desc}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 7) أسئلة شائعة */}
-      <section className="bg-white py-14 dark:bg-plum sm:py-24">
+      {/* مراحل التنفيذ */}
+      <section className="relative overflow-hidden bg-mist py-12 dark:bg-night sm:py-20">
+        <div aria-hidden="true" className="pixel-pattern pointer-events-none absolute inset-x-0 top-0 h-56 opacity-60" />
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <SectionBadge>مراحل التنفيذ</SectionBadge>
+            <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:text-4xl sm:leading-[1.3]">
+              من أول رسالة لحد التسليم
+            </h2>
+          </Reveal>
+          <ol className="mt-9 grid grid-cols-1 gap-3.5 min-[520px]:grid-cols-2 lg:grid-cols-4 sm:mt-12 sm:gap-5">
+            {PROCESS.map((step, index) => (
+              <li key={step.title} className="glass-card relative rounded-[24px] p-5 pt-6">
+                <span className="glass-icon flex h-11 w-11 items-center justify-center rounded-2xl font-heading text-lg font-black text-primary dark:text-violet-200">
+                  {index + 1}
+                </span>
+                <h3 className="mt-4 font-heading text-lg font-extrabold leading-snug text-ink dark:text-white">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-[1.85] text-secondary dark:text-slate-300">
+                  {step.desc}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* آراء العملاء: تظهر فقط لو فيه آراء حقيقية في قاعدة البيانات */}
+      {testimonials.length > 0 ? (
+        <section className="bg-white py-12 dark:bg-plum sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <Reveal className="mx-auto max-w-2xl text-center">
+              <SectionBadge>آراء عملائنا</SectionBadge>
+              <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:text-4xl sm:leading-[1.3]">
+                عملاؤنا بيقولوا إيه
+              </h2>
+            </Reveal>
+            <div className="mt-9 grid grid-cols-1 gap-3.5 min-[640px]:grid-cols-2 lg:grid-cols-3 sm:mt-12 sm:gap-5">
+              {testimonials.slice(0, 6).map((testimonial) => (
+                <figure key={testimonial.id} className="glass-card flex flex-col rounded-[24px] p-5">
+                  <span
+                    className="flex gap-0.5 text-accent"
+                    aria-label={`التقييم ${Math.min(5, Math.max(1, Math.round(testimonial.rating)))} من 5`}
+                  >
+                    {Array.from({
+                      length: Math.min(5, Math.max(1, Math.round(testimonial.rating))),
+                    }).map((_, starIndex) => (
+                      <Icon key={starIndex} name="star" className="h-4 w-4" />
+                    ))}
+                  </span>
+                  <blockquote className="mt-3 flex-1 text-[15px] leading-[1.9] text-ink dark:text-slate-100">
+                    {testimonial.text}
+                  </blockquote>
+                  <figcaption className="mt-4 border-t border-primary/10 pt-3 dark:border-white/10">
+                    <span className="block text-sm font-extrabold text-ink dark:text-white">
+                      {testimonial.name}
+                    </span>
+                    {testimonial.role ? (
+                      <span className="mt-0.5 block text-[13px] text-secondary dark:text-slate-300">
+                        {testimonial.role}
+                      </span>
+                    ) : null}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* الأسئلة الشائعة */}
+      <section className="bg-mist py-12 dark:bg-night sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <Reveal className="text-center">
-            <span className={BADGE_LIGHT}>
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
-              عندك سؤال؟
-            </span>
-            <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:mt-5 sm:text-5xl sm:leading-[1.25]">
-              أسئلة شائعة
+            <SectionBadge>الأسئلة الشائعة</SectionBadge>
+            <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:text-4xl sm:leading-[1.3]">
+              أسئلة بتتكرر علينا
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-base leading-[1.85] text-secondary dark:text-slate-300 sm:mt-4 sm:text-lg sm:leading-relaxed">
-              كل اللي محتاج تعرفه قبل ما تطلب
-            </p>
           </Reveal>
-
-          <div className="mt-9 space-y-2.5 sm:mt-12 sm:space-y-3">
-            {FAQ.map((item, i) => (
-              <Reveal key={item.q} delay={i * 60}>
-                <details className={`${GLASS_LIGHT} group rounded-[20px] px-5 py-4 sm:rounded-[24px] sm:px-6 sm:py-5`}>
-                  <summary className="cursor-pointer list-none font-heading text-base font-extrabold leading-relaxed text-ink marker:hidden dark:text-white sm:text-[17px]">
-                    <span className="flex items-center justify-between gap-3">
-                      {item.q}
-                      <span className={`${GLASS_LIGHT} flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg font-normal leading-none text-primary transition-transform duration-300 group-open:rotate-45 dark:text-violet-100 sm:h-9 sm:w-9`}>
-                        +
-                      </span>
-                    </span>
-                  </summary>
-                  <p className="mt-2.5 text-[15px] leading-[1.85] text-secondary dark:text-slate-300 sm:mt-3 sm:text-base sm:leading-relaxed">{item.a}</p>
-                </details>
-              </Reveal>
+          <div className="mt-8 flex flex-col gap-3 sm:mt-10">
+            {FAQ.map((item) => (
+              <details key={item.q} className="glass-card group rounded-[20px] px-5 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-[15px] font-extrabold leading-snug text-ink dark:text-white sm:text-base [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <Icon
+                    name="chevron-down"
+                    className="h-5 w-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-180 dark:text-violet-300"
+                  />
+                </summary>
+                <p className="mt-2.5 text-sm leading-[1.9] text-secondary dark:text-slate-300">
+                  {item.a}
+                </p>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
       {/* دعوة أخيرة */}
-      <section className="bg-white pb-14 dark:bg-plum sm:pb-24">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <section className="relative overflow-hidden bg-gradient-to-b from-royal via-plum to-abyss py-14 text-white sm:py-20">
+        <div aria-hidden="true" className="pixel-pattern pointer-events-none absolute inset-0" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 start-[-10%] h-72 w-72 rounded-full bg-primary/40 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-bl from-primary via-royal to-abyss px-5 py-10 text-center text-white shadow-[0_24px_48px_-28px_rgba(108,77,255,0.7)] sm:rounded-[36px] sm:px-12 sm:py-20 sm:shadow-[0_40px_80px_-36px_rgba(108,77,255,0.8)]">
-              <div aria-hidden="true" className="pixel-field pointer-events-none absolute inset-0" />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-24 start-1/4 h-48 w-48 rounded-full bg-accent/25 blur-2xl sm:h-64 sm:w-64 sm:blur-3xl"
-              />
-              <div className="relative">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/icon.jpg"
-                  alt="Pixo"
-                  width={64}
-                  height={64}
-                  loading="lazy"
-                  decoding="async"
-                  className={`${GLASS_DARK} mx-auto h-14 w-14 rounded-[18px] object-cover p-1 sm:h-16 sm:w-16 sm:rounded-[20px]`}
-                />
-                <h2 className="mx-auto mt-5 max-w-2xl text-balance font-heading text-[28px] font-black leading-[1.4] sm:mt-7 sm:text-5xl sm:leading-[1.3]">
-                  جاهز ننقل بيزنسك للمستوى اللي بعده؟
-                </h2>
-                <p className="mx-auto mt-3 max-w-xl text-base leading-[1.85] text-violet-100/85 sm:mt-4 sm:text-lg sm:leading-relaxed">
-                  قولنا فكرتك على واتساب، وهنرد عليك بخطة واضحة وسعر محدد من أول مرة.
-                </p>
-                <div className="mt-7 flex flex-col items-center justify-center gap-2.5 sm:mt-9 sm:flex-row sm:gap-3">
-                  <WhatsAppButton
-                    href={whatsappLink(settings.whatsapp_number, "عايز أبدأ مشروعي مع Pixo دلوقتي")}
-                    source="home-final"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-[15px] font-extrabold text-royal shadow-lg transition-transform duration-300 motion-safe:hover:-translate-y-0.5 hover:bg-accent hover:text-abyss sm:w-auto sm:px-8 sm:py-4 sm:text-base sm:shadow-xl"
-                  >
-                    ابدأ مشروعك الآن
-                    <ArrowUpLeftIcon />
-                  </WhatsAppButton>
-                  <Link href="/consultation" className={`${BTN_GLASS_DARK} w-full sm:w-auto`}>
-                    احجز استشارة مجانية
-                  </Link>
-                </div>
-              </div>
+            <h2 className="text-balance font-heading text-[30px] font-black leading-[1.35] text-white sm:text-5xl sm:leading-[1.3]">
+              جاهز تبدأ مشروعك؟
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.9] text-violet-100/90 sm:text-lg">
+              كلمنا النهاردة، وهنقترح عليك أنسب خدمة أو باقة لنشاطك بسعر واضح ومدة تسليم محددة.
+            </p>
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 min-[420px]:flex-row">
+              <Link
+                href="/consultation"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-l from-primary to-royal px-7 py-3.5 text-[15px] font-extrabold text-white shadow-lg shadow-primary/40 ring-1 ring-white/25 transition-transform duration-300 motion-safe:hover:-translate-y-0.5 sm:text-base"
+              >
+                ابدأ مشروعك الآن
+                <Icon name="arrow-left" className="h-[18px] w-[18px]" />
+              </Link>
+              <WhatsAppButton
+                href={whatsappHref}
+                source="home-final-cta"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-[15px] font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-colors duration-200 hover:bg-white/15 sm:text-base"
+              >
+                <Icon name="whatsapp" className="h-5 w-5" />
+                تواصل واتساب
+              </WhatsAppButton>
             </div>
           </Reveal>
         </div>
       </section>
-    </div>
+    </>
   );
 }

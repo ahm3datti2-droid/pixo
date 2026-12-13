@@ -7,6 +7,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import SiteChatLazy from "@/components/SiteChatLazy";
 import MetaPixel from "@/components/MetaPixel";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import AttributionTracker from "@/components/AttributionTracker";
 import { getSettings } from "@/lib/settings";
@@ -76,6 +77,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col bg-mist font-sans dark:bg-night">
         <MetaPixel />
+        <GoogleAnalytics />
         <ServiceWorkerRegister />
         <AttributionTracker />
         <Header whatsappNumber={settings.whatsapp_number} />

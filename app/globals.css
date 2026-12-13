@@ -15,14 +15,14 @@
   --color-primary-dark: #5638e8;
   --color-deep: #5638e8;
   --color-primary-light: #eeeaff;
-  --color-accent: #00cff0;
-  --color-mist: #f8f9fc;
+  --color-accent: #00d4f5;
+  --color-mist: #f7f7fb;
   --color-night: #0b0b14;
   /* Redesign v2: deep purple bases for the bold dark sections */
   --color-abyss: #130826;
   --color-plum: #1d0f3d;
   --color-royal: #2a1660;
-  --color-ink: #101018;
+  --color-ink: #1a1a2e;
   --color-secondary: #525266;
   --color-line: #e8e8f0;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -142,6 +142,34 @@
   -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 0%, black 20%, transparent 75%);
 }
 
+/*
+ * Pixel pattern: faint offset pixel squares (violet + cyan) for hero and
+ * section backgrounds. Works on dark purple sections and, with the light
+ * variant below, on the #F7F7FB light background.
+ */
+.pixel-pattern {
+  background-image:
+    linear-gradient(rgba(143, 116, 255, 0.16) 6px, transparent 6px),
+    linear-gradient(90deg, rgba(0, 212, 245, 0.12) 6px, transparent 6px);
+  background-size: 34px 34px, 34px 34px;
+  background-position: 0 0, 17px 17px;
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 0%, black 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 0%, black 25%, transparent 80%);
+}
+
+/* On light sections the same squares stay violet and softer */
+.bg-mist .pixel-pattern,
+.bg-white .pixel-pattern {
+  background-image:
+    linear-gradient(rgba(108, 77, 255, 0.1) 6px, transparent 6px),
+    linear-gradient(90deg, rgba(0, 212, 245, 0.09) 6px, transparent 6px);
+}
+
+/* Anchored sections clear the sticky glass header */
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
 /* Bright gradient text for dark sections */
 .text-gradient-bright {
   background: linear-gradient(115deg, #b7a6ff 0%, #8f74ff 42%, #00cff0 105%);
@@ -163,7 +191,7 @@ html {
 
 body {
   background-color: var(--color-mist);
-  color: var(--color-secondary);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   /* clip (not hidden) so position: sticky keeps working */
   overflow-x: clip;
