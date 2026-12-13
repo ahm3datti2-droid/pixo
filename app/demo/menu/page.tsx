@@ -41,7 +41,7 @@ export default function DemoMenuPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
       <div className="rounded-3xl bg-amber-50 p-4 text-center text-sm font-bold text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
-        منيو تجريبي — مش مطعم حقيقي، والأسعار دي للعرض بس
+        نموذج تجريبي — مش مطعم حقيقي، والأسعار دي للعرض بس
       </div>
 
       <div className="mt-6 text-center">
@@ -71,12 +71,26 @@ export default function DemoMenuPage() {
       <div className="mt-10 rounded-3xl bg-night p-6 text-center text-white">
         <h2 className="text-xl font-extrabold">عايز منيو زي ده لمطعمك؟</h2>
         <p className="mt-2 text-white/80">منيو ديجيتال QR بيتحدث في ثواني من غير طباعة تاني.</p>
-        <Link
-          href="/products/منيو-ديجيتال-qr-للمطاعم-والكافيهات"
-          className="mt-4 inline-block rounded-full bg-accent px-7 py-3 font-bold text-night transition hover:brightness-95"
-        >
-          شوف منيو QR للمطاعم والكافيهات ←
-        </Link>
+        <div className="mt-4 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/products/منيو-ديجيتال-qr-للمطاعم-والكافيهات"
+            className="rounded-full bg-accent px-7 py-3 font-bold text-night transition hover:brightness-95"
+          >
+            شوف منيو QR للمطاعم والكافيهات
+          </Link>
+          <Link
+            href="/demo?model=menu"
+            className="rounded-full border border-white/30 px-7 py-3 font-bold text-white transition hover:border-accent hover:text-accent"
+          >
+            جرّب طلب منيو تجريبي
+          </Link>
+          <Link
+            href="/demo"
+            className="rounded-full border border-white/30 px-7 py-3 font-bold text-white transition hover:border-accent hover:text-accent"
+          >
+            كل النماذج التجريبية
+          </Link>
+        </div>
       </div>
     </div>
   );
