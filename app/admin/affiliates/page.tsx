@@ -29,6 +29,12 @@ interface AdminAffiliate {
   orders_count: number;
   available_balance: number;
   pending_balance: number;
+  clients_orders?: number;
+  clients_leads?: number;
+  clients_total?: number;
+  revenue?: number;
+  commissions_earned?: number;
+  commissions_paid?: number;
 }
 
 interface AdminCommission {
@@ -241,6 +247,95 @@ export default function AdminAffiliatesPage() {
               </div>
             ))}
           </div>
+
+          {/* ترتيب المسوقين: مين جاب عملاء أكتر من لينكه */}
+          <section className="space-y-4">
+            <div>
+              <h2 className="font-heading text-lg font-extrabold text-ink dark:text-white">
+                ترتيب المسوقين
+              </h2>
+              <p className="mt-1 text-sm text-secondary dark:text-slate-400">
+                مرتبين بعدد العملاء اللي جابوهم من لينكهم الخاص: طلبات وعملاء محتملين.
+              </p>
+            </div>
+            {affiliates.length === 0 ? (
+              <div className={cardClass}>
+                <p className="text-sm leading-relaxed text-secondary dark:text-slate-400">
+                  لسه مفيش مسوقين مسجلين، فمفيش ترتيب يتعرض دلوقتي.
+                </p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto rounded-3xl border border-line bg-white dark:border-white/10 dark:bg-white/[0.03]">
+                <table className="w-full min-w-[640px] text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-start text-secondary dark:border-white/10 dark:text-slate-400">
+                      <th className="px-4 py-3 font-bold">#</th>
+                      <th className="px-4 py-3 font-bold">المسوق</th>
+                      <th className="px-4 py-3 font-bold">عملاء جابهم</th>
+                      <th className="px-4 py-3 font-bold">طلبات</th>
+                      <th className="px-4 py-3 font-bold">عملاء محتملين</th>
+                      <th className="px-4 py-3 font-bold">إيرادات طلباته</th>
+                      <th className="px-4 py-3 font-bold">عمولات كسبها</th>
+                      <th className="px-4 py-3 font-bold">اتصرف له</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[...affiliates]
+                      .sort(
+                        (a, b) =>
+                          (b.clients_total ?? 0) - (a.clients_total ?? 0) ||
+                          (b.revenue ?? 0) - (a.revenue ?? 0)
+                      )
+                      .map((affiliate, index) => (
+                        <tr
+                          key={affiliate.id}
+                          className={`border-b border-line/60 last:border-0 dark:border-white/5 ${
+                            index === 0 && (affiliate.clients_total ?? 0) > 0
+                              ? "bg-primary-light/60 dark:bg-primary/10"
+                              : ""
+                          }`}
+                        >
+                          <td className="px-4 py-3 font-heading font-extrabold text-primary dark:text-accent">
+                            {index + 1}
+                          </td>
+                          <td className="px-4 py-3">
+                            <span className="font-bold text-ink dark:text-white">
+                              {affiliate.name}
+                            </span>
+                            {index === 0 && (affiliate.clients_total ?? 0) > 0 && (
+                              <span className="ms-2 inline-block rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-white">
+                                أكتر مسوق جاب عملاء
+                              </span>
+                            )}
+                            <span className="block text-xs text-secondary dark:text-slate-400" dir="ltr">
+                              ?ref={affiliate.code}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 font-heading font-extrabold text-ink dark:text-white">
+                            {affiliate.clients_total ?? 0}
+                          </td>
+                          <td className="px-4 py-3 text-secondary dark:text-slate-300">
+                            {affiliate.clients_orders ?? 0}
+                          </td>
+                          <td className="px-4 py-3 text-secondary dark:text-slate-300">
+                            {affiliate.clients_leads ?? 0}
+                          </td>
+                          <td className="px-4 py-3 text-secondary dark:text-slate-300">
+                            {formatEgp(affiliate.revenue ?? 0)}
+                          </td>
+                          <td className="px-4 py-3 text-secondary dark:text-slate-300">
+                            {formatEgp(affiliate.commissions_earned ?? 0)}
+                          </td>
+                          <td className="px-4 py-3 text-secondary dark:text-slate-300">
+                            {formatEgp(affiliate.commissions_paid ?? 0)}
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
 
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
