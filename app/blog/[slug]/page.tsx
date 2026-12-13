@@ -6,6 +6,8 @@ import { fetchProducts } from "@/lib/data";
 import { formatPrice } from "@/lib/utils";
 import ProductVisual from "@/components/ProductVisual";
 
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
 }
