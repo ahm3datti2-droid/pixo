@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { Category, Product } from "@/lib/types";
 import { DELIVERY_TYPE_LABELS } from "@/lib/utils";
@@ -12,14 +13,13 @@ type Sort = "newest" | "price-asc" | "price-desc";
 export default function ShopClient({
   products,
   categories,
-  initialCategory,
 }: {
   products: Product[];
   categories: Category[];
-  initialCategory: string;
 }) {
+  const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState(initialCategory);
+  const [category, setCategory] = useState(searchParams.get("category") ?? "all");
   const [delivery, setDelivery] = useState<string>("all");
   const [sort, setSort] = useState<Sort>("newest");
 
