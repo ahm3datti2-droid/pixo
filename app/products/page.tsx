@@ -31,7 +31,7 @@ function PixelMotif({ className = "" }: { className?: string }) {
   return (
     <div className={`grid grid-cols-4 gap-1.5 ${className}`} aria-hidden="true">
       {cells.map((c, i) => (
-        <span key={i} className={`h-3 w-3 rounded-[3px] sm:h-3.5 sm:w-3.5 ${c}`} />
+        <span key={i} className={`h-2.5 w-2.5 rounded-[3px] sm:h-3.5 sm:w-3.5 ${c}`} />
       ))}
     </div>
   );
@@ -55,44 +55,44 @@ export default async function ProductsPage({
           aria-hidden="true"
         />
         <div
-          className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-primary/30 blur-3xl motion-safe:animate-drift"
+          className="absolute -left-16 top-1/3 h-48 w-48 rounded-full bg-primary/30 blur-2xl sm:-left-24 sm:h-72 sm:w-72 sm:blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#00CFF0]/20 blur-3xl"
+          className="absolute -right-12 -top-16 h-44 w-44 rounded-full bg-[#00CFF0]/20 blur-2xl sm:-right-16 sm:-top-24 sm:h-64 sm:w-64 sm:blur-3xl"
           aria-hidden="true"
         />
-        <PixelMotif className="absolute left-6 top-8 opacity-80 sm:left-12" />
+        <PixelMotif className="absolute left-4 top-5 opacity-60 sm:left-12 sm:top-8 sm:opacity-80" />
         <PixelMotif className="absolute bottom-8 left-1/3 hidden opacity-50 lg:grid" />
 
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-          <p className="glass-icon-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-white">
+          <p className="border border-white/25 bg-gradient-to-br from-white/20 via-primary/25 to-[#00CFF0]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-full px-3.5 py-1 text-xs font-bold text-white sm:px-4 sm:py-1.5 sm:text-sm">
             <span className="h-2 w-2 rounded-[2px] bg-[#00CFF0]" aria-hidden="true" />
             منتجات Pixo
             {products.length > 0 && (
               <span className="text-white/70">— {products.length} منتج جاهز للطلب</span>
             )}
           </p>
-          <h1 className="mt-5 max-w-3xl font-heading text-4xl font-extrabold leading-[1.15] text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-[1.3] text-balance text-white sm:mt-5 sm:text-5xl sm:leading-[1.15] lg:text-6xl">
             كل اللي بيزنسك محتاجه
             <span className="block bg-gradient-to-l from-[#00CFF0] via-violet-300 to-primary bg-clip-text text-transparent">
               في مكان واحد
             </span>
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
             حلول ديجيتال جاهزة وخدمات بأسعار ثابتة — اختار اللي يناسب بيزنسك واطلب في دقايق،
             من غير مفاوضات ومن غير أسعار مخفية.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
             <Link
               href="/bundle"
-              className="rounded-full bg-gradient-to-l from-primary to-[#00CFF0] px-7 py-3.5 font-heading text-base font-extrabold text-white shadow-xl shadow-primary/40 transition duration-300 hover:brightness-110"
+              className="rounded-full bg-gradient-to-l from-primary to-[#00CFF0] px-5 py-2.5 font-heading text-sm font-extrabold text-white shadow-md shadow-primary/30 transition duration-300 hover:brightness-110 sm:px-7 sm:py-3.5 sm:text-base sm:shadow-xl sm:shadow-primary/40"
             >
               كوّن باقتك ووفر
             </Link>
             <a
               href="#products-grid"
-              className="glass-icon-dark rounded-full px-7 py-3.5 font-heading text-base font-extrabold text-white transition duration-300 hover:bg-white/15"
+              className="border border-white/25 bg-gradient-to-br from-white/20 via-primary/25 to-[#00CFF0]/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] rounded-full px-5 py-2.5 font-heading text-sm font-extrabold text-white transition duration-300 hover:bg-white/15 sm:px-7 sm:py-3.5 sm:text-base"
             >
               تصفح المنتجات
             </a>
@@ -100,7 +100,7 @@ export default async function ProductsPage({
         </div>
       </section>
 
-      <div id="products-grid" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-10 sm:px-6 sm:py-12">
+      <div id="products-grid" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-8 sm:px-6 sm:py-12">
         <ShopClient products={products} categories={categories} initialCategory={initialCategory} />
       </div>
     </>
