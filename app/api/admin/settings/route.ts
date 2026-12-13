@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { adminGuard, readJson } from "@/lib/admin-api";
 import { DEFAULT_SETTINGS } from "@/lib/settings";
 import { logAdminActivity } from "@/lib/admin-activity";
@@ -36,5 +37,6 @@ export async function PATCH(req: Request) {
   void logAdminActivity(guard.admin, guard.email, "update", "settings", null, {
     fields: Object.keys(payload),
   });
+  revalidateTag("settings", { expire: 0 });
   return NextResponse.json({ ok: true });
 }
