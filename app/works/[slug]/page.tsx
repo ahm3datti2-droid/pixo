@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchPortfolio } from "@/lib/data";
-import { getCaseStudy, caseStudyForLink } from "@/lib/case-studies";
+import { CASE_STUDIES, getCaseStudy, caseStudyForLink } from "@/lib/case-studies";
 import { getSettings } from "@/lib/settings";
 import { pageSeo } from "@/lib/seo";
 import { whatsappLink } from "@/lib/utils";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return CASE_STUDIES.map((c) => ({ slug: c.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
