@@ -31,8 +31,6 @@ interface Service {
 }
 
 /* زجاج خفيف من غير backdrop-blur: تدرج شفاف وحد فاتح ولمعة علوية */
-const GLASS_DARK =
-  "border border-white/15 bg-gradient-to-b from-white/10 to-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]";
 const GLASS_ICON_DARK =
   "border border-white/20 bg-gradient-to-br from-white/20 via-primary/25 to-accent/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]";
 const GLASS_LIGHT =
@@ -140,49 +138,45 @@ export default function ServicesBento({ web, store, ai, marketing, branding, sys
             <Reveal key={service.number} delay={(i % 2) * 70} className={`h-full ${service.span}`}>
               <Link
                 href={service.link.href}
-                className={`group relative flex h-full flex-col justify-end overflow-hidden rounded-[24px] shadow-[0_18px_36px_-22px_rgba(42,22,96,0.5)] ring-1 ring-ink/5 transition-transform duration-300 motion-safe:hover:-translate-y-1.5 dark:ring-white/10 sm:min-h-[320px] sm:rounded-[28px] sm:shadow-[0_28px_56px_-30px_rgba(42,22,96,0.55)] ${
-                  service.tall ? "min-h-[248px]" : "min-h-[228px]"
-                }`}
+                className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-white shadow-[0_18px_36px_-24px_rgba(42,22,96,0.45)] ring-1 ring-ink/5 transition-transform duration-300 motion-safe:hover:-translate-y-1.5 dark:bg-white/[0.06] dark:ring-white/10 sm:rounded-[28px]"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={service.link.image}
-                  alt={service.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/55 to-abyss/5"
-                />
-                <span className="absolute start-4 top-4 flex items-center gap-2.5 sm:start-5 sm:top-5 sm:gap-3">
-                  <span className={`${GLASS_ICON_DARK} flex h-11 w-11 items-center justify-center rounded-[14px] text-white sm:h-12 sm:w-12 sm:rounded-2xl`}>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-[22px] w-[22px] sm:h-6 sm:w-6"
-                    >
-                      <path d={service.icon} />
-                    </svg>
-                  </span>
-                  <span dir="ltr" className="font-latin text-sm font-extrabold tracking-widest text-white/70">
-                    {service.number}
-                  </span>
+                <span className="relative block aspect-[4/3] overflow-hidden bg-mist dark:bg-abyss">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={service.link.image}
+                    alt={service.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+                  />
                 </span>
-                <span className="relative block p-5 pt-20 sm:p-6 sm:pt-24">
-                  <span className="block font-heading text-xl font-extrabold leading-snug text-white sm:text-2xl">
+                <span className="flex flex-1 flex-col p-5 sm:p-6">
+                  <span className="flex items-center gap-2.5">
+                    <span className="glass-icon flex h-11 w-11 items-center justify-center rounded-[14px] text-primary dark:text-violet-200">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-[22px] w-[22px]"
+                      >
+                        <path d={service.icon} />
+                      </svg>
+                    </span>
+                    <span dir="ltr" className="font-latin text-sm font-extrabold tracking-widest text-primary/50 dark:text-violet-300/60">
+                      {service.number}
+                    </span>
+                  </span>
+                  <span className="mt-3.5 block font-heading text-xl font-extrabold leading-snug text-ink dark:text-white sm:text-2xl">
                     {service.title}
                   </span>
-                  <span className={`mt-1.5 block text-sm leading-[1.8] text-violet-100/85 sm:mt-2 sm:text-[15px] sm:leading-relaxed ${service.tall ? "max-w-md" : ""}`}>
+                  <span className="mt-1.5 block text-sm leading-[1.8] text-secondary dark:text-slate-300 sm:text-[15px] sm:leading-relaxed">
                     {service.desc}
                   </span>
-                  <span className={`${GLASS_DARK} mt-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-bold text-white sm:mt-5 sm:px-4 sm:py-2 sm:text-sm`}>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-extrabold text-primary dark:text-violet-300">
                     استكشف الخدمة
                     <ArrowIcon />
                   </span>
@@ -195,7 +189,7 @@ export default function ServicesBento({ web, store, ai, marketing, branding, sys
           <Reveal delay={70} className="h-full sm:col-span-2">
             <Link
               href="/consultation"
-              className="group relative flex h-full min-h-[248px] flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-bl from-primary via-royal to-abyss p-5 shadow-[0_18px_36px_-22px_rgba(108,77,255,0.65)] transition-transform duration-300 motion-safe:hover:-translate-y-1.5 sm:min-h-[320px] sm:rounded-[28px] sm:p-8 sm:shadow-[0_28px_56px_-28px_rgba(108,77,255,0.7)]"
+              className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] bg-gradient-to-bl from-primary via-royal to-abyss p-5 shadow-[0_18px_36px_-22px_rgba(108,77,255,0.65)] transition-transform duration-300 motion-safe:hover:-translate-y-1.5 sm:rounded-[28px] sm:p-8 sm:shadow-[0_28px_56px_-28px_rgba(108,77,255,0.7)]"
             >
               <span aria-hidden="true" className="pixel-field pointer-events-none absolute inset-0" />
               <span
