@@ -33,6 +33,7 @@ export default function AffiliateRegisterForm() {
   const [error, setError] = useState("");
   const [code, setCode] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const inputCls =
     "w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-white/15 dark:bg-white/5 dark:text-white";
@@ -75,34 +76,93 @@ export default function AffiliateRegisterForm() {
   }
 
   if (sent) {
+    const personalLink = code ? `https://www.pixoeg.store/?ref=${code}` : null;
+    const whatsappText = encodeURIComponent(
+      `أنا سجلت في التسويق بالعمولة، اسمي ${name.trim()}${code ? ` وكودي ${code}` : ""}، عايز تفعيل الحساب`
+    );
     return (
-      <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-8 text-center shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-emerald-500/30 dark:bg-emerald-500/10">
+      <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6 shadow-[0_2px_24px_-8px_rgba(20,20,25,0.08)] dark:border-emerald-500/30 dark:bg-emerald-500/10 sm:p-8">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
             <path d="M20 6 9 17l-5-5" />
           </svg>
         </div>
-        <h2 className="mt-4 font-heading text-xl font-extrabold text-ink dark:text-white">
-          وصلنا طلبك وحسابك قيد المراجعة
+        <h2 className="mt-4 text-center font-heading text-xl font-extrabold text-ink dark:text-white">
+          تم التسجيل بنجاح
         </h2>
-        <p className="mt-2 leading-relaxed text-secondary dark:text-slate-300">
-          شكراً {name.trim()}، هنراجع طلبك ونفعّل حسابك. رابط الإحالة بيشتغل بعد التفعيل،
-          وتقدر تتابع حالة حسابك وعمولاتك برقم موبايلك وكود الشريك بتاعك.
+        <p className="mt-2 text-center leading-relaxed text-secondary dark:text-slate-300">
+          شكراً {name.trim()}، دي الخطوات اللي جاية:
         </p>
+
+        <ol className="mx-auto mt-6 max-w-md space-y-4">
+          <li className="flex gap-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-sm font-extrabold text-white">1</span>
+            <p className="leading-relaxed text-secondary dark:text-slate-300">
+              <strong className="text-ink dark:text-white">حسابك قيد المراجعة</strong> وهنفعّله من عندنا، وبعد التفعيل تقدر تتابع عمولاتك من لوحتك برقم موبايلك وكودك.
+            </p>
+          </li>
+          <li className="flex gap-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-sm font-extrabold text-white">2</span>
+            <div className="min-w-0 flex-1">
+              <p className="leading-relaxed text-secondary dark:text-slate-300">
+                <strong className="text-ink dark:text-white">ده لينكك الخاص</strong>، شاركه مع عملائك وبيبدأ يحسب لك العملاء بعد تفعيل الحساب:
+              </p>
+              {personalLink && (
+                <div className="mt-2 flex items-center gap-2">
+                  <code className="min-w-0 flex-1 truncate rounded-xl border border-emerald-200 bg-white px-3 py-2 text-left text-xs font-bold text-ink dark:border-emerald-500/30 dark:bg-white/5 dark:text-white" dir="ltr">
+                    {personalLink}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(personalLink);
+                        setCopied(true);
+                      } catch {
+                        setCopied(false);
+                      }
+                    }}
+                    className="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-dark"
+                  >
+                    {copied ? "اتنسخ" : "انسخ اللينك"}
+                  </button>
+                </div>
+              )}
+            </div>
+          </li>
+          <li className="flex gap-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-sm font-extrabold text-white">3</span>
+            <p className="leading-relaxed text-secondary dark:text-slate-300">
+              <strong className="text-ink dark:text-white">ابعتلنا على واتساب</strong> عشان نفعّلك بسرعة بدل ما تستنى المراجعة.
+            </p>
+          </li>
+        </ol>
+
         {code && (
-          <div className="mx-auto mt-5 max-w-xs rounded-2xl border border-emerald-200 bg-white px-4 py-3 dark:border-emerald-500/30 dark:bg-white/5">
+          <div className="mx-auto mt-6 max-w-xs rounded-2xl border border-emerald-200 bg-white px-4 py-3 text-center dark:border-emerald-500/30 dark:bg-white/5">
             <p className="text-xs font-bold text-secondary dark:text-slate-400">كود الشريك بتاعك، احتفظ بيه</p>
             <p className="mt-1 font-heading text-2xl font-extrabold tracking-widest text-ink dark:text-white" dir="ltr">
               {code}
             </p>
           </div>
         )}
-        <Link
-          href="/affiliate/dashboard"
-          className="mt-6 inline-block rounded-full bg-primary px-6 py-3 font-bold text-white shadow-lg shadow-primary/30 transition hover:bg-primary-dark"
-        >
-          تابع حالة حسابك
-        </Link>
+
+        <div className="mt-6 flex flex-col items-center gap-3">
+          <a
+            href={`https://wa.me/201117543009?text=${whatsappText}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block w-full max-w-md rounded-full bg-emerald-500 px-6 py-3.5 text-center font-extrabold text-white shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-600"
+          >
+            ابعتلنا واتساب لتفعيل الحساب
+          </a>
+          <Link
+            href="/affiliate/dashboard"
+            className="text-sm font-bold text-primary underline-offset-4 transition hover:underline dark:text-white"
+          >
+            تابع حالة حسابك من لوحة المسوق
+          </Link>
+        </div>
       </div>
     );
   }
