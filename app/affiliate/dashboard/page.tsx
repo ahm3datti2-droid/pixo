@@ -246,13 +246,30 @@ export default function AffiliateDashboardPage() {
             حسابك قيد المراجعة
           </h2>
           <p className="mt-2 leading-relaxed text-secondary dark:text-slate-300">
-            أهلاً {affiliate.name}، طلبك وصلنا ولسه بنراجعه. رابط الإحالة هيبقى متاح هنا بعد
-            تفعيل الحساب، وكود الشريك بتاعك هو{" "}
+            أهلاً {affiliate.name}، طلبك وصلنا ولسه بنراجعه. الخطوة اللي جاية هي تفعيل الحساب
+            من عندنا، وبعدها لينكك الخاص هيبدأ يحسب لك العملاء وهتلاقي عمولاتك هنا. كود
+            الشريك بتاعك هو{" "}
             <span className="font-extrabold tracking-widest text-ink dark:text-white" dir="ltr">
               {affiliate.code}
             </span>
-            . جرّب تدخل تاني بعد فترة، ولو التأخير طول كلمنا واتساب.
+            .
           </p>
+          <p className="mt-3 break-all rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs font-bold text-ink dark:border-amber-500/30 dark:bg-white/5 dark:text-white" dir="ltr">
+            https://www.pixoeg.store/?ref={affiliate.code}
+          </p>
+          <p className="mt-2 text-sm text-secondary dark:text-slate-400">
+            ده لينكك الخاص، احتفظ بيه وشاركه بعد التفعيل.
+          </p>
+          <a
+            href={`https://wa.me/201117543009?text=${encodeURIComponent(
+              `أنا سجلت في التسويق بالعمولة، اسمي ${affiliate.name} وكودي ${affiliate.code}، عايز تفعيل الحساب`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-block rounded-full bg-emerald-500 px-6 py-3 font-extrabold text-white shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-600"
+          >
+            ابعتلنا واتساب لتفعيل الحساب بسرعة
+          </a>
         </div>
       )}
 
