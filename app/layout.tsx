@@ -93,7 +93,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           instapay={settings.instapay_address}
           vodafoneCash={settings.vodafone_cash_number}
         />
-        <MobileBottomNav />
+        <MobileBottomNav whatsappNumber={settings.whatsapp_number} />
       </body>
     </html>
   );

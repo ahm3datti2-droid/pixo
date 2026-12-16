@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * ترتيب الرئيسية: هيرو، مشاريع العملاء، الخدمات، الباقات والأسعار،
+ * ترتيب الرئيسية: هيرو، شريط الكريسماس، الخدمات اللي بنقدمها، أعمالنا، الباقات والأسعار،
  * تجربة المتجر، الذكاء الاصطناعي، لماذا Pixo، مراحل التنفيذ، آراء
  * العملاء لو موجودة فعلا، الأسئلة الشائعة، ودعوة أخيرة للبدء.
  * كل الأسعار من الكتالوج، ومفيش شبكات منتجات أو أعمال مكررة.
@@ -114,10 +114,6 @@ export default async function HomePage() {
   ]);
 
   const clientWorks = portfolio.filter((work) => work.image_url).slice(0, 4);
-  const heroCovers = portfolio
-    .filter((work) => work.image_url)
-    .slice(0, 5)
-    .map((work) => ({ title: work.title, image_url: work.image_url }));
   const aiProduct = products.find((product) => product.slug === "pixo-ai-workforce");
   const storeProduct = products.find(
     (product) => product.slug === "متجر-إلكتروني-بطلب-على-واتساب"
@@ -126,7 +122,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HomeHero covers={heroCovers} />
+      <HomeHero />
 
       {christmasIsActive() ? (
         <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
@@ -145,13 +141,15 @@ export default async function HomePage() {
         </section>
       ) : null}
 
+      <ServicesGrid products={products} />
+
       {/* مشاريع عملائنا */}
       {clientWorks.length > 0 ? (
-        <section className="bg-white py-12 dark:bg-plum sm:py-20">
+        <section id="works" className="bg-white py-12 dark:bg-plum sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <Reveal className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl">
-                <SectionBadge>مشاريع عملائنا</SectionBadge>
+                <SectionBadge>أعمالنا</SectionBadge>
                 <h2 className="mt-4 text-balance font-heading text-[28px] font-black leading-[1.35] text-ink dark:text-white sm:text-4xl sm:leading-[1.3]">
                   شغل حقيقي شغال دلوقتي
                 </h2>
@@ -218,8 +216,6 @@ export default async function HomePage() {
           </div>
         </section>
       ) : null}
-
-      <ServicesGrid products={products} />
 
       <PricingSection products={products} />
 
