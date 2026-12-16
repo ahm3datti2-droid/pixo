@@ -11,6 +11,7 @@ import PricingSection from "@/components/PricingSection";
 import AiWorkforceSection from "@/components/AiWorkforceSection";
 import AffiliateSection from "@/components/AffiliateSection";
 import { GlassIcon, Icon, type IconName } from "@/components/Icons";
+import { christmasIsActive } from "@/lib/christmas";
 
 export const revalidate = 300;
 
@@ -126,6 +127,23 @@ export default async function HomePage() {
   return (
     <>
       <HomeHero covers={heroCovers} />
+
+      {christmasIsActive() ? (
+        <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-gradient-to-l from-primary to-royal px-6 py-5 text-white shadow-md shadow-primary/30">
+            <p className="flex items-center gap-2 text-lg font-extrabold sm:text-xl">
+              <Icon name="gift" className="h-6 w-6" />
+              عروض الكريسماس وصلت، ابدأ السنة الجديدة بطلّة تليق بشغلك
+            </p>
+            <Link
+              href="/christmas"
+              className="rounded-full bg-white px-6 py-2.5 font-extrabold text-primary shadow"
+            >
+              شوف العروض
+            </Link>
+          </div>
+        </section>
+      ) : null}
 
       {/* مشاريع عملائنا */}
       {clientWorks.length > 0 ? (
