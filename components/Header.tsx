@@ -8,6 +8,7 @@ import ThemeToggle from "./ThemeToggle";
 import WhatsAppButton from "./WhatsAppButton";
 import { GlassIcon, Icon, SERVICE_ITEMS } from "./Icons";
 import { whatsappLink } from "@/lib/utils";
+import { christmasIsActive } from "@/lib/christmas";
 
 /**
  * الهيدر الرئيسي: شريط زجاجي ثابت، قائمة خدمات كبيرة على سطح المكتب،
@@ -18,6 +19,9 @@ import { whatsappLink } from "@/lib/utils";
 const MAIN_LINKS = [
   { href: "/works", label: "أعمالنا" },
   { href: "/#pricing", label: "الباقات والأسعار" },
+  ...(christmasIsActive()
+    ? [{ href: "/christmas", label: "عروض الكريسماس", gift: true }]
+    : []),
   { href: "/ai-workforce", label: "الذكاء الاصطناعي" },
   { href: "/about", label: "من نحن" },
 ];
@@ -145,7 +149,10 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
                 aria-current={isActive(pathname, link.href) ? "page" : undefined}
                 className={navLinkClass(isActive(pathname, link.href))}
               >
-                {link.label}
+                <span className="inline-flex items-center gap-1">
+                  {"gift" in link && link.gift ? <Icon name="gift" className="h-4 w-4" /> : null}
+                  {link.label}
+                </span>
               </Link>
             ))}
           </nav>
@@ -260,7 +267,10 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
                   aria-current={isActive(pathname, item.href) ? "page" : undefined}
                   className={mobileLinkClass(isActive(pathname, item.href))}
                 >
-                  {item.label}
+                  <span className="inline-flex items-center gap-1.5">
+                    {"gift" in item && item.gift ? <Icon name="gift" className="h-4 w-4" /> : null}
+                    {item.label}
+                  </span>
                 </Link>
               ))}
             </div>

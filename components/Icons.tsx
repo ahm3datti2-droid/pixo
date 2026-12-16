@@ -30,6 +30,7 @@ export type IconName =
   | "layers"
   | "rocket"
   | "star"
+  | "gift"
   | "whatsapp";
 
 const PATHS: Record<IconName, React.ReactNode> = {
@@ -180,6 +181,14 @@ const PATHS: Record<IconName, React.ReactNode> = {
       stroke="none"
       d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.35l-5.8 3.05 1.1-6.47L2.6 9.35l6.5-.95L12 2.5Z"
     />
+  ),
+  gift: (
+    <>
+      <rect x="3" y="8" width="18" height="4" rx="1" />
+      <path d="M12 8v13" />
+      <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+      <path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+    </>
   ),
   whatsapp: (
     <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z" />
