@@ -30,6 +30,20 @@ function OfferImage({ id, priority }: { id: string; priority?: boolean }) {
   );
 }
 
+function OfferHeaderImage({ offer }: { offer: ChristmasOffer }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/images/christmas-headers/${offer.id}-mobile.webp`}
+      alt={`عرض الكريسماس: ${offer.title} بسعر ${formatChristmasPrice(offer)}`}
+      width={960}
+      height={720}
+      loading="lazy"
+      className="h-auto w-full object-contain"
+    />
+  );
+}
+
 function PriceText({ offer }: { offer: ChristmasOffer }) {
   return (
     <p className="text-2xl font-extrabold text-primary dark:text-cyan-300">
@@ -166,12 +180,9 @@ export default function ChristmasOffers() {
               key={offer.id}
               className="flex w-full flex-col overflow-hidden rounded-[24px] bg-white shadow-md dark:bg-plum sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
             >
-              <OfferImage id={offer.id} />
-              <div className="flex flex-1 flex-col gap-2 p-5">
-                <h2 className="text-xl font-extrabold text-ink dark:text-white">{offer.title}</h2>
-                <p className="text-sm text-secondary dark:text-slate-300">{offer.sub}</p>
-                <PriceText offer={offer} />
-                <div className="mt-auto flex flex-wrap gap-2 pt-3">
+              <OfferHeaderImage offer={offer} />
+              <div className="flex flex-1 flex-col p-5">
+                <div className="mt-auto flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => openDetails(offer.id)}
