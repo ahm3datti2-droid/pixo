@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import { SnowToggle } from "./Snowfall";
 import WhatsAppButton from "./WhatsAppButton";
 import { GlassIcon, Icon, SERVICE_ITEMS } from "./Icons";
 import { whatsappLink } from "@/lib/utils";
@@ -158,6 +159,7 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
           </nav>
 
           <div className="flex shrink-0 items-center gap-1.5">
+            <SnowToggle />
             <ThemeToggle />
             <Link
               href="/consultation"
