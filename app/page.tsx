@@ -124,6 +124,22 @@ export default async function HomePage() {
     <>
       <HomeHero />
 
+      {/* شريط خدمات متحرك */}
+      <div className="marquee-paused overflow-hidden border-y border-white/10 bg-[#0a071e] py-3.5" dir="rtl">
+        <div className="animate-marquee marquee-fast flex w-max items-center gap-8 pe-8">
+          {[0, 1].map((copy) => (
+            <div key={copy} aria-hidden={copy === 1} className="flex items-center gap-8">
+              {["متاجر إلكترونية", "مواقع شركات", "منيو QR", "أنظمة حجز", "موظفي ذكاء اصطناعي", "هوية بصرية", "إدارة صفحات", "أنظمة إدارة"].map((name) => (
+                <span key={name} className="flex items-center gap-8 whitespace-nowrap text-sm font-extrabold text-violet-200/90">
+                  {name}
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {christmasIsActive() ? (
         <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-gradient-to-l from-primary to-royal px-6 py-5 text-white shadow-md shadow-primary/30">
@@ -179,7 +195,7 @@ export default async function HomePage() {
                         height={400}
                         loading="lazy"
                         decoding="async"
-                        className="aspect-[16/10] w-full object-cover"
+                        className="aspect-[16/10] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.06]"
                       />
                     </span>
                     <span className="block p-4">
@@ -195,7 +211,7 @@ export default async function HomePage() {
                   </>
                 );
                 const className =
-                  "glass-card block overflow-hidden rounded-[24px] transition-transform duration-300 motion-safe:hover:-translate-y-1";
+                  "glass-card agency-card group block overflow-hidden rounded-[24px]";
                 return work.link ? (
                   <a
                     key={work.id}
@@ -231,12 +247,29 @@ export default async function HomePage() {
                   تجربة مباشرة
                 </span>
                 <h2 className="mt-4 text-balance font-heading text-[26px] font-black leading-[1.4] text-white sm:text-4xl sm:leading-[1.3]">
-                  جرّب تجربة متجر مباشرة قبل ما تطلب
+                  جرّب بنفسك قبل ما تدفع
                 </h2>
                 <p className="mt-3 text-[15px] leading-[1.9] text-violet-100/90 sm:text-base">
                   ادخل على متجر تجريبي شغال، تصفح المنتجات وجرّب خطوات الطلب بنفسك
                   عشان تشوف عميلك هيشوف إيه بالظبط.
                 </p>
+              </div>
+
+              <div aria-hidden="true" className="relative mx-auto hidden w-[210px] shrink-0 rotate-[-4deg] rounded-[32px] border border-white/25 bg-[#0a071e]/80 p-3 shadow-2xl shadow-black/50 backdrop-blur-md min-[520px]:block">
+                <div className="rounded-[24px] bg-gradient-to-b from-royal to-abyss p-4">
+                  <p className="text-center text-[13px] font-black text-white">متجر تجريبي</p>
+                  <div className="mt-3 flex flex-col gap-2">
+                    {["منتج تجريبي", "منتج تجريبي", "منتج تجريبي"].map((label, i) => (
+                      <div key={i} className="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2.5">
+                        <span className="h-7 w-7 shrink-0 rounded-lg bg-gradient-to-br from-primary to-accent" />
+                        <span className="text-[11px] font-bold text-violet-100">{label}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-3 rounded-xl bg-white py-2 text-center text-[12px] font-extrabold text-royal">
+                    اطلب على واتساب
+                  </div>
+                </div>
               </div>
               <Link
                 href="/demo"
@@ -267,7 +300,7 @@ export default async function HomePage() {
           </Reveal>
           <div className="mt-9 grid grid-cols-1 gap-3.5 min-[520px]:grid-cols-2 lg:grid-cols-4 sm:mt-12 sm:gap-5">
             {WHY_PIXO.map((item) => (
-              <article key={item.title} className="glass-card rounded-[24px] p-5">
+              <article key={item.title} className="glass-card agency-card rounded-[24px] p-5">
                 <GlassIcon name={item.icon} className="h-12 w-12 rounded-2xl" iconClassName="h-6 w-6" />
                 <h3 className="mt-4 font-heading text-lg font-extrabold leading-snug text-ink dark:text-white">
                   {item.title}
@@ -293,7 +326,7 @@ export default async function HomePage() {
           </Reveal>
           <ol className="mt-9 grid grid-cols-1 gap-3.5 min-[520px]:grid-cols-2 lg:grid-cols-4 sm:mt-12 sm:gap-5">
             {PROCESS.map((step, index) => (
-              <li key={step.title} className="glass-card relative rounded-[24px] p-5 pt-6">
+              <li key={step.title} className="glass-card agency-card relative rounded-[24px] p-5 pt-6">
                 <span className="glass-icon flex h-11 w-11 items-center justify-center rounded-2xl font-heading text-lg font-black text-primary dark:text-violet-200">
                   {index + 1}
                 </span>

@@ -418,3 +418,61 @@ body {
     linear-gradient(transparent, #000 7%, #000 92%, transparent);
   mask-composite: intersect;
 }
+
+/* ---------- Agency-grade homepage layer ---------- */
+@keyframes aurora-shift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: .85; }
+  33% { transform: translate(6%, -4%) scale(1.12); opacity: 1; }
+  66% { transform: translate(-5%, 3%) scale(1.06); opacity: .75; }
+}
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.hero-aurora {
+  background:
+    radial-gradient(42rem 26rem at 85% -10%, rgba(108,77,255,.5), transparent 60%),
+    radial-gradient(36rem 24rem at 8% 110%, rgba(0,212,245,.28), transparent 60%),
+    radial-gradient(28rem 20rem at 55% 40%, rgba(177,91,255,.22), transparent 65%);
+  animation: aurora-shift 16s ease-in-out infinite;
+}
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 25%, transparent 78%);
+}
+.text-gradient-animated {
+  background: linear-gradient(100deg, #b15bff, #638fff, #0cf4fa, #b15bff);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 7s ease-in-out infinite;
+}
+.animate-chip { animation: chip-float 5.5s ease-in-out infinite; }
+.animate-chip-late { animation: chip-float 6.5s ease-in-out 1.2s infinite; }
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  transform: translateX(120%); transition: transform .7s ease;
+}
+.btn-shine:hover::after { transform: translateX(-120%); }
+.agency-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.agency-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(143,116,255,.55);
+  box-shadow: 0 24px 44px -24px rgba(108,77,255,.5), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.marquee-fast { animation-duration: 34s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora, .text-gradient-animated, .animate-chip, .animate-chip-late { animation: none; }
+  .btn-shine::after { display: none; }
+}
