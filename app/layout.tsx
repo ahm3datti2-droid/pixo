@@ -10,6 +10,7 @@ import MetaPixel from "@/components/MetaPixel";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import AttributionTracker from "@/components/AttributionTracker";
+import Snowfall from "@/components/Snowfall";
 import { getSettings } from "@/lib/settings";
 
 const headingFont = Alexandria({
@@ -80,6 +81,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <GoogleAnalytics />
         <ServiceWorkerRegister />
         <AttributionTracker />
+        <Snowfall />
         <Header whatsappNumber={settings.whatsapp_number} />
         <div className="flex flex-1 flex-col pb-20 md:pb-0">
           <main className="flex-1">{children}</main>
