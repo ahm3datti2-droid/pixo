@@ -131,16 +131,18 @@ export default function ChristmasOffers() {
       <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
         <div className="relative overflow-hidden rounded-[28px] shadow-lg">
           <OfferImage id="hero" priority />
-          <div className="absolute inset-0 flex flex-col items-start justify-center gap-1 p-5 text-white sm:p-10">
-            <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold backdrop-blur sm:text-sm">
+          <div className="absolute inset-y-0 right-0 flex w-[60%] flex-col items-start justify-center gap-1 p-4 text-right text-white sm:w-[55%] sm:gap-2 sm:p-10">
+            <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold text-white backdrop-blur sm:text-sm">
               {ARABIC_DIGITS[offers.length] ?? offers.length} عروض لبيزنسك
             </span>
-            <h1 className="text-3xl font-extrabold drop-shadow sm:text-5xl">عروض الكريسماس</h1>
-            <p className="text-sm font-bold drop-shadow sm:text-xl">
+            <h1 className="text-2xl font-extrabold leading-snug text-white drop-shadow sm:text-5xl">
+              عروض الكريسماس
+            </h1>
+            <p className="text-xs font-bold leading-relaxed text-white drop-shadow sm:text-xl">
               ابدأ السنة الجديدة بطلّة تليق بشغلك
             </p>
             {minPrice !== null ? (
-              <p className="text-base font-extrabold text-cyan-300 drop-shadow sm:text-2xl">
+              <p className="text-sm font-extrabold text-cyan-300 drop-shadow sm:text-2xl">
                 تبدأ من <bdi>{minPrice.toLocaleString("en-US")}</bdi> جنيه
               </p>
             ) : null}
