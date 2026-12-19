@@ -7,11 +7,11 @@ import { pageSeo } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  ...pageSeo("/contact"),
-  title: "تواصل معنا",
-  description: "كلمنا على واتساب أو ابعت لنا رسالة من خلال النموذج — فريق Pixo بيرد عليك في أقرب وقت.",
-};
+export const metadata: Metadata = pageSeo("/contact", {
+  title: "تواصل معنا لطلب تصميم موقع أو متجر إلكتروني",
+  description:
+    "كلمنا على واتساب 01117543009 أو ابعت رسالة من النموذج لطلب تصميم موقع أو متجر إلكتروني أو منيو مطعم، وفريق Pixo هيرد عليك في أقرب وقت.",
+});
 
 export default async function ContactPage() {
   const settings = await getSettings();
