@@ -6,12 +6,12 @@ import { getSettings } from "@/lib/settings";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  ...pageSeo("/demo"),
-  title: "جرّب بنفسك — نماذج متاجر تجريبية",
+export const metadata: Metadata = pageSeo("/demo", {
+  title: "جرّب تصميم متجر إلكتروني ومنيو مطعم قبل ما تطلب",
   description:
-    "جرّب نماذج تجريبية لمتاجر ملابس وعطور وموبايلات ومفروشات وتجميل ومنيو مطعم قبل ما تطلب من Pixo — بحث وأقسام وسلة وطلب واتساب تجريبي.",
-};
+    "جرّب نماذج تجريبية لمتاجر ملابس وعطور وموبايلات ومفروشات وتجميل ومنيو مطعم قبل ما تطلب تصميم متجرك الإلكتروني من Pixo: بحث وأقسام وسلة وطلب واتساب تجريبي.",
+  keywords: ["تصميم متجر ملابس إلكتروني", "تصميم متجر إلكتروني", "تصميم منيو إلكتروني للمطاعم"],
+});
 
 export default async function DemoPage({
   searchParams,
