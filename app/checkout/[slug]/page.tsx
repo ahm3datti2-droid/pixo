@@ -12,6 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "إتمام الطلب",
   description: "أكمل بياناتك وادفع بإنستاباي أو فودافون كاش لاستلام طلبك من Pixo.",
+  robots: { index: false, follow: false },
 };
 
 export default async function CheckoutPage({
