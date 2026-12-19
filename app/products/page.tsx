@@ -7,11 +7,12 @@ import { pageSeo } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  ...pageSeo("/products"),
-  title: "كل المنتجات",
-  description: "تصفح كل منتجات Pixo: أنظمة ومواقع جاهزة، باقات تسويق، تصميم وموشن جرافيك، قوالب للتحميل، اشتراكات شهرية، وزوّد تفاعل صفحتك.",
-};
+export const metadata: Metadata = pageSeo("/products", {
+  title: "خدمات تصميم المواقع والمتاجر الإلكترونية بأسعار مناسبة",
+  description:
+    "كل خدمات Pixo بأسعار واضحة بالجنيه: تصميم متجر إلكتروني، تصميم موقع لشركة، منيو إلكتروني للمطاعم، هوية بصرية، أنظمة حجز، وباقات تسويق لأصحاب النشاطات في مصر.",
+  keywords: ["تصميم مواقع بأسعار مناسبة", "تصميم متجر إلكتروني", "تصميم هوية بصرية"],
+});
 
 /** موتيف مربعات البكسل — توقيع Pixo البصري */
 function PixelMotif({ className = "" }: { className?: string }) {
