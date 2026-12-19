@@ -6,11 +6,12 @@ import { pageSeo } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  ...pageSeo("/about"),
-  title: "من نحن",
-  description: "Pixo — متجر مصري للحلول الديجيتال الجاهزة والخدمات الثابتة السعر لبيزنس أقوى.",
-};
+export const metadata: Metadata = pageSeo("/about", {
+  title: "من نحن: شركة برمجة وتصميم مواقع في مصر",
+  description:
+    "Pixo شركة مصرية لتصميم وبرمجة المواقع والمتاجر الإلكترونية وأنظمة إدارة الأعمال لأصحاب النشاطات، بأسعار ثابتة وواضحة وتسليم في معاد محدد ودعم مباشر على واتساب.",
+  keywords: ["شركة برمجة مواقع في مصر", "شركة تصميم مواقع في مصر"],
+});
 
 export default async function AboutPage() {
   const settings = await getSettings();
