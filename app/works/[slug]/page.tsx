@@ -18,11 +18,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return { title: "العمل غير موجود" };
-  return {
-    ...pageSeo(`/works/${slug}`),
-    title: study.title,
-    description: `${study.title} — ${study.category}. شغل من أعمال Pixo.`,
-  };
+  return pageSeo(`/works/${slug}`, {
+    title: `${study.title} — ${study.category}`,
+    description: `${study.title} — ${study.category} من أعمال Pixo في تصميم المواقع والمتاجر الإلكترونية في مصر.`,
+  });
 }
 
 /** مربعات بكسل صغيرة — بصمة Pixo البصرية */
