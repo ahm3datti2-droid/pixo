@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import TrackClient from "@/components/TrackClient";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageSeo("/track", {
   title: "تتبع طلبك",
-  description: "تابع حالة طلبك في Pixo برقم الطلب ورقم موبايلك، وحمّل ملفك لو كان جاهزاً.",
-};
+  description: "تابع حالة طلبك في Pixo برقم الطلب ورقم موبايلك.",
+  noindex: true,
+});
 
 export default function TrackPage() {
   return (
