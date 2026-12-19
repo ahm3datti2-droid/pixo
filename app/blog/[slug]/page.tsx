@@ -5,6 +5,8 @@ import { ARTICLES, formatArticleDate, getArticle } from "@/lib/articles";
 import { fetchProducts } from "@/lib/data";
 import { formatPrice } from "@/lib/utils";
 import ProductVisual from "@/components/ProductVisual";
+import JsonLd from "@/components/JsonLd";
+import { articleSchema, breadcrumbSchema, pageSeo } from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -21,18 +23,12 @@ export async function generateMetadata({
   const article = getArticle(decodeURIComponent(slug));
   if (!article) return { title: "المقال غير موجود" };
   const path = `/blog/${encodeURIComponent(article.slug)}`;
-  return {
-    title: `${article.title} | مدونة Pixo`,
+  return pageSeo(path, {
+    title: article.title,
     description: article.description,
-    alternates: { canonical: path },
-    openGraph: {
-      title: `${article.title} | Pixo`,
-      description: article.description,
-      type: "article",
-      publishedTime: article.date,
-      url: path,
-    },
-  };
+    type: "article",
+    publishedTime: article.date,
+  });
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -43,22 +39,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const all = await fetchProducts();
   const related = all.filter((p) => article.relatedSlugs.includes(p.slug));
 
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://pixo.vercel.app";
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: article.title,
-    description: article.description,
-    datePublished: article.date,
-    author: { "@type": "Organization", name: "Pixo", url: base },
-    publisher: { "@type": "Organization", name: "Pixo", url: base },
-    mainEntityOfPage: `${base}/blog/${encodeURIComponent(article.slug)}`,
-  };
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       {/* تهريب < في JSON-LD (L-1) — نفس سبب صفحة المنتج. */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd
+        data={[
+          articleSchema({
+            title: article.title,
+            description: article.description,
+            path: `/blog/${encodeURIComponent(article.slug)}`,
+            datePublished: article.date,
+          }),
+          breadcrumbSchema([
+            { name: "الرئيسية", path: "/" },
+            { name: "المدونة", path: "/blog" },
+            { name: article.title, path: `/blog/${encodeURIComponent(article.slug)}` },
+          ]),
+        ]}
+      />
       <Link href="/blog" className="font-bold text-primary hover:underline dark:text-accent">
         → كل المقالات
       </Link>
