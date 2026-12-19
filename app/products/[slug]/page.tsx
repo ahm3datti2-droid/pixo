@@ -6,6 +6,8 @@ import { getSettings } from "@/lib/settings";
 import ProductDetails from "@/components/ProductDetails";
 import PixelEvent from "@/components/PixelEvent";
 import { CASE_STUDIES } from "@/lib/case-studies";
+import JsonLd from "@/components/JsonLd";
+import { absoluteUrl, breadcrumbSchema, pageSeo, serviceSchema } from "@/lib/seo";
 
 /**
  * منتجات مكملة معروفة لكل منتج (بالـslug) — بتتقدم على منتجات نفس
@@ -51,17 +53,12 @@ export async function generateMetadata({
   const product = await fetchProductBySlug(decodeURIComponent(slug));
   if (!product) return { title: "المنتج غير موجود" };
   const path = `/products/${encodeURIComponent(product.slug)}`;
-  return {
+  return pageSeo(path, {
     title: product.name,
     description: product.short_description,
-    alternates: { canonical: path },
-    openGraph: {
-      title: `${product.name} | Pixo`,
-      description: product.short_description,
-      type: "website",
-      url: path,
-    },
-  };
+    image: product.images[0]?.url,
+    imageAlt: product.name,
+  });
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -89,25 +86,38 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     .map((slug) => CASE_STUDIES.find((c) => c.slug === slug))
     .filter((c): c is (typeof CASE_STUDIES)[number] => Boolean(c));
 
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://pixo.vercel.app";
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.short_description,
-    url: `${base}/products/${encodeURIComponent(product.slug)}`,
-    // منتج عرض السعر (سعر صفر) مالوش Offer بسعر في البيانات المنظمة
-    ...(product.price > 0
-      ? {
-          offers: {
-            "@type": "Offer",
-            priceCurrency: "EGP",
-            price: product.price,
-            availability: "https://schema.org/InStock",
-          },
-        }
-      : {}),
-  };
+  const productPath = `/products/${encodeURIComponent(product.slug)}`;
+  // الخدمات تاخد Service schema، والمنتجات الرقمية والاشتراكات Product.
+  // منتج عرض السعر (سعر صفر) مالوش Offer بسعر في البيانات المنظمة.
+  const productSchema =
+    product.delivery_type === "service"
+      ? serviceSchema({
+          name: product.name,
+          description: product.short_description,
+          path: productPath,
+          serviceType: product.category_name || product.name,
+          price: product.price,
+        })
+      : {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.name,
+          description: product.short_description,
+          url: absoluteUrl(productPath),
+          brand: { "@type": "Brand", name: "Pixo" },
+          ...(product.images[0]?.url ? { image: absoluteUrl(product.images[0].url) } : {}),
+          ...(product.price > 0
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  priceCurrency: "EGP",
+                  price: product.price,
+                  url: absoluteUrl(productPath),
+                  availability: "https://schema.org/InStock",
+                },
+              }
+            : {}),
+        };
 
   // مسافة سفلية للموبايل (pb) عشان المحتوى ما يتغطاش بشريط الطلب الثابت + شريط التنقل
   return (
@@ -155,7 +165,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {/* تهريب < في JSON-LD (L-1): اسم/وصف المنتج جايين من قاعدة البيانات،
           وJSON.stringify لوحده مش بيهرّب </script> — من غير التهريب ده اسم
           منتج خبيث كان ممكن يكسر وسم السكربت وينفّذ كود. */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+<JsonLd
+        data={[
+          productSchema,
+          breadcrumbSchema([
+            { name: "الرئيسية", path: "/" },
+            { name: "كل المنتجات", path: "/products" },
+            { name: product.name, path: productPath },
+          ]),
+        ]}
+      />
         <ProductDetails product={product} related={related} works={works} whatsappNumber={settings.whatsapp_number} />
       </div>
     </>
