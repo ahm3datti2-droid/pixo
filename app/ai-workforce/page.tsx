@@ -29,11 +29,10 @@ const getAiPricing = cache(async (): Promise<{ price: number; monthlyFee: number
 
 export async function generateMetadata(): Promise<Metadata> {
   const { price, monthlyFee } = await getAiPricing();
-  return {
-    ...pageSeo("/ai-workforce"),
-    title: "PIXO AI Workforce — خمسة موظفين ذكاء اصطناعي لبيزنسك",
+  return pageSeo("/ai-workforce", {
+    title: "موظفو ذكاء اصطناعي لخدمة العملاء والمبيعات",
     description: `خمسة موظفين ذكاء اصطناعي لخدمة العملاء والمبيعات والتسويق والتقارير والعمليات، شغالين 24 ساعة ومتابعين من لوحة تحكم واحدة. رسوم تأسيس ${formatPrice(price)} ودعم شهري ${formatPrice(monthlyFee)}، والدفع بعد التفعيل.`,
-  };
+  });
 }
 
 const EMPLOYEES = [
