@@ -8,11 +8,11 @@ import QuoteView, { type QuoteData } from "@/components/QuoteView";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  ...pageSeo("/quote"),
+export const metadata: Metadata = pageSeo("/quote", {
   title: "عرض سعر",
-  description: "عرض سعر جاهز للطباعة أو الحفظ PDF للخدمات اللي اخترتها من Pixo، بأسعار الكتالوج الحالية.",
-};
+  description: "عرض سعر جاهز للطباعة أو الحفظ PDF للخدمات اللي اخترتها من Pixo.",
+  noindex: true,
+});
 
 function parseItemsParam(raw: string | undefined): string[] {
   if (!raw) return [];
