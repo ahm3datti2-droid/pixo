@@ -3,18 +3,19 @@ import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { fetchPortfolio } from "@/lib/data";
-import { pageSeo } from "@/lib/seo";
+import { breadcrumbSchema, pageSeo, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { getSettings } from "@/lib/settings";
 import { whatsappLink } from "@/lib/utils";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  ...pageSeo("/website-design"),
-  title: "تصميم مواقع للشركات",
+export const metadata: Metadata = pageSeo("/website-design", {
+  title: "تصميم موقع لشركة في مصر",
   description:
-    "موقع احترافي لشركتك يعرض خدماتك وأعمالك ويستقبل طلبات عملائك، بتصميم بألوان وهوية علامتك وتجربة سريعة على الموبايل والكمبيوتر.",
-};
+    "تصميم موقع احترافي لشركتك في مصر يعرض خدماتك وأعمالك ويستقبل طلبات عملائك على واتساب، بتصميم بألوان وهوية علامتك وتجربة سريعة على الموبايل والكمبيوتر. السعر بعرض سعر حسب نطاق المشروع.",
+  keywords: ["تصميم موقع لشركة", "شركة تصميم مواقع في مصر", "تصميم مواقع للمحلات"],
+});
 
 /** مشاريع Pixo الخاصة مش بتتعرض هنا كأعمال عملاء */
 const OWN_HOSTS = new Set(["telkebir.com", "ismailiahub.com", "urbano1.app", "pixoeg.store"]);
@@ -120,6 +121,21 @@ export default async function WebsiteDesignPage() {
 
   return (
     <div className="pb-28 md:pb-16">
+      <JsonLd
+        data={[
+          serviceSchema({
+            name: "تصميم موقع لشركة في مصر",
+            description:
+              "تصميم موقع احترافي للشركات في مصر يعرض الخدمات والأعمال ويستقبل طلبات العملاء على واتساب. السعر بعرض سعر حسب نطاق المشروع.",
+            path: "/website-design",
+            serviceType: "تصميم مواقع للشركات",
+          }),
+          breadcrumbSchema([
+            { name: "الرئيسية", path: "/" },
+            { name: "تصميم موقع لشركة", path: "/website-design" },
+          ]),
+        ]}
+      />
       {/* الهيرو — الهيدر والفوتر العامين بييجوا من الـ layout */}
       <section className="relative overflow-hidden bg-night">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
