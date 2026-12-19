@@ -3,11 +3,12 @@ import Link from "next/link";
 import { pageSeo } from "@/lib/seo";
 
 
-export const metadata: Metadata = {
-  ...pageSeo("/demo/menu"),
-  title: "منيو تجريبي — مطعم الديمو",
-  description: "منيو ديجيتال تجريبي: شوف شكل المنيو اللي Pixo بتعمله للمطاعم والكافيهات.",
-};
+export const metadata: Metadata = pageSeo("/demo/menu", {
+  title: "منيو إلكتروني تجريبي للمطاعم والكافيهات",
+  description:
+    "شوف شكل المنيو الإلكتروني اللي Pixo بتصممه للمطاعم والكافيهات بكود QR: أقسام وأصناف وأسعار تتعدل من الموبايل من غير طباعة كل مرة.",
+  keywords: ["تصميم منيو إلكتروني للمطاعم"],
+});
 
 /** منيو تجريبي — أصناف وأسعار للعرض بس، مش مطعم حقيقي */
 const MENU = [
