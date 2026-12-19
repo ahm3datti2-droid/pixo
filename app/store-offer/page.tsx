@@ -3,19 +3,20 @@ import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { fetchPortfolio, fetchProducts } from "@/lib/data";
-import { pageSeo } from "@/lib/seo";
+import { breadcrumbSchema, pageSeo, serviceSchema } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { getSettings } from "@/lib/settings";
 import type { Product } from "@/lib/types";
 import { formatPrice, whatsappLink } from "@/lib/utils";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  ...pageSeo("/store-offer"),
-  title: "لسه بترد على بكام؟ خلّي متجرك يرد مكانك",
+export const metadata: Metadata = pageSeo("/store-offer", {
+  title: "تصميم متجر إلكتروني في مصر بطلب على واتساب",
   description:
-    "اعرض منتجاتك وأسعارك في لينك واحد واستقبل طلبات عملائك على واتساب على مدار اليوم.",
-};
+    "إنشاء متجر إلكتروني في مصر لمحلك أو براندك: اعرض منتجاتك وأسعارك في رابط واحد واستقبل طلبات عملائك على واتساب. جرّب نموذجاً حياً قبل ما تطلب، والسعر واضح قبل التنفيذ.",
+  keywords: ["تصميم متجر إلكتروني", "إنشاء متجر إلكتروني في مصر", "تصميم مواقع للمحلات", "تصميم متجر ملابس إلكتروني"],
+});
 
 const BASIC_SLUG = "متجر-إلكتروني-بطلب-على-واتساب";
 const PRO_SLUG = "متجر-إلكتروني-احترافي";
@@ -180,6 +181,22 @@ export default async function StoreOfferPage() {
 
   return (
     <div className="pb-28 md:pb-16">
+      <JsonLd
+        data={[
+          serviceSchema({
+            name: "تصميم متجر إلكتروني بطلب على واتساب",
+            description:
+              "إنشاء متجر إلكتروني في مصر للمحلات والبراندات يعرض المنتجات والأسعار ويستقبل الطلبات على واتساب.",
+            path: "/store-offer",
+            serviceType: "تصميم متجر إلكتروني",
+            price: startPrice,
+          }),
+          breadcrumbSchema([
+            { name: "الرئيسية", path: "/" },
+            { name: "تصميم متجر إلكتروني", path: "/store-offer" },
+          ]),
+        ]}
+      />
       {/* الهيرو — الهيدر والفوتر العامين بييجوا من الـ layout، فالصفحة مركزة على العرض بس */}
       <section className="relative overflow-hidden bg-night">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
