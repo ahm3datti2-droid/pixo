@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import ChristmasOffers from "@/components/ChristmasOffers";
 import { christmasCampaign, christmasIsActive } from "@/lib/christmas";
 
-export const metadata: Metadata = {
-  title: "عروض الكريسماس | Pixo",
-  description: "عروض الكريسماس من Pixo: متجر إلكتروني، موقع شركات، منيو إلكتروني، هوية بصرية، وإدارة صفحات. الطلب على واتساب.",
-  alternates: { canonical: "/christmas" },
-};
+export const metadata: Metadata = pageSeo("/christmas", {
+  title: "عروض الكريسماس على تصميم المواقع والمتاجر",
+  description:
+    "عروض الكريسماس من Pixo: تصميم متجر إلكتروني، موقع شركات، منيو إلكتروني للمطاعم، هوية بصرية، وإدارة صفحات، بأسعار العرض المعلنة والطلب على واتساب.",
+});
 
 export default function ChristmasPage() {
   if (!christmasIsActive()) {
