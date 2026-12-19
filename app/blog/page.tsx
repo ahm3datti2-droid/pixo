@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@/lib/seo";
 import Link from "next/link";
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "المدونة | Pixo",
+export const metadata: Metadata = pageSeo("/blog", {
+  title: "مدونة تصميم المواقع والمتاجر الإلكترونية",
   description:
-    "مقالات عملية عن المتاجر الإلكترونية، التسويق، والاشتراكات — نصايح تفيد بيزنسك من غير تعقيد.",
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    title: "المدونة | Pixo",
-    description: "مقالات عملية عن المتاجر الإلكترونية، التسويق، والاشتراكات — نصايح تفيد بيزنسك من غير تعقيد.",
-    type: "website",
-    url: "/blog",
-  },
-};
+    "مقالات عملية لأصحاب النشاطات في مصر عن تكلفة إنشاء متجر إلكتروني، تصميم المواقع، المنيو الديجيتال للمطاعم، والتسويق، من غير تعقيد.",
+  keywords: ["تكلفة إنشاء متجر إلكتروني", "تصميم متجر إلكتروني", "تصميم منيو إلكتروني للمطاعم"],
+});
 
 export default function BlogPage() {
   return (
