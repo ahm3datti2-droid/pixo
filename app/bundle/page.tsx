@@ -6,11 +6,11 @@ import { pageSeo } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  ...pageSeo("/bundle"),
-  title: "كوّن باقتك",
-  description: "اختار الخدمات اللي عايزها من Pixo وشوف الإجمالي فوراً، واطلب الباقة على واتساب.",
-};
+export const metadata: Metadata = pageSeo("/bundle", {
+  title: "باقات تصميم المواقع والمتاجر والتسويق",
+  description:
+    "كوّن باقتك من خدمات Pixo: متجر إلكتروني وموقع وهوية بصرية وتسويق، وشوف الإجمالي فوراً بأسعار واضحة بالجنيه، واطلب الباقة على واتساب.",
+});
 
 export default async function BundlePage() {
   const products = await fetchProducts();
