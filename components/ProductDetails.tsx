@@ -197,7 +197,7 @@ export default function ProductDetails({
                   aria-label={`صورة ${i + 1}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={im.url} alt="" width={800} height={600} loading="lazy" decoding="async" className="h-full w-full bg-[#F6F2FF] object-contain" />
+                  <img src={im.url} alt={`${product.name} — صورة ${i + 1}`} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full bg-[#F6F2FF] object-contain" />
                 </button>
               ))}
             </div>

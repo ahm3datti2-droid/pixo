@@ -9,12 +9,13 @@ import { whatsappLink } from "@/lib/utils";
 const BEHANCE_ENABLED = false;
 
 const SERVICES = [
-  { href: `/products/${encodeURIComponent("متجر-إلكتروني-بطلب-على-واتساب")}`, label: "متجر إلكتروني" },
-  { href: `/products/${encodeURIComponent("منيو-ديجيتال-qr-للمطاعم-والكافيهات")}`, label: "منيو ديجيتال QR" },
-  { href: `/products/${encodeURIComponent("نظام-حجز-للعيادات-والصالونات")}`, label: "نظام حجز" },
-  { href: "/ai-workforce", label: "PIXO AI Workforce" },
+  { href: "/store-offer", label: "تصميم متجر إلكتروني" },
+  { href: "/website-design", label: "تصميم موقع لشركة" },
+  { href: `/products/${encodeURIComponent("منيو-ديجيتال-qr-للمطاعم-والكافيهات")}`, label: "تصميم منيو إلكتروني للمطاعم" },
+  { href: `/products/${encodeURIComponent("نظام-حجز-للعيادات-والصالونات")}`, label: "نظام حجز للعيادات والصالونات" },
+  { href: `/products/${encodeURIComponent("لوجو-وهوية-بصرية")}`, label: "تصميم هوية بصرية" },
+  { href: "/ai-workforce", label: "موظفو ذكاء اصطناعي" },
   { href: `/products/${encodeURIComponent("باقة-تسويق-basic")}`, label: "باقات تسويق" },
-  { href: `/products/${encodeURIComponent("لوجو-وهوية-بصرية")}`, label: "لوجو وهوية بصرية" },
 ];
 
 const IMPORTANT_LINKS = [
@@ -23,6 +24,7 @@ const IMPORTANT_LINKS = [
   { href: "/works", label: "أعمالنا" },
   { href: "/bundle", label: "الباقات" },
   { href: "/blog", label: "المدونة" },
+  { href: `/blog/${encodeURIComponent("تكلفة-إنشاء-متجر-إلكتروني-في-مصر")}`, label: "تكلفة إنشاء متجر إلكتروني" },
   { href: "/about", label: "من نحن" },
   { href: "/contact", label: "تواصل معنا" },
   { href: "/consultation", label: "استشارة مجانية" },

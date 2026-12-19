@@ -44,6 +44,7 @@ export default function HomeHero() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.9] text-[#ccc7df] sm:mt-5 sm:text-lg sm:leading-relaxed lg:mx-0">
+            شركة تصميم مواقع ومتاجر إلكترونية في مصر لأصحاب النشاطات:
             مواقع ومتاجر وأنظمة ذكية جاهزة لنشاطك، بأسعار واضحة بالجنيه
             ومواعيد تسليم محددة. اختار الحل اللي يناسبك، وجرّبه بنفسك قبل
             ما تدفع.
@@ -86,7 +87,7 @@ export default function HomeHero() {
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/hero-character.png"
+            src="/images/hero-character.webp"
             alt="شخصية بيكسو بالسماعات قدام اللابتوب"
             width={775}
             height={515}
