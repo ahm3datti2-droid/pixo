@@ -5,12 +5,11 @@ import { pageSeo } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  ...pageSeo("/affiliate"),
-  title: "اكسب مع Pixo — برنامج شركاء التسويق",
+export const metadata: Metadata = pageSeo("/affiliate", {
+  title: "برنامج شركاء التسويق: اكسب عمولة 15%",
   description:
-    "انضم لبرنامج شركاء Pixo واكسب عمولة افتراضية 15% على كل طلب يتم من رابط الإحالة بتاعك، بعد تأكيد الطلب وتحصيل قيمته. التسجيل مجاني والحساب بيبدأ قيد المراجعة.",
-};
+    "انضم لبرنامج شركاء Pixo واكسب عمولة 15% على كل طلب تصميم موقع أو متجر إلكتروني يتم من رابط الإحالة بتاعك بعد تأكيد الطلب وتحصيل قيمته. التسجيل مجاني.",
+});
 
 const STEPS = [
   {
