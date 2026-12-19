@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { faqSchema, pageSeo } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import { fetchPortfolio, fetchProducts, fetchTestimonials } from "@/lib/data";
 import { getSettings } from "@/lib/settings";
@@ -16,8 +18,13 @@ import { christmasIsActive } from "@/lib/christmas";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  openGraph: { url: "/" },
+  ...pageSeo("/", {
+    title: "شركة تصميم مواقع ومتاجر إلكترونية في مصر",
+    description:
+      "Pixo شركة تصميم وبرمجة مواقع في مصر لأصحاب النشاطات: تصميم متجر إلكتروني بطلب على واتساب، تصميم موقع لشركة، منيو إلكتروني للمطاعم، وهوية بصرية، بأسعار واضحة بالجنيه وتسليم في معاد محدد.",
+    keywords: ["شركة تصميم مواقع في مصر", "تصميم متجر إلكتروني", "شركة برمجة مواقع في مصر", "تصميم مواقع بأسعار مناسبة"],
+  }),
+  title: { absolute: "شركة تصميم مواقع ومتاجر إلكترونية في مصر | Pixo" },
 };
 
 /**
@@ -122,6 +129,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={faqSchema(FAQ)} />
       <HomeHero />
 
       {/* شريط خدمات متحرك */}

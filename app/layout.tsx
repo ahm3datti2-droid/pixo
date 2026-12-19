@@ -12,6 +12,8 @@ import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import AttributionTracker from "@/components/AttributionTracker";
 import Snowfall from "@/components/Snowfall";
 import { getSettings } from "@/lib/settings";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, organizationSchema, websiteSchema } from "@/lib/seo";
 
 const headingFont = Alexandria({
   variable: "--font-heading-var",
@@ -39,26 +41,51 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://pixoeg.store"),
+  metadataBase: new URL(SITE_URL),
   manifest: "/manifest.json",
   appleWebApp: { capable: true, title: "Pixo", statusBarStyle: "black-translucent" },
   icons: { apple: "/icons/apple-touch-icon.png" },
+  // تحقق Search Console بوسم HTML لو أحمد حط القيمة في Vercel
+  // (التحقق الحالي بالدومين شغال أصلاً، فده اختياري)
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
   title: {
-    default: "Pixo | حلول ديجيتال جاهزة لبيزنس أقوى",
+    default: "شركة تصميم مواقع ومتاجر إلكترونية في مصر | Pixo",
     template: "%s | Pixo",
   },
   description:
-    "Pixo متجر مصري للحلول الديجيتال الجاهزة: متاجر إلكترونية، منيو ديجيتال QR، أنظمة حجز، تصميم وهوية بصرية، وباقات تسويق شهرية. الدفع بإنستاباي أو فودافون كاش.",
-  keywords: ["متجر إلكتروني", "منيو ديجيتال", "نظام حجز", "لوجو", "هوية بصرية", "تسويق", "موشن جرافيك", "Pixo"],
+    "Pixo شركة تصميم وبرمجة مواقع في مصر لأصحاب النشاطات: تصميم متجر إلكتروني بطلب على واتساب، تصميم موقع لشركة، منيو إلكتروني للمطاعم، وهوية بصرية، بأسعار واضحة بالجنيه وتسليم في معاد محدد.",
+  keywords: [
+    "شركة تصميم مواقع في مصر",
+    "تصميم متجر إلكتروني",
+    "إنشاء متجر إلكتروني في مصر",
+    "تصميم موقع لشركة",
+    "تصميم مواقع للمحلات",
+    "تصميم منيو إلكتروني للمطاعم",
+    "شركة برمجة مواقع في مصر",
+    "تصميم هوية بصرية",
+    "تصميم مواقع بأسعار مناسبة",
+    "Pixo",
+  ],
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     locale: "ar_EG",
     siteName: "Pixo",
-    title: "Pixo | حلول ديجيتال جاهزة لبيزنس أقوى",
-    description: "متاجر إلكترونية، منيو ديجيتال، أنظمة حجز، تصميم وهوية بصرية، وباقات تسويق — بأسعار ثابتة وواضحة.",
-    images: [{ url: "/images/pixo-logo.jpg", width: 1640, height: 720, alt: "Pixo" }],
+    url: "/",
+    title: "شركة تصميم مواقع ومتاجر إلكترونية في مصر | Pixo",
+    description:
+      "تصميم متجر إلكتروني، تصميم موقع لشركة، منيو إلكتروني للمطاعم، وهوية بصرية، بأسعار واضحة بالجنيه وتسليم في معاد محدد.",
+    images: [{ url: "/images/pixo-logo.jpg", width: 1640, height: 720, alt: "Pixo — شركة تصميم مواقع ومتاجر إلكترونية في مصر" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: "شركة تصميم مواقع ومتاجر إلكترونية في مصر | Pixo",
+    description:
+      "تصميم متجر إلكتروني، تصميم موقع لشركة، منيو إلكتروني للمطاعم، وهوية بصرية، بأسعار واضحة بالجنيه.",
+    images: ["/images/pixo-logo.jpg"],
+  },
 };
 
 const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('pixo-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})();`;
@@ -77,6 +104,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col bg-mist font-sans dark:bg-night">
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <MetaPixel />
         <GoogleAnalytics />
         <ServiceWorkerRegister />

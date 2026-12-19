@@ -1,9 +1,25 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://pixo.vercel.app";
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api/"] }],
-    sitemap: `${base}/sitemap.xml`,
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        // صفحات خاصة أو وظيفية ما لهاش قيمة في البحث
+        disallow: [
+          "/admin",
+          "/api/",
+          "/checkout/",
+          "/invoice/",
+          "/my-subscription",
+          "/affiliate/dashboard",
+          "/track",
+          "/quote",
+        ],
+      },
+    ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }
