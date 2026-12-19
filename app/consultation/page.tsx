@@ -8,12 +8,11 @@ import { pageSeo } from "@/lib/seo";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  ...pageSeo("/consultation"),
-  title: "استشارة مجانية / اطلب مكالمة",
+export const metadata: Metadata = pageSeo("/consultation", {
+  title: "استشارة مجانية لتصميم موقع أو متجر إلكتروني",
   description:
-    "اطلب استشارة مجانية من فريق Pixo — سيب رقمك وهنكلمك في الوقت المناسب ليك، نسمع احتياجك ونرشح لك الحل الديجيتال الأنسب لبيزنسك بدون أي التزام.",
-};
+    "اطلب استشارة مجانية من فريق Pixo: سيب رقمك وهنكلمك في الوقت المناسب، نسمع نشاطك ونرشح لك الحل الأنسب لموقعك أو متجرك الإلكتروني من غير أي التزام.",
+});
 
 export default async function ConsultationPage() {
   const [categories, settings] = await Promise.all([fetchCategories(), getSettings()]);
