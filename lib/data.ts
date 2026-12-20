@@ -862,6 +862,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
 ];
 
 export const FALLBACK_PORTFOLIO: PortfolioItem[] = [
+  { id: "work-karim-khattab", title: "كريم خطاب", image_url: "/images/works/karim-khattab.jpg", link: "https://www.karimkhattab.net", category: "موقع شخصي لإعلامي — برامج وبودكاست ابن كارك", sort_order: 0, created_at: "2026-12-20T00:00:00.000Z" },
   { id: "work-ismailia-hub", title: "دليل خدمات الإسماعيلية", image_url: "/images/works/ismailia-hub.jpg", link: "https://www.ismailiahub.com", category: "دليل خدمات — 341 خدمة موثقة", sort_order: 1, created_at: "2026-11-26T00:00:00.000Z" },
   { id: "work-urbano", title: "أوربانو", image_url: "/images/works/urbano.jpg", link: "https://urbano1.app", category: "دليل خدمات — 148 مكان موثق", sort_order: 2, created_at: "2026-11-26T00:00:00.000Z" },
   { id: "work-telkebir", title: "خدمات التل الكبير", image_url: "/images/works/telkebir.jpg", link: "https://www.telkebir.com", category: "دليل خدمات + مواعيد قطارات", sort_order: 3, created_at: "2026-11-26T00:00:00.000Z" },
