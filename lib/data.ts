@@ -22,6 +22,7 @@ export const FALLBACK_CATEGORIES: Category[] = [
   { id: "cat-engagement-likes", name: "تزويد لايكات", slug: "تزويد-لايكات", sort_order: 2, parent_id: "cat-engagement", image_url: "/images/categories/engagement-likes.jpg" },
   { id: "cat-engagement-views", name: "تزويد مشاهدات", slug: "تزويد-مشاهدات", sort_order: 3, parent_id: "cat-engagement", image_url: "/images/categories/engagement-views.jpg" },
   { id: "cat-engagement-support", name: "دعم صفحات", slug: "دعم-صفحات", sort_order: 4, parent_id: "cat-engagement", image_url: "/images/categories/engagement-support.jpg" },
+  { id: "cat-restaurant-menus", name: "منيو المطاعم", slug: "منيو-المطاعم", sort_order: 7, parent_id: null, image_url: "/images/categories/restaurant-menus.jpg" },
 ];
 
 function baseProduct(p: Partial<Product> & Pick<Product, "id" | "name" | "slug" | "category_id" | "delivery_type" | "price">): Product {
@@ -302,6 +303,31 @@ export const FALLBACK_PRODUCTS: Product[] = [
       "تصميم بألوان وهوية مطعمك",
       "يعمل على أي موبايل من غير تطبيق",
       "زر طلب أو اتصال مباشر",
+    ],
+  }),
+  baseProduct({
+    id: "prod-restaurant-menu",
+    images: [{ id: "img-prod-restaurant-menu", product_id: "prod-restaurant-menu", url: "/images/products/restaurant-menu.jpg", sort_order: 1 }],
+    name: "تصميم منيو مطعم",
+    slug: "تصميم-منيو-مطعم",
+    category_id: "cat-restaurant-menus",
+    category_name: "منيو المطاعم",
+    delivery_type: "service",
+    price: 300,
+    delivery_time: "حسب الاتفاق بعد استلام الأصناف والأسعار",
+    is_featured: true,
+    is_new: true,
+    badge: "جديد",
+    sort_order: 1,
+    short_description: "منيو مطعم مصمم باحتراف بألوان وهوية مطعمك، جاهز للطباعة والنشر على صفحتك.",
+    description:
+      "بنصمملك منيو مطعم كامل بشكل يشد العين ويبيع: الأصناف والأقسام والأسعار مرتبة وواضحة، وصور الأكل في مكانها، وأرقام التوصيل والعنوان ظاهرين.\n\nابعتلنا الأصناف والأسعار ولوجو المطعم، وهنسلّمك المنيو جاهز للطباعة والنشر على فيسبوك وإنستجرام وواتساب.",
+    features: [
+      "تصميم بألوان وهوية مطعمك",
+      "الأصناف والأقسام والأسعار مرتبة وواضحة",
+      "أرقام التوصيل والعنوان ظاهرين",
+      "جاهز للطباعة والنشر على السوشيال",
+      "تعديل الأسعار والأصناف عند الطلب",
     ],
   }),
   baseProduct({
@@ -863,6 +889,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
 
 export const FALLBACK_PORTFOLIO: PortfolioItem[] = [
   { id: "work-karim-khattab", title: "كريم خطاب", image_url: "/images/works/karim-khattab.jpg", link: "https://www.karimkhattab.net", category: "موقع شخصي لإعلامي — برامج وبودكاست ابن كارك", sort_order: 0, created_at: "2026-12-20T00:00:00.000Z" },
+  { id: "work-spicy-menu", title: "منيو مطعم سبايسي", image_url: "/images/works/spicy-menu.jpg", link: "https://www.pixoeg.store/products/تصميم-منيو-مطعم", category: "منيو المطاعم — مطعم سبايسي، بلبيس", sort_order: 0, created_at: "2026-12-22T00:00:00.000Z" },
   { id: "work-ismailia-hub", title: "دليل خدمات الإسماعيلية", image_url: "/images/works/ismailia-hub.jpg", link: "https://www.ismailiahub.com", category: "دليل خدمات — 341 خدمة موثقة", sort_order: 1, created_at: "2026-11-26T00:00:00.000Z" },
   { id: "work-urbano", title: "أوربانو", image_url: "/images/works/urbano.jpg", link: "https://urbano1.app", category: "دليل خدمات — 148 مكان موثق", sort_order: 2, created_at: "2026-11-26T00:00:00.000Z" },
   { id: "work-telkebir", title: "خدمات التل الكبير", image_url: "/images/works/telkebir.jpg", link: "https://www.telkebir.com", category: "دليل خدمات + مواعيد قطارات", sort_order: 3, created_at: "2026-11-26T00:00:00.000Z" },
