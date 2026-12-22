@@ -5,7 +5,7 @@ import type { SiteSettings } from "./types";
 export const DEFAULT_SETTINGS: SiteSettings = {
   store_name: "Pixo",
   whatsapp_number: "01117543009",
-  instapay_address: "a7m3d.attia@instapay",
+  instapay_address: "01121341717",
   vodafone_cash_number: "01121341717",
   facebook_url: "",
   instagram_url: "",
