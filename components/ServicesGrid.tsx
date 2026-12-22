@@ -38,7 +38,7 @@ export default function ServicesGrid({ products }: { products: Product[] }) {
           </p>
         </div>
 
-        <div className="mt-9 grid grid-cols-1 gap-3.5 min-[520px]:grid-cols-2 lg:grid-cols-4 sm:mt-12 sm:gap-5">
+        <div className="mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[900px]:grid min-[900px]:grid-cols-4 min-[900px]:overflow-visible min-[900px]:pb-0 sm:mt-12">
           {SERVICE_ITEMS.map((service) => {
             const product = service.slug
               ? products.find((item) => item.slug === service.slug)
@@ -52,7 +52,7 @@ export default function ServicesGrid({ products }: { products: Product[] }) {
               <article
                 key={service.key}
                 id={`service-${service.key}`}
-                className="glass-card flex scroll-mt-28 flex-col overflow-hidden rounded-[24px] transition-all duration-300 motion-safe:hover:-translate-y-1 hover:border-primary/40 dark:hover:border-white/35"
+                className="flex w-[85%] shrink-0 snap-center scroll-mt-28 flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_16px_40px_rgba(108,77,255,0.10)] transition-all duration-300 motion-safe:hover:-translate-y-1 min-[520px]:w-[46%] min-[900px]:w-auto dark:bg-white/5"
               >
                 {SERVICE_IMAGES[service.key] ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -101,7 +101,7 @@ export default function ServicesGrid({ products }: { products: Product[] }) {
 
                 <Link
                   href={exploreHref}
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-primary transition-colors duration-200 hover:text-primary-dark dark:text-violet-300 dark:hover:text-violet-200"
+                  className="mt-5 inline-flex items-center justify-center gap-2 self-start rounded-full bg-ink px-6 py-3 text-sm font-extrabold text-white transition-transform duration-300 motion-safe:hover:-translate-y-0.5 dark:bg-white dark:text-ink"
                 >
                   {hasPrice ? "استكشف الخدمة" : "اطلب عرض سعر"}
                   <Icon name="arrow-left" className="h-4 w-4" />
