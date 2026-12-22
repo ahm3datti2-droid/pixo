@@ -244,6 +244,7 @@ export default function BundleBuilder({ products }: { products: Product[] }) {
   const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
   const [couponError, setCouponError] = useState<string | null>(null);
   const [couponLoading, setCouponLoading] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const initDone = useRef(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -713,7 +714,7 @@ export default function BundleBuilder({ products }: { products: Product[] }) {
         </section>
       )}
 
-      <div className="sticky bottom-4 mt-8 rounded-3xl border border-slate-100 bg-white p-5 shadow-xl dark:border-white/10 dark:bg-night">
+      <div className="sticky bottom-[92px] z-30 mt-8 rounded-3xl border border-slate-100 bg-white p-4 shadow-xl dark:border-white/10 dark:bg-night lg:bottom-4 lg:p-5">
         {notice && (
           <div
             role="alert"
@@ -767,6 +768,17 @@ export default function BundleBuilder({ products }: { products: Product[] }) {
               </p>
             )}
           </div>
+          <div className="flex items-center gap-2">
+          {chosen.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setSummaryOpen((v) => !v)}
+              aria-label={summaryOpen ? "إغلاق تفاصيل الباقة" : "عرض تفاصيل الباقة"}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-lg font-extrabold text-ink transition hover:border-primary hover:text-primary dark:border-white/15 dark:bg-white/5 dark:text-white"
+            >
+              {summaryOpen ? "✕" : "⌃"}
+            </button>
+          )}
           {chosen.length > 0 ? (
             <a
               href={whatsappLink("01117543009", waMessage)}
@@ -781,10 +793,11 @@ export default function BundleBuilder({ products }: { products: Product[] }) {
               اختار خدمة الأول
             </span>
           )}
+          </div>
         </div>
 
-        {chosen.length > 0 && (
-          <ul className="mt-4 space-y-1 border-t border-slate-100 pt-3 text-sm dark:border-white/10">
+        {summaryOpen && chosen.length > 0 && (
+          <ul className="mt-4 max-h-[45vh] space-y-1 overflow-y-auto border-t border-slate-100 pt-3 text-sm dark:border-white/10">
             {chosen.map((p) => {
               const note = itemNote(p);
               return (
@@ -822,7 +835,7 @@ export default function BundleBuilder({ products }: { products: Product[] }) {
           </ul>
         )}
 
-        {totals.renewalLines.length > 0 && (
+        {summaryOpen && totals.renewalLines.length > 0 && (
           <div className="mt-4 border-t border-slate-100 pt-3 dark:border-white/10">
             <p className="text-sm font-extrabold text-ink dark:text-white">التجديد الشهري</p>
             <ul className="mt-2 space-y-1 text-sm">
@@ -840,7 +853,7 @@ export default function BundleBuilder({ products }: { products: Product[] }) {
           </div>
         )}
 
-        {chosen.length > 0 && (
+        {summaryOpen && chosen.length > 0 && (
           <div className="mt-4 border-t border-slate-100 pt-4 dark:border-white/10">
             {coupon ? (
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -890,7 +903,7 @@ export default function BundleBuilder({ products }: { products: Product[] }) {
           </div>
         )}
 
-        {chosen.length > 0 && (
+        {summaryOpen && chosen.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4 dark:border-white/10">
             <Link
               href={bundleUrl("/quote")}
