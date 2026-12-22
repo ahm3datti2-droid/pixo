@@ -204,6 +204,9 @@ export default function CheckoutForm({
     if (!isValidEgyptianPhone(phone)) return setError("رقم الموبايل غير صحيح — اكتب رقم مصري يبدأ بـ 01");
     if (!effectiveWhatsapp.trim() || !isValidEgyptianPhone(effectiveWhatsapp))
       return setError("رقم الواتساب غير صحيح — اكتب رقم مصري يبدأ بـ 01");
+    if (!businessName.trim()) return setError("من فضلك اكتب اسم النشاط أو البيزنس");
+    if (!hasActivityTypeField && !businessType.trim()) return setError("من فضلك اكتب نوع النشاط");
+    if (!receipt) return setError("من فضلك ارفع سكرين التحويل عشان نأكد طلبك");
     if (receipt && receipt.size > 5 * 1024 * 1024) return setError("صورة الإيصال أكبر من 5 ميجا — اختار صورة أصغر");
     if (orderExtras?.product_count) {
       const n = Number(productCount);
@@ -272,6 +275,21 @@ export default function CheckoutForm({
         return;
       }
       setSuccess({ order_number: data.order_number, total: data.total, product_name: data.product_name });
+      const waText = [
+        "طلب جديد من موقع Pixo",
+        `رقم الطلب: ${data.order_number}`,
+        `الخدمة: ${data.product_name}${pkg ? ` (باقة ${pkg.name})` : ""}`,
+        `الإجمالي: ${formatPrice(data.total)}`,
+        `الاسم: ${name.trim()}`,
+        `الموبايل: ${phone.trim()}`,
+        `الواتساب: ${effectiveWhatsapp.trim()}`,
+        `اسم النشاط: ${businessName.trim()}`,
+        businessType.trim() ? `نوع النشاط: ${businessType.trim()}` : "",
+        `طريقة الدفع: ${paymentMethod === "instapay" ? "إنستاباي" : "فودافون كاش"} على 01121341717`,
+        notes.trim() ? `ملاحظات: ${notes.trim()}` : "",
+        "سكرين التحويل: مرفقة مع الطلب على الموقع، وهبعتها هنا كمان للتأكيد.",
+      ].filter(Boolean).join("\n");
+      window.open(whatsappLink(settings.whatsapp_number, waText), "_blank");
       // نفس event_id بيتبعت من السيرفر عبر Conversions API — ميتا بتلغي التكرار.
       // مفيش Purchase من المتصفح: الدفع يدوي، وحدث الشراء بيتبعت من السيرفر
       // بس لما الأدمن يؤكد الدفع ويحوّل حالة الطلب لـ paid.
@@ -333,7 +351,20 @@ export default function CheckoutForm({
   }
 
   if (success) {
-    const waMsg = `أهلاً Pixo، أنا عملت طلب جديد.\nرقم الطلب: ${success.order_number}\nالمنتج: ${success.product_name}\nالإجمالي: ${formatPrice(success.total)}\nاسمي: ${name}`;
+    const waMsg = [
+      "طلب جديد من موقع Pixo",
+      `رقم الطلب: ${success.order_number}`,
+      `الخدمة: ${success.product_name}${pkg ? ` (باقة ${pkg.name})` : ""}`,
+      `الإجمالي: ${formatPrice(success.total)}`,
+      `الاسم: ${name}`,
+      `الموبايل: ${phone}`,
+      `الواتساب: ${effectiveWhatsapp}`,
+      `اسم النشاط: ${businessName}`,
+      businessType.trim() ? `نوع النشاط: ${businessType.trim()}` : "",
+      `طريقة الدفع: ${paymentMethod === "instapay" ? "إنستاباي" : "فودافون كاش"} على 01121341717`,
+      notes.trim() ? `ملاحظات: ${notes.trim()}` : "",
+      "سكرين التحويل: مرفقة مع الطلب على الموقع، وهبعتها هنا كمان للتأكيد.",
+    ].filter(Boolean).join("\n");
     return (
       <div className="mx-auto max-w-2xl rounded-3xl border border-emerald-200 bg-emerald-50 p-8 text-center shadow-sm dark:border-emerald-500/30 dark:bg-emerald-500/10">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-3xl text-white">✓</div>
@@ -370,9 +401,9 @@ export default function CheckoutForm({
           rel="noopener noreferrer"
           className="mt-6 inline-block rounded-full bg-[#25D366] px-8 py-3.5 font-bold text-white shadow-lg transition hover:brightness-95"
         >
-          تأكيد الطلب على واتساب
+          ابعت الطلب وسكرين التحويل على واتساب
         </a>
-        <p className="mt-4 text-sm text-slate-400">لو ما بعتش رسالة الواتساب، طلبك متسجل عندنا وهنراجعه — بس الرسالة بتسرّع التأكيد.</p>
+        <p className="mt-4 text-sm text-slate-400">دوس الزر الأخضر عشان يوصلنا طلبك ببياناتك كاملة على واتساب، وارفق سكرين التحويل في نفس المحادثة.</p>
         {!product.slug.startsWith("باقة-تسويق") && (
           <div className="mx-auto mt-6 max-w-md rounded-2xl bg-gradient-to-br from-primary to-[#2b1a7a] p-5 text-white shadow-lg">
             <h2 className="font-extrabold">عايز بيزنسك يكبر كل شهر؟</h2>
@@ -397,7 +428,7 @@ export default function CheckoutForm({
 
   const paymentDetails =
     paymentMethod === "instapay"
-      ? { label: "عنوان إنستاباي", value: settings.instapay_address }
+      ? { label: "رقم إنستاباي", value: settings.instapay_address }
       : { label: "رقم فودافون كاش", value: settings.vodafone_cash_number };
 
   return (
@@ -434,13 +465,13 @@ export default function CheckoutForm({
             </div>
             {!hasActivityTypeField && (
               <div>
-                <label htmlFor="cf-biz-type" className={labelCls}>نوع النشاط (اختياري)</label>
+                <label htmlFor="cf-biz-type" className={labelCls}>نوع النشاط *</label>
                 <input id="cf-biz-type" value={businessType} onChange={(e) => setBusinessType(e.target.value)} className={inputCls} placeholder="مثال: مطعم، محل ملابس، عيادة" />
               </div>
             )}
-            {orderExtras?.require_business_name && (
+            {(
               <div>
-                <label htmlFor="cf-biz" className={labelCls}>اسم البيزنس *</label>
+                <label htmlFor="cf-biz" className={labelCls}>اسم النشاط / البيزنس *</label>
                 <input id="cf-biz" value={businessName} onChange={(e) => setBusinessName(e.target.value)} className={inputCls} placeholder="اسم محلك أو شركتك" />
               </div>
             )}
@@ -616,7 +647,7 @@ export default function CheckoutForm({
           </div>
 
           <div className="mt-4">
-            <label htmlFor="cf-receipt" className={labelCls}>صورة إيصال التحويل (اختياري — بتسرّع التأكيد، حد أقصى 5 ميجا)</label>
+            <label htmlFor="cf-receipt" className={labelCls}>سكرين التحويل * (حد أقصى 5 ميجا)</label>
             <input
               id="cf-receipt"
               type="file"
