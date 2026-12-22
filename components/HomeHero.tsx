@@ -1,90 +1,88 @@
 import Link from "next/link";
 import { Icon, type IconName } from "./Icons";
 
-const TRUST_ITEMS = [
-  "أسعار واضحة بالجنيه",
-  "مواعيد تسليم محددة",
-  "دعم فني مباشر",
-  "متوافق مع الموبايل",
-];
-
-const FLOATING_CHIPS: { icon: IconName; label: string; className: string }[] = [
-  { icon: "store", label: "متجر إلكتروني", className: "animate-chip top-[6%] start-[2%]" },
-  { icon: "qr", label: "منيو QR", className: "animate-chip-late bottom-[16%] start-[0%]" },
-  { icon: "bot", label: "موظف ذكاء اصطناعي", className: "animate-chip top-[12%] end-[1%]" },
+const TRUST_ITEMS: { icon: IconName; label: string }[] = [
+  { icon: "shield", label: "أسعار واضحة بالجنيه" },
+  { icon: "clock", label: "مواعيد تسليم محددة" },
+  { icon: "message", label: "دعم فني مباشر" },
+  { icon: "phone", label: "متوافق مع الموبايل" },
 ];
 
 /**
- * هيرو الرئيسية بمستوى وكالة: خلفية كحلي غامق #0a071e في الوضعين مع
- * توهج أورورا متحرك وشبكة خفيفة، شخصية بيكسو بالسماعات واللابتوب،
- * عنوان «فكرتك على الشاشة / بصمة في السوق» بتدرج متحرك، وبطاقات
- * زجاجية عائمة بأسماء خدمات حقيقية من غير أي أرقام. مفيش نص فوق
- * الصورة نفسها، البطاقات على أطرافها.
+ * هيرو الرئيسية بأسلوب سلس: خلفية فاتحة هادية، عنوان كبير في النص
+ * وكلمة مميزة بخلفية بنفسجية، أزرار كبسولة، شبكة ثقة 2×2، وشخصية
+ * بيكسو في كارت كبير بحواف ناعمة. هوية بيكسو زي ما هي.
  */
 export default function HomeHero() {
   return (
-    <section className="relative overflow-hidden bg-[#0a071e] text-white">
-      <div aria-hidden="true" className="hero-aurora pointer-events-none absolute inset-0" />
-      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
+    <section className="relative overflow-hidden bg-[#f7f6fc] dark:bg-[#0a071e]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0a071e] to-transparent"
+        className="pointer-events-none absolute -top-32 start-1/2 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl dark:bg-primary/25"
       />
+      <div className="relative mx-auto max-w-3xl px-5 pb-14 pt-12 text-center sm:pb-20 sm:pt-16">
+        <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white px-4 py-2 text-[13px] font-bold text-ink shadow-sm dark:border-white/15 dark:bg-white/5 dark:text-violet-100">
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
+          حلول ديجيتال جاهزة لبيزنس أقوى
+        </span>
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-2 lg:gap-10">
-        <div className="text-center lg:text-start">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[13px] font-bold text-violet-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-md">
-            <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse-glow rounded-full bg-accent" />
-            حلول ديجيتال جاهزة لبيزنس أقوى
+        <h1 className="mt-6 text-balance font-heading text-[40px] font-black leading-[1.3] text-ink dark:text-white sm:text-6xl sm:leading-[1.25]">
+          فكرتك على الشاشة،
+          <span className="relative mx-2 inline-block px-2">
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-1 top-[55%] rounded-md bg-primary/25 dark:bg-primary/40" />
+            <span className="relative text-primary dark:text-violet-300">بصمة</span>
           </span>
+          في السوق
+        </h1>
 
-          <h1 className="mt-5 text-balance font-heading text-[38px] font-black leading-[1.32] text-white sm:text-5xl sm:leading-[1.28] lg:text-[62px]">
-            فكرتك على الشاشة
-            <span className="text-gradient-animated block">بصمة في السوق</span>
-          </h1>
+        <p className="mx-auto mt-5 max-w-xl text-[15px] leading-[1.95] text-secondary dark:text-slate-300 sm:text-lg">
+          شركة تصميم مواقع ومتاجر إلكترونية في مصر لأصحاب النشاطات.
+          اختار الحل اللي يناسب نشاطك، وجرّبه بنفسك قبل ما تدفع.
+        </p>
 
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.9] text-[#ccc7df] sm:mt-5 sm:text-lg sm:leading-relaxed lg:mx-0">
-            شركة تصميم مواقع ومتاجر إلكترونية في مصر لأصحاب النشاطات:
-            مواقع ومتاجر وأنظمة ذكية جاهزة لنشاطك، بأسعار واضحة بالجنيه
-            ومواعيد تسليم محددة. اختار الحل اللي يناسبك، وجرّبه بنفسك قبل
-            ما تدفع.
-          </p>
-
-          <div className="mt-7 flex flex-col items-stretch justify-center gap-3 min-[420px]:flex-row sm:mt-8 lg:justify-start">
-            <Link
-              href="/consultation"
-              className="btn-shine inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#965dff] to-[#6421ec] px-7 py-3.5 text-[15px] font-extrabold text-white shadow-lg shadow-primary/40 ring-1 ring-white/25 transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-primary/60 sm:text-base"
-            >
-              ابدأ مشروعك الآن
-              <Icon name="arrow-left" className="h-[18px] w-[18px]" />
-            </Link>
+        <div className="mt-8 flex flex-col items-center gap-3">
+          <Link
+            href="/consultation"
+            className="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-full bg-ink px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-ink/20 transition-transform duration-300 motion-safe:hover:-translate-y-0.5 dark:bg-white dark:text-ink"
+          >
+            ابدأ مشروعك الآن
+            <Icon name="arrow-left" className="h-5 w-5 text-accent" />
+          </Link>
+          <div className="flex flex-wrap justify-center gap-3">
             <Link
               href="/demo"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#ce9dff]/60 bg-white/5 px-7 py-3.5 text-[15px] font-extrabold text-white backdrop-blur-md transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:bg-white/10 sm:text-base"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white px-6 py-3 text-sm font-extrabold text-ink shadow-sm transition-colors hover:border-primary/40 dark:border-white/15 dark:bg-white/5 dark:text-white"
             >
-              <Icon name="rocket" className="h-[18px] w-[18px] text-accent" />
+              <Icon name="rocket" className="h-4 w-4 text-primary dark:text-violet-300" />
               جرّب بنفسك
             </Link>
+            <Link
+              href="/works"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white px-6 py-3 text-sm font-extrabold text-ink shadow-sm transition-colors hover:border-primary/40 dark:border-white/15 dark:bg-white/5 dark:text-white"
+            >
+              <Icon name="store" className="h-4 w-4 text-primary dark:text-violet-300" />
+              شوف أعمالنا
+            </Link>
           </div>
-
-          <ul className="mt-7 flex flex-wrap justify-center gap-2 lg:justify-start">
-            {TRUST_ITEMS.map((item) => (
-              <li
-                key={item}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[12.5px] font-bold text-violet-100 backdrop-blur-md"
-              >
-                <Icon name="check" className="h-3.5 w-3.5 text-accent" />
-                {item}
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-8 rounded-full bg-primary/30 blur-3xl"
-          />
+        <ul className="mx-auto mt-9 grid max-w-lg grid-cols-2 gap-3 text-start">
+          {TRUST_ITEMS.map((item) => (
+            <li
+              key={item.label}
+              className="flex items-center gap-3 rounded-[20px] bg-white px-4 py-3.5 shadow-[0_8px_30px_rgba(108,77,255,0.08)] dark:bg-white/5"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary/20 dark:text-violet-300">
+                <Icon name={item.icon} className="h-5 w-5" />
+              </span>
+              <span className="text-[13.5px] font-extrabold leading-snug text-ink dark:text-white">
+                {item.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="relative mx-auto mt-10 max-w-2xl overflow-hidden rounded-[32px] shadow-[0_24px_60px_rgba(108,77,255,0.18)] ring-1 ring-primary/10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/hero-character.webp"
@@ -93,17 +91,8 @@ export default function HomeHero() {
             height={515}
             fetchPriority="high"
             decoding="async"
-            className="hero-character-mask relative aspect-[775/515] w-full object-cover"
+            className="aspect-[775/515] w-full object-cover"
           />
-          {FLOATING_CHIPS.map((chip) => (
-            <span
-              key={chip.label}
-              className={`glass-card-dark absolute z-10 hidden items-center gap-2 rounded-2xl px-3.5 py-2.5 text-[13px] font-extrabold text-white min-[480px]:inline-flex ${chip.className}`}
-            >
-              <Icon name={chip.icon} className="h-[18px] w-[18px] text-accent" />
-              {chip.label}
-            </span>
-          ))}
         </div>
       </div>
     </section>

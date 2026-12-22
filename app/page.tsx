@@ -132,21 +132,6 @@ export default async function HomePage() {
       <JsonLd data={faqSchema(FAQ)} />
       <HomeHero />
 
-      {/* شريط خدمات متحرك */}
-      <div className="marquee-paused overflow-hidden border-y border-white/10 bg-[#0a071e] py-3.5" dir="rtl">
-        <div className="animate-marquee marquee-fast flex w-max items-center gap-8 pe-8">
-          {[0, 1].map((copy) => (
-            <div key={copy} aria-hidden={copy === 1} className="flex items-center gap-8">
-              {["متاجر إلكترونية", "مواقع شركات", "منيو QR", "أنظمة حجز", "موظفي ذكاء اصطناعي", "هوية بصرية", "إدارة صفحات", "أنظمة إدارة"].map((name) => (
-                <span key={name} className="flex items-center gap-8 whitespace-nowrap text-sm font-extrabold text-violet-200/90">
-                  {name}
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-accent" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
 
       {christmasIsActive() ? (
         <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
@@ -190,7 +175,7 @@ export default async function HomePage() {
               </Link>
             </Reveal>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4 sm:mt-10 sm:gap-5">
+            <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0 sm:mt-10">
               {clientWorks.map((work) => {
                 const card = (
                   <>
@@ -219,7 +204,7 @@ export default async function HomePage() {
                   </>
                 );
                 const className =
-                  "glass-card agency-card group block overflow-hidden rounded-[24px]";
+                  "group block w-[78%] shrink-0 snap-center overflow-hidden rounded-[28px] bg-white shadow-[0_16px_40px_rgba(108,77,255,0.10)] min-[520px]:w-[46%] lg:w-auto dark:bg-white/5";
                 return work.link ? (
                   <a
                     key={work.id}
