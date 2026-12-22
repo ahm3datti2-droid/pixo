@@ -120,7 +120,10 @@ export default async function HomePage() {
     fetchTestimonials(),
   ]);
 
-  const clientWorks = portfolio.filter((work) => work.image_url).slice(0, 4);
+  const HOME_WORKS = ["karimkhattab.net", "hebaramadan.com", "mekkawy-ismalia.store"];
+  const clientWorks = HOME_WORKS.map((domain) =>
+    portfolio.find((work) => work.image_url && work.link?.includes(domain))
+  ).filter((work): work is NonNullable<typeof work> => Boolean(work));
   const aiProduct = products.find((product) => product.slug === "pixo-ai-workforce");
   const storeProduct = products.find(
     (product) => product.slug === "متجر-إلكتروني-بطلب-على-واتساب"
@@ -175,7 +178,7 @@ export default async function HomePage() {
               </Link>
             </Reveal>
 
-            <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0 sm:mt-10">
+            <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0 sm:mt-10">
               {clientWorks.map((work) => {
                 const card = (
                   <>
