@@ -12,6 +12,7 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: "daily" |
   { path: "", priority: 1, changeFrequency: "daily" },
   { path: "/store-offer", priority: 0.9, changeFrequency: "weekly" },
   { path: "/website-design", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/saudi", priority: 0.9, changeFrequency: "weekly" },
   { path: "/products", priority: 0.9, changeFrequency: "weekly" },
   { path: "/works", priority: 0.8, changeFrequency: "weekly" },
   { path: "/blog", priority: 0.8, changeFrequency: "weekly" },

@@ -11,6 +11,7 @@ const BEHANCE_ENABLED = false;
 const SERVICES = [
   { href: "/store-offer", label: "تصميم متجر إلكتروني" },
   { href: "/website-design", label: "تصميم موقع لشركة" },
+  { href: "/saudi", label: "تصميم متجر إلكتروني في السعودية" },
   { href: `/products/${encodeURIComponent("منيو-ديجيتال-qr-للمطاعم-والكافيهات")}`, label: "تصميم منيو إلكتروني للمطاعم" },
   { href: `/products/${encodeURIComponent("نظام-حجز-للعيادات-والصالونات")}`, label: "نظام حجز للعيادات والصالونات" },
   { href: `/products/${encodeURIComponent("لوجو-وهوية-بصرية")}`, label: "تصميم هوية بصرية" },

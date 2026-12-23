@@ -93,7 +93,7 @@ export function organizationSchema() {
     slogan: "حلول ديجيتال جاهزة لبيزنس أقوى",
     description:
       "Pixo شركة مصرية لتصميم وبرمجة المواقع والمتاجر الإلكترونية وأنظمة إدارة الأعمال والمنيو الديجيتال والهوية البصرية لأصحاب النشاطات في مصر، بأسعار واضحة بالجنيه المصري.",
-    areaServed: { "@type": "Country", name: "Egypt" },
+    areaServed: [{ "@type": "Country", name: "Egypt" }, { "@type": "Country", name: "Saudi Arabia" }],
     contactPoint: {
       "@type": "ContactPoint",
       telephone: SITE_PHONE,
@@ -138,6 +138,7 @@ export function serviceSchema(opts: {
   serviceType: string;
   /** السعر الحقيقي من الكتالوج — سيبه فاضي لو الخدمة بعرض سعر */
   price?: number | null;
+  areaServed?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -147,7 +148,7 @@ export function serviceSchema(opts: {
     serviceType: opts.serviceType,
     url: absoluteUrl(opts.path),
     provider: { "@id": `${SITE_URL}/#organization` },
-    areaServed: { "@type": "Country", name: "Egypt" },
+    areaServed: { "@type": "Country", name: opts.areaServed ?? "Egypt" },
     ...(opts.price && opts.price > 0
       ? {
           offers: {
