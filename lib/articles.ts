@@ -64,7 +64,7 @@ export const ARTICLES: Article[] = [
         ],
       },
     ],
-    relatedSlugs: ["متجر-إلكتروني-بطلب-على-واتساب", "لوجو-وهوية-بصرية"],
+    relatedSlugs: [],
   },
   {
     slug: "تكلفة-إنشاء-متجر-إلكتروني-في-مصر",
