@@ -35,7 +35,7 @@ export const christmasCampaign: {
   endsAt: string | null;
   offers: ChristmasOffer[];
 } = {
-  status: "active",
+  status: "ended",
   startsAt: null,
   endsAt: null,
   offers: [

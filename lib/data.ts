@@ -184,7 +184,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-store-whatsapp",
-    images: [{ id: "img-prod-store-whatsapp", product_id: "prod-store-whatsapp", url: "/images/christmas-headers/store-mobile.webp", sort_order: 1 }],
+    images: [{ id: "img-prod-store-whatsapp", product_id: "prod-store-whatsapp", url: "/images/products/store-whatsapp.jpg?v=2", sort_order: 1 }],
     name: "متجر إلكتروني بطلب على واتساب",
     slug: "متجر-إلكتروني-بطلب-على-واتساب",
     category_id: "cat-systems",
@@ -255,7 +255,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-company-website",
-    images: [{ id: "img-prod-company-website", product_id: "prod-company-website", url: "/images/christmas-headers/website-mobile.webp", sort_order: 1 }],
+    images: [{ id: "img-prod-company-website", product_id: "prod-company-website", url: "/images/works/heba-ramadan.jpg", sort_order: 1 }],
     name: "تصميم مواقع الشركات",
     slug: "تصميم-مواقع-الشركات",
     category_id: "cat-systems",
@@ -282,7 +282,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-menu-qr",
-    images: [{ id: "img-prod-menu-qr", product_id: "prod-menu-qr", url: "/images/christmas-headers/menu-mobile.webp", sort_order: 1 }],
+    images: [{ id: "img-prod-menu-qr", product_id: "prod-menu-qr", url: "/images/products/menu-qr.jpg?v=2", sort_order: 1 }],
     name: "منيو ديجيتال QR للمطاعم والكافيهات",
     slug: "منيو-ديجيتال-qr-للمطاعم-والكافيهات",
     category_id: "cat-systems",
@@ -413,7 +413,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-logo-identity",
-    images: [{ id: "img-prod-logo-identity", product_id: "prod-logo-identity", url: "/images/christmas-headers/identity-mobile.webp", sort_order: 1 }],
+    images: [{ id: "img-prod-logo-identity", product_id: "prod-logo-identity", url: "/images/products/logo-identity.jpg?v=2", sort_order: 1 }],
     name: "لوجو وهوية بصرية",
     slug: "لوجو-وهوية-بصرية",
     category_id: "cat-design",
@@ -641,7 +641,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-marketing-basic",
-    images: [{ id: "img-prod-marketing-basic", product_id: "prod-marketing-basic", url: "/images/christmas-headers/social-mobile.webp", sort_order: 1 }],
+    images: [{ id: "img-prod-marketing-basic", product_id: "prod-marketing-basic", url: "/images/products/marketing-basic.jpg?v=2", sort_order: 1 }],
     name: "باقة تسويق Basic",
     slug: "باقة-تسويق-basic",
     category_id: "cat-marketing",
