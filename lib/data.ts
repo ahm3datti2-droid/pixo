@@ -52,7 +52,7 @@ function baseProduct(p: Partial<Product> & Pick<Product, "id" | "name" | "slug" 
 export const FALLBACK_PRODUCTS: Product[] = [
   baseProduct({
     id: "prod-ai-workforce",
-    images: [{ id: "img-prod-ai-workforce", product_id: "prod-ai-workforce", url: "/images/products/ai-workforce.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-ai-workforce", product_id: "prod-ai-workforce", url: "/images/products/ai-workforce.jpg?v=4", sort_order: 1 }],
     name: "PIXO AI Workforce — فريقك الذكي",
     slug: "pixo-ai-workforce",
     category_id: "cat-systems",
@@ -90,7 +90,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-bundle-launch",
-    images: [{ id: "img-prod-bundle-launch", product_id: "prod-bundle-launch", url: "/images/products/launch-bundle.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-bundle-launch", product_id: "prod-bundle-launch", url: "/images/products/launch-bundle.jpg?v=4", sort_order: 1 }],
     name: "باقة الانطلاقة",
     slug: "باقة-الانطلاقة",
     category_id: "cat-systems",
@@ -128,7 +128,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-bundle-growth",
-    images: [{ id: "img-prod-bundle-growth", product_id: "prod-bundle-growth", url: "/images/products/growth-bundle.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-bundle-growth", product_id: "prod-bundle-growth", url: "/images/products/growth-bundle.jpg?v=4", sort_order: 1 }],
     name: "باقة النمو",
     slug: "باقة-النمو",
     category_id: "cat-systems",
@@ -156,7 +156,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-bundle-expansion",
-    images: [{ id: "img-prod-bundle-expansion", product_id: "prod-bundle-expansion", url: "/images/products/expansion-bundle.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-bundle-expansion", product_id: "prod-bundle-expansion", url: "/images/products/expansion-bundle.jpg?v=4", sort_order: 1 }],
     name: "باقة التوسع",
     slug: "باقة-التوسع",
     category_id: "cat-systems",
@@ -184,7 +184,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-store-whatsapp",
-    images: [{ id: "img-prod-store-whatsapp", product_id: "prod-store-whatsapp", url: "/images/products/store-whatsapp.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-store-whatsapp", product_id: "prod-store-whatsapp", url: "/images/products/store-whatsapp.jpg?v=4", sort_order: 1 }],
     name: "متجر إلكتروني بطلب على واتساب",
     slug: "متجر-إلكتروني-بطلب-على-واتساب",
     category_id: "cat-systems",
@@ -227,7 +227,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-store-pro",
-    images: [{ id: "img-prod-store-pro", product_id: "prod-store-pro", url: "/images/works/mekkawy.jpg", sort_order: 1 }],
+    images: [{ id: "img-prod-store-pro", product_id: "prod-store-pro", url: "/images/products/pro-store.jpg?v=4", sort_order: 1 }],
     name: "متجر إلكتروني احترافي",
     slug: "متجر-إلكتروني-احترافي",
     category_id: "cat-systems",
@@ -255,7 +255,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-company-website",
-    images: [{ id: "img-prod-company-website", product_id: "prod-company-website", url: "/images/works/heba-ramadan.jpg", sort_order: 1 }],
+    images: [{ id: "img-prod-company-website", product_id: "prod-company-website", url: "/images/products/corporate-websites.jpg?v=4", sort_order: 1 }],
     name: "تصميم مواقع الشركات",
     slug: "تصميم-مواقع-الشركات",
     category_id: "cat-systems",
@@ -282,7 +282,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-menu-qr",
-    images: [{ id: "img-prod-menu-qr", product_id: "prod-menu-qr", url: "/images/products/menu-qr.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-menu-qr", product_id: "prod-menu-qr", url: "/images/products/menu-qr.jpg?v=4", sort_order: 1 }],
     name: "منيو ديجيتال QR للمطاعم والكافيهات",
     slug: "منيو-ديجيتال-qr-للمطاعم-والكافيهات",
     category_id: "cat-systems",
@@ -332,7 +332,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-business-online-48h",
-    images: [{ id: "img-prod-business-online-48h", product_id: "prod-business-online-48h", url: "/images/products/express-bundle-48h.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-business-online-48h", product_id: "prod-business-online-48h", url: "/images/products/express-bundle-48h.jpg?v=4", sort_order: 1 }],
     name: "بيزنسك أونلاين في 48 ساعة",
     slug: "بيزنسك-أونلاين-في-48-ساعة",
     category_id: "cat-systems",
@@ -389,7 +389,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-booking-system",
-    images: [{ id: "img-prod-booking-system", product_id: "prod-booking-system", url: "/images/products/booking-system.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-booking-system", product_id: "prod-booking-system", url: "/images/products/booking-system.jpg?v=4", sort_order: 1 }],
     name: "نظام حجز للعيادات والصالونات",
     slug: "نظام-حجز-للعيادات-والصالونات",
     category_id: "cat-systems",
@@ -413,7 +413,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-logo-identity",
-    images: [{ id: "img-prod-logo-identity", product_id: "prod-logo-identity", url: "/images/products/logo-identity.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-logo-identity", product_id: "prod-logo-identity", url: "/images/products/logo-identity.jpg?v=4", sort_order: 1 }],
     name: "لوجو وهوية بصرية",
     slug: "لوجو-وهوية-بصرية",
     category_id: "cat-design",
@@ -457,7 +457,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   baseProduct({
     id: "prod-social-designs",
     images: [
-      { id: "img-prod-social-designs", product_id: "prod-social-designs", url: "/images/products/social-designs.jpg?v=3", sort_order: 1 },
+      { id: "img-prod-social-designs", product_id: "prod-social-designs", url: "/images/products/social-designs.jpg?v=4", sort_order: 1 },
     ],
     name: "تصميمات سوشيال ميديا",
     slug: "تصميمات-سوشيال-ميديا",
@@ -502,7 +502,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   baseProduct({
     id: "prod-reels-editing",
     images: [
-      { id: "img-prod-reels-editing", product_id: "prod-reels-editing", url: "/images/products/reels-editing.jpg?v=3", sort_order: 1 },
+      { id: "img-prod-reels-editing", product_id: "prod-reels-editing", url: "/images/products/reels-editing.jpg?v=4", sort_order: 1 },
     ],
     name: "مونتاج ريلز",
     slug: "مونتاج-ريلز",
@@ -546,7 +546,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-motion-video",
-    images: [{ id: "img-prod-motion-video", product_id: "prod-motion-video", url: "/images/products/motion-video.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-motion-video", product_id: "prod-motion-video", url: "/images/products/motion-video.jpg?v=4", sort_order: 1 }],
     name: "فيديو موشن جرافيك لافتتاح محل",
     slug: "فيديو-موشن-جرافيك-لافتتاح-محل",
     category_id: "cat-design",
@@ -571,7 +571,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   baseProduct({
     id: "prod-ai-product-photos",
     images: [
-      { id: "img-prod-ai-product-photos", product_id: "prod-ai-product-photos", url: "/images/products/ai-product-photos.jpg?v=3", sort_order: 1 },
+      { id: "img-prod-ai-product-photos", product_id: "prod-ai-product-photos", url: "/images/products/ai-product-photos.jpg?v=4", sort_order: 1 },
     ],
     name: "صور منتجات احترافية بالذكاء الاصطناعي",
     slug: "صور-منتجات-احترافية-بالذكاء-الاصطناعي",
@@ -641,7 +641,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-marketing-basic",
-    images: [{ id: "img-prod-marketing-basic", product_id: "prod-marketing-basic", url: "/images/products/marketing-basic.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-marketing-basic", product_id: "prod-marketing-basic", url: "/images/products/marketing-basic.jpg?v=4", sort_order: 1 }],
     name: "باقة تسويق Basic",
     slug: "باقة-تسويق-basic",
     category_id: "cat-marketing",
@@ -667,7 +667,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-marketing-pro",
-    images: [{ id: "img-prod-marketing-pro", product_id: "prod-marketing-pro", url: "/images/products/marketing-pro.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-marketing-pro", product_id: "prod-marketing-pro", url: "/images/products/marketing-pro.jpg?v=4", sort_order: 1 }],
     name: "باقة تسويق Professional",
     slug: "باقة-تسويق-professional",
     category_id: "cat-marketing",
@@ -695,7 +695,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-marketing-premium",
-    images: [{ id: "img-prod-marketing-premium", product_id: "prod-marketing-premium", url: "/images/products/marketing-premium.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-marketing-premium", product_id: "prod-marketing-premium", url: "/images/products/marketing-premium.jpg?v=4", sort_order: 1 }],
     name: "باقة تسويق Premium",
     slug: "باقة-تسويق-premium",
     category_id: "cat-marketing",
@@ -724,7 +724,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-templates-restaurants",
-    images: [{ id: "img-prod-templates-restaurants", product_id: "prod-templates-restaurants", url: "/images/products/templates-restaurants.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-templates-restaurants", product_id: "prod-templates-restaurants", url: "/images/products/templates-restaurants.jpg?v=4", sort_order: 1 }],
     name: "30 قالب بوست جاهز للمطاعم",
     slug: "30-قالب-بوست-جاهز-للمطاعم",
     category_id: "cat-templates",
@@ -749,7 +749,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-chatgpt-plus",
-    images: [{ id: "img-prod-chatgpt-plus", product_id: "prod-chatgpt-plus", url: "/images/products/chatgpt-plus.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-chatgpt-plus", product_id: "prod-chatgpt-plus", url: "/images/products/chatgpt-plus.jpg?v=4", sort_order: 1 }],
     name: "اشتراك ChatGPT Plus شهري",
     slug: "اشتراك-chatgpt-plus-شهري",
     category_id: "cat-subscriptions",
@@ -773,7 +773,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-claude-plus",
-    images: [{ id: "img-prod-claude-plus", product_id: "prod-claude-plus", url: "/images/products/claude-plus.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-claude-plus", product_id: "prod-claude-plus", url: "/images/products/claude-plus.jpg?v=4", sort_order: 1 }],
     name: "اشتراك Claude Plus شهري",
     slug: "اشتراك-claude-plus-شهري",
     category_id: "cat-subscriptions",
@@ -797,7 +797,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-black-friday",
-    images: [{ id: "img-prod-black-friday", product_id: "prod-black-friday", url: "/images/products/black-friday.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-black-friday", product_id: "prod-black-friday", url: "/images/products/black-friday.jpg?v=4", sort_order: 1 }],
     name: "عرض البلاك فرايدي",
     slug: "عرض-البلاك-فرايدي",
     category_id: "cat-systems",
@@ -858,7 +858,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   }),
   baseProduct({
     id: "prod-bundle-starter",
-    images: [{ id: "img-prod-bundle-starter", product_id: "prod-bundle-starter", url: "/images/products/bundle-starter.jpg?v=3", sort_order: 1 }],
+    images: [{ id: "img-prod-bundle-starter", product_id: "prod-bundle-starter", url: "/images/products/bundle-starter.jpg?v=4", sort_order: 1 }],
     name: "باقة البداية الكاملة — متجر + تسويق",
     slug: "باقة-البداية-الكاملة-متجر-تسويق",
     category_id: "cat-systems",
