@@ -31,11 +31,6 @@ export function isAdminEmail(email?: string | null): boolean {
  * الصلاحية: اللي في ADMIN_EMAILS مالك (owner) دايماً. غيرهم بنسأل
  * جدول admin_users — لو الجدول لسه مش موجود أو الإيميل مش فيه،
  * مفيش دخول (نفس سلوك قبل الصلاحيات بالظبط).
- *
- * لو الحساب مفعّل عليه التحقق بخطوتين (TOTP)، الجلسة لازم تكون aal2 —
- * توكن aal1 مرفوض حتى لو الإيميل أدمن. الفحص ده على السيرفر عشان فحص
- * المتصفح لوحده مش كفاية: أي حد معاه كلمة السر يقدر ينادي الـ API
- * مباشرة من غير ما يعدّي على صفحة الدخول.
  */
 export async function requireAdmin(
   req: Request
@@ -52,40 +47,7 @@ export async function requireAdmin(
   const { data, error } = await client.auth.getUser(token);
   if (error || !data.user?.email) return { error: "جلسة غير صالحة — سجّل الدخول من جديد", status: 401 };
 
-  const aal = decodeJwtAal(token);
-  if (aal === "aal1" && (await hasVerifiedTotpFactor(data.user.id))) {
-    return { error: "التحقق بخطوتين مطلوب — اكتب الكود من تطبيق الـ Authenticator", status: 401 };
-  }
-
   const role = await getAdminRole(getAdminClient(), data.user.email);
   if (!role) return { error: "الإيميل ده مش أدمن", status: 403 };
   return { email: data.user.email, role };
-}
-
-/** بيقرأ الـ aal claim من التوكن — بعد ما getUser أكّد توقيعه. */
-function decodeJwtAal(token: string): string | null {
-  try {
-    const payload = JSON.parse(Buffer.from(token.split(".")[1] ?? "", "base64url").toString("utf8")) as {
-      aal?: unknown;
-    };
-    return typeof payload.aal === "string" ? payload.aal : null;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * هل اليوزر ده عنده عامل TOTP متفعّل؟ لو مفيش service key مش قادرين
- * نعرف — بنسمح (نفس سلوك النهاردة، من غير ما نكسر الدخول).
- */
-async function hasVerifiedTotpFactor(userId: string): Promise<boolean> {
-  const admin = getAdminClient();
-  if (!admin) return false;
-  try {
-    const { data, error } = await admin.auth.admin.mfa.listFactors({ userId });
-    if (error || !data) return false;
-    return (data.factors ?? []).some((f) => f.factor_type === "totp" && f.status === "verified");
-  } catch {
-    return false;
-  }
 }
