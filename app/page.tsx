@@ -9,6 +9,7 @@ import Reveal from "@/components/Reveal";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import HomeHero from "@/components/HomeHero";
 import ServicesGrid from "@/components/ServicesGrid";
+import PixoShieldSection from "@/components/PixoShieldSection";
 import PricingSection from "@/components/PricingSection";
 import AiWorkforceSection from "@/components/AiWorkforceSection";
 import AffiliateSection from "@/components/AffiliateSection";
@@ -154,6 +155,8 @@ export default async function HomePage() {
       ) : null}
 
       <ServicesGrid products={products} />
+
+      <PixoShieldSection />
 
       {/* مشاريع عملائنا */}
       {clientWorks.length > 0 ? (

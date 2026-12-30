@@ -27,6 +27,14 @@ const MAIN_LINKS = [
   { href: "/about", label: "من نحن" },
 ];
 
+const SHIELD_ITEM = {
+  key: "pixo-shield",
+  name: "الحراسة الرقمية",
+  description: "Pixo Shield لحماية حساباتك وخصوصيتك",
+  icon: "shield" as const,
+  href: "/#pixo-shield",
+};
+
 const SECONDARY_LINKS = [
   { href: "/products", label: "كل المنتجات" },
   { href: "/blog", label: "المدونة" },
@@ -184,7 +192,7 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
           <div className="absolute inset-x-0 top-full z-50 hidden pt-2 lg:block">
             <div className="glass-nav animate-fade-up mx-auto max-w-3xl overflow-hidden rounded-[28px]">
               <nav className="grid grid-cols-2 gap-1 p-3" aria-label="خدماتنا">
-                {SERVICE_ITEMS.map((service) => (
+                {[...SERVICE_ITEMS, SHIELD_ITEM].map((service) => (
                   <Link
                     key={service.key}
                     href={service.href}
@@ -236,7 +244,7 @@ export default function Header({ whatsappNumber }: { whatsappNumber: string }) {
               خدماتنا
             </p>
             <div className="mt-1 grid grid-cols-1 gap-0.5 min-[420px]:grid-cols-2">
-              {SERVICE_ITEMS.map((service) => (
+              {[...SERVICE_ITEMS, SHIELD_ITEM].map((service) => (
                 <Link
                   key={service.key}
                   href={service.href}

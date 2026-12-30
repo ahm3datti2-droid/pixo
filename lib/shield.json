@@ -1,0 +1,140 @@
+{
+  "sectionId": "pixo-shield",
+  "brand": "Pixo Shield",
+  "audience": "أفراد",
+  "currency": "EGP",
+  "annualDiscountPercent": 10,
+  "action": "/consultation",
+  "hero": {
+    "asset": "01-hero",
+    "title": "حراسة رقمية شخصية",
+    "desc": "نرصد انتحال هويتك ونساندك وقت الطوارئ"
+  },
+  "sharedFeatures": [
+    "تأمين الحسابات",
+    "متابعة ظهور بياناتك في التسريبات",
+    "رصد انتحال الشخصية",
+    "فحص الروابط المشبوهة",
+    "المساعدة في الاسترداد عبر القنوات الرسمية"
+  ],
+  "plans": [
+    {
+      "id": "silver",
+      "name": "Silver",
+      "monthly": 25000,
+      "annual": 270000,
+      "annualSaving": 30000,
+      "accounts": 3,
+      "responseMinutes": 120,
+      "supportHoursPerDay": 12,
+      "report": "شهري",
+      "personalOfficer": false,
+      "dedicatedTeam": false,
+      "accent": "#dedff6",
+      "asset": "02-silver"
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "monthly": 50000,
+      "annual": 540000,
+      "annualSaving": 60000,
+      "accounts": 5,
+      "responseMinutes": 60,
+      "supportHoursPerDay": 24,
+      "report": "أسبوعي",
+      "personalOfficer": false,
+      "dedicatedTeam": false,
+      "accent": "#ffca62",
+      "asset": "03-gold"
+    },
+    {
+      "id": "platinum",
+      "name": "Platinum",
+      "monthly": 100000,
+      "annual": 1080000,
+      "annualSaving": 120000,
+      "accounts": 8,
+      "responseMinutes": 30,
+      "supportHoursPerDay": 24,
+      "report": "أسبوعي",
+      "personalOfficer": true,
+      "dedicatedTeam": false,
+      "accent": "#89e7ff",
+      "asset": "04-platinum"
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "monthly": 250000,
+      "annual": 2700000,
+      "annualSaving": 300000,
+      "accounts": 12,
+      "responseMinutes": 15,
+      "supportHoursPerDay": 24,
+      "report": "يومي",
+      "personalOfficer": true,
+      "dedicatedTeam": true,
+      "accent": "#d1a5ff",
+      "asset": "05-black"
+    }
+  ],
+  "annual": {
+    "asset": "06-annual",
+    "title": "الاشتراك السنوي",
+    "desc": "ادفع مرة واحدة ووفّر على أي باقة"
+  },
+  "servicesIntro": {
+    "asset": "07-services",
+    "title": "خدمات بدون اشتراك",
+    "desc": "اختار الخدمة اللي محتاجها وادفع مرة واحدة"
+  },
+  "services": [
+    {
+      "id": "assessment",
+      "title": "تقييم الأمان الرقمي",
+      "desc": "نراجع إعداداتك ونحدّد أولويات التأمين",
+      "amount": 5000,
+      "startingAt": false,
+      "asset": "08-assessment"
+    },
+    {
+      "id": "setup",
+      "title": "تأمين الحسابات",
+      "desc": "جلسة لضبط تسجيل الدخول وطرق الاسترداد",
+      "amount": 7500,
+      "startingAt": false,
+      "asset": "09-setup"
+    },
+    {
+      "id": "privacy",
+      "title": "مراجعة الخصوصية",
+      "desc": "نراجع بصمتك الرقمية وما يظهر عنك للناس",
+      "amount": 10000,
+      "startingAt": false,
+      "asset": "10-privacy"
+    },
+    {
+      "id": "emergency",
+      "title": "طوارئ الاختراق",
+      "desc": "نساعدك في استعادة الوصول وتأمين حسابك",
+      "amount": 15000,
+      "startingAt": true,
+      "asset": "11-emergency"
+    },
+    {
+      "id": "impersonation",
+      "title": "مكافحة الانتحال",
+      "desc": "نوثّق الحسابات المزيّفة ونتابع البلاغات معاك",
+      "amount": 20000,
+      "startingAt": true,
+      "asset": "12-impersonation"
+    }
+  ],
+  "consultation": {
+    "asset": "13-consultation",
+    "title": "استشارة خاصة",
+    "desc": "اتكلم معانا عن الحسابات اللي عايز تحميها"
+  },
+  "note": "زمن الاستجابة يخص بدء التعامل مع البلاغ خلال ساعات التغطية. استرداد الحساب يخضع لإجراءات المنصة المعنية."
+}

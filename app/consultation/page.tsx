@@ -14,11 +14,18 @@ export const metadata: Metadata = pageSeo("/consultation", {
     "اطلب استشارة مجانية من فريق Pixo: سيب رقمك وهنكلمك في الوقت المناسب، نسمع نشاطك ونرشح لك الحل الأنسب لموقعك أو متجرك الإلكتروني من غير أي التزام.",
 });
 
-export default async function ConsultationPage() {
+export default async function ConsultationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string; cycle?: string }>;
+}) {
+  const { service: requestedService, cycle } = await searchParams;
   const [categories, settings] = await Promise.all([fetchCategories(), getSettings()]);
 
   const categoryNames = Array.from(new Set(categories.map((c) => c.name).filter(Boolean)));
-  const serviceOptions = [...categoryNames, "مش متأكد، عايز ترشيح"];
+  const serviceOptions = Array.from(
+    new Set([...(requestedService ? [requestedService] : []), ...categoryNames, "مش متأكد، عايز ترشيح"])
+  );
 
   const whatsappHref = whatsappLink(
     settings.whatsapp_number,
@@ -42,7 +49,16 @@ export default async function ConsultationPage() {
 
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-5">
         <div className="lg:col-span-3">
-          <ConsultationForm serviceOptions={serviceOptions} whatsappHref={whatsappHref} />
+          <ConsultationForm
+            serviceOptions={serviceOptions}
+            whatsappHref={whatsappHref}
+            initialService={requestedService ?? ""}
+            initialMessage={
+              requestedService
+                ? `طلب ${requestedService}${cycle === "annual" ? " — اشتراك سنوي" : cycle === "monthly" ? " — اشتراك شهري" : ""}`
+                : ""
+            }
+          />
         </div>
 
         <div className="space-y-4 lg:col-span-2">

@@ -44,18 +44,22 @@ function normalizeEgyptianMobile(raw: string): string {
 export default function ConsultationForm({
   serviceOptions,
   whatsappHref,
+  initialService = "",
+  initialMessage = "",
 }: {
   serviceOptions: string[];
   whatsappHref: string;
+  initialService?: string;
+  initialMessage?: string;
 }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [businessType, setBusinessType] = useState("");
-  const [service, setService] = useState("");
+  const [service, setService] = useState(initialService);
   const [budget, setBudget] = useState("");
   const [city, setCity] = useState("");
   const [callTime, setCallTime] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(initialMessage);
   const [honeypot, setHoneypot] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
